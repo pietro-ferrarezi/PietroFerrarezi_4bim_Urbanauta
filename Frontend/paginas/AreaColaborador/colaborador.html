@@ -1,88 +1,164 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Urbanauta - Gerenciamento</title>
-  <link rel="stylesheet" href="/global/index.css" />
-  <link rel="stylesheet" href="/colaborador/style.css" />
-  <script defer src="/global/index.js"></script>
-  <script defer src="/colaborador/script.js"></script>
-</head>
-<body data-area="gerenciamento">
-  <header>
-    <a href="/" class="brand" aria-label="Urbanauta, página inicial">
-      <h1 class="brandname"><span class="brandname--highlight">Urban</span>auta</h1>
-    </a>
-    <nav class="menu" aria-label="Navegação de gerenciamento"></nav>
-    <div class="user"></div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Urbanauta - Gerenciamento</title>
+    <link rel="stylesheet" href="/global/index.css" />
+    <link rel="stylesheet" href="/colaborador/style.css" />
+    <script defer src="/global/index.js"></script>
+    <script defer src="/colaborador/script.js"></script>
+  </head>
+  <body data-area="gerenciamento">
+    <header>
+      <a href="/" class="brand" aria-label="Urbanauta, página inicial">
+        <h1 class="brandname">
+          <span class="brandname--highlight">Urban</span>auta
+        </h1>
+      </a>
+      <nav class="menu" aria-label="Navegação de gerenciamento"></nav>
+      <div class="user"></div>
+    </header>
 
-  <main class="painel">
-    <section class="painel__hero" aria-labelledby="painel-titulo">
-      <div class="painel__hero-conteudo">
-        <span class="painel__sobretitulo">URBANAUTA / GERENCIAMENTO / VISÃO GERAL</span>
-        <h2 id="painel-titulo">A CIDADE NÃO <span>MUDA SOZINHA.</span></h2>
-        <p id="painel-saudacao">Organize suas ações e acompanhe o que precisa da sua atenção.</p>
-        <a href="#visao-geral" class="painel__pular">ACOMPANHAR MINHAS AÇÕES ↓</a>
+    <main class="painel">
+      <section class="painel__hero" aria-labelledby="painel-titulo">
+        <div class="painel__hero-conteudo">
+          <span class="painel__sobretitulo"
+            >URBANAUTA / GERENCIAMENTO / VISÃO GERAL</span
+          >
+          <h2 id="painel-titulo">A CIDADE NÃO <span>MUDA SOZINHA.</span></h2>
+          <p id="painel-saudacao">
+            Organize suas ações e acompanhe o que precisa da sua atenção.
+          </p>
+          <a href="#visao-geral" class="painel__pular"
+            >ACOMPANHAR MINHAS AÇÕES ↓</a
+          >
+        </div>
+        <div class="painel__hero-arte" aria-hidden="true">
+          <span>GESTÃO<br />EM AÇÃO.</span><strong>✳</strong>
+        </div>
+      </section>
+
+      <div class="painel__conteudo" id="visao-geral">
+        <section class="painel__secao" aria-labelledby="resumo-titulo">
+          <div class="painel__secao-topo">
+            <div>
+              <span class="painel__marcador">01 / VISÃO GERAL</span>
+              <h2 id="resumo-titulo">SEU PAINEL DE CONTROLE</h2>
+            </div>
+            <span class="painel__atualizado" id="painel-atualizado"
+              >DADOS DO SISTEMA</span
+            >
+          </div>
+          <p class="painel__erro" id="painel-erro" role="status" hidden></p>
+          <div class="painel__indicadores" aria-live="polite" aria-busy="true">
+            <article class="painel__indicador">
+              <span>PROJETOS CRIADOS</span
+              ><strong id="metric-projetos">—</strong
+              ><small>Projetos sob sua gestão</small>
+            </article>
+            <article class="painel__indicador">
+              <span>ATIVIDADES</span><strong id="metric-atividades">—</strong
+              ><small>Atividades sob sua responsabilidade</small>
+            </article>
+            <article class="painel__indicador">
+              <span>PETIÇÕES CRIADAS</span
+              ><strong id="metric-peticoes">—</strong
+              ><small>Petições sob sua gestão</small>
+            </article>
+            <article class="painel__indicador painel__indicador--alerta">
+              <span>SOLICITAÇÕES PENDENTES</span
+              ><strong id="metric-pendentes">—</strong
+              ><small>Aguardando uma decisão</small>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="painel__secao painel__secao--pendencias"
+          aria-labelledby="pendencias-titulo"
+        >
+          <div class="painel__secao-topo">
+            <div>
+              <span class="painel__marcador">02 / ACOMPANHAMENTO</span>
+              <h2 id="pendencias-titulo">PRECISA DA SUA ATENÇÃO</h2>
+            </div>
+            <span class="painel__atualizado">MANIFESTAÇÕES DE INTERESSE</span>
+          </div>
+          <div
+            class="painel__lista"
+            id="painel-pendencias"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <p class="painel__vazio">Consultando solicitações...</p>
+          </div>
+        </section>
+
+        <section class="painel__secao" aria-labelledby="atalhos-titulo">
+          <div class="painel__secao-topo">
+            <div>
+              <span class="painel__marcador">03 / ÁREAS DE TRABALHO</span>
+              <h2 id="atalhos-titulo">CONTINUE DE ONDE PAROU</h2>
+            </div>
+          </div>
+          <div class="painel__atalhos">
+            <article class="painel__atalho">
+              <span>01 / PROJETOS</span>
+              <h3>DA IDEIA À AÇÃO.</h3>
+              <p>Cadastre e organize os projetos que movimentam a cidade.</p>
+              <a href="/gerenciamento/projetos"
+                >GERENCIAR PROJETOS <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="painel__atalho">
+              <span>02 / ATIVIDADES</span>
+              <h3>GENTE FAZ ACONTECER.</h3>
+              <p>Organize atividades e acompanhe manifestações de interesse.</p>
+              <a href="/gerenciamento/iniciativas"
+                >GERENCIAR ATIVIDADES <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="painel__atalho">
+              <span>03 / PETIÇÕES</span>
+              <h3>UMA VOZ COLETIVA.</h3>
+              <p>Administre causas e acompanhe as assinaturas recebidas.</p>
+              <a href="/gerenciamento/peticoes"
+                >GERENCIAR PETIÇÕES <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="painel__atalho" id="atalho-colaboradores" hidden>
+              <span>04 / ADMINISTRAÇÃO</span>
+              <h3>QUEM CONSTRÓI JUNTO.</h3>
+              <p>Gerencie permissões da equipe de colaboradores.</p>
+              <a href="/gerenciamento/colaboradores"
+                >GERENCIAR COLABORADORES <span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
+        </section>
       </div>
-      <div class="painel__hero-arte" aria-hidden="true"><span>GESTÃO<br/>EM AÇÃO.</span><strong>✳</strong></div>
-    </section>
+    </main>
 
-    <div class="painel__conteudo" id="visao-geral">
-      <section class="painel__secao" aria-labelledby="resumo-titulo">
-        <div class="painel__secao-topo">
-          <div>
-            <span class="painel__marcador">01 / VISÃO GERAL</span>
-            <h2 id="resumo-titulo">SEU PAINEL DE CONTROLE</h2>
-          </div>
-          <span class="painel__atualizado" id="painel-atualizado">DADOS DO SISTEMA</span>
+    <footer class="footer">
+      <div class="footer__main">
+        <div class="footer__identity">
+          <a href="/" class="footer__logo"><span>Urban</span>auta.</a>
+          <h2>A cidade não muda sozinha.</h2>
+          <p>
+            Conectando pessoas, ideias e iniciativas para transformar os espaços
+            que compartilhamos.
+          </p>
         </div>
-        <p class="painel__erro" id="painel-erro" role="status" hidden></p>
-        <div class="painel__indicadores" aria-live="polite" aria-busy="true">
-          <article class="painel__indicador"><span>PROJETOS CRIADOS</span><strong id="metric-projetos">—</strong><small>Projetos sob sua gestão</small></article>
-          <article class="painel__indicador"><span>ATIVIDADES</span><strong id="metric-atividades">—</strong><small>Atividades sob sua responsabilidade</small></article>
-          <article class="painel__indicador"><span>PETIÇÕES CRIADAS</span><strong id="metric-peticoes">—</strong><small>Petições sob sua gestão</small></article>
-          <article class="painel__indicador painel__indicador--alerta"><span>SOLICITAÇÕES PENDENTES</span><strong id="metric-pendentes">—</strong><small>Aguardando uma decisão</small></article>
-        </div>
-      </section>
-
-      <section class="painel__secao painel__secao--pendencias" aria-labelledby="pendencias-titulo">
-        <div class="painel__secao-topo">
-          <div>
-            <span class="painel__marcador">02 / ACOMPANHAMENTO</span>
-            <h2 id="pendencias-titulo">PRECISA DA SUA ATENÇÃO</h2>
-          </div>
-          <span class="painel__atualizado">MANIFESTAÇÕES DE INTERESSE</span>
-        </div>
-        <div class="painel__lista" id="painel-pendencias" aria-live="polite" aria-busy="true">
-          <p class="painel__vazio">Consultando solicitações...</p>
-        </div>
-      </section>
-
-      <section class="painel__secao" aria-labelledby="atalhos-titulo">
-        <div class="painel__secao-topo">
-          <div>
-            <span class="painel__marcador">03 / ÁREAS DE TRABALHO</span>
-            <h2 id="atalhos-titulo">CONTINUE DE ONDE PAROU</h2>
-          </div>
-        </div>
-        <div class="painel__atalhos">
-          <article class="painel__atalho"><span>01 / PROJETOS</span><h3>DA IDEIA À AÇÃO.</h3><p>Cadastre e organize os projetos que movimentam a cidade.</p><a href="/gerenciamento/projetos">GERENCIAR PROJETOS <span aria-hidden="true">↗</span></a></article>
-          <article class="painel__atalho"><span>02 / ATIVIDADES</span><h3>GENTE FAZ ACONTECER.</h3><p>Organize atividades e acompanhe manifestações de interesse.</p><a href="/gerenciamento/iniciativas">GERENCIAR ATIVIDADES <span aria-hidden="true">↗</span></a></article>
-          <article class="painel__atalho"><span>03 / PETIÇÕES</span><h3>UMA VOZ COLETIVA.</h3><p>Administre causas e acompanhe as assinaturas recebidas.</p><a href="/gerenciamento/peticoes">GERENCIAR PETIÇÕES <span aria-hidden="true">↗</span></a></article>
-          <article class="painel__atalho" id="atalho-colaboradores" hidden><span>04 / ADMINISTRAÇÃO</span><h3>QUEM CONSTRÓI JUNTO.</h3><p>Gerencie permissões da equipe de colaboradores.</p><a href="/gerenciamento/colaboradores">GERENCIAR COLABORADORES <span aria-hidden="true">↗</span></a></article>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer__main">
-      <div class="footer__identity"><a href="/" class="footer__logo"><span>Urban</span>auta.</a><h2>A cidade não muda sozinha.</h2><p>Conectando pessoas, ideias e iniciativas para transformar os espaços que compartilhamos.</p></div>
-      <nav class="footer__nav" aria-label="Navegação do rodapé"><h3>EXPLORE</h3><a href="/">Início</a><a href="/voluntario/projetos">Projetos</a><a href="/voluntario/peticoes">Petições</a></nav>
-    </div>
-    <div class="footer__bottom"><span>© 2026 URBANAUTA</span><span>CAMPO MOURÃO · PR</span></div>
-  </footer>
-</body>
+        <nav class="footer__nav" aria-label="Navegação do rodapé">
+          <h3>EXPLORE</h3>
+          <a href="/">Início</a><a href="/voluntario/projetos">Projetos</a
+          ><a href="/voluntario/peticoes">Petições</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 URBANAUTA</span><span>CAMPO MOURÃO · PR</span>
+      </div>
+    </footer>
+  </body>
 </html>

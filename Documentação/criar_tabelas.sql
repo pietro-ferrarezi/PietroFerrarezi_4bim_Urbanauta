@@ -5,7 +5,8 @@ CREATE TABLE public.Usuario (
     ID_USUARIO SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email TEXT NOT NULL UNIQUE,
-    senha TEXT NOT NULL
+    senha TEXT NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE public.Voluntario (
@@ -26,7 +27,7 @@ CREATE TABLE public.Administrador (
     ID_ADMINISTRADOR SERIAL PRIMARY KEY,
     ID_VOLUNTARIO INT UNIQUE NOT NULL,
     FOREIGN KEY (ID_VOLUNTARIO)
-        REFERENCES public.Voluntario(ID_VOLUNTARIO)
+        REFERENCES public.Colaborador(ID_VOLUNTARIO)
 );
 
 CREATE TABLE public.Categoria (
@@ -113,6 +114,7 @@ CREATE TABLE public.Peticao (
     meta_assinatura INT NOT NULL CHECK (meta_assinatura > 0),
     data_criacao TIMESTAMP NOT NULL,
     ID_COLABORADOR_CRIADOR INT NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
     FOREIGN KEY (ID_COLABORADOR_CRIADOR)
         REFERENCES public.Colaborador(ID_COLABORADOR)
 );

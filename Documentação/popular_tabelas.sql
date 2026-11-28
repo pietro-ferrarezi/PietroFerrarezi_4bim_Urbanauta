@@ -166,15 +166,11 @@ VALUES (1),
 -- IDs do Colaborador: 1=Marina, 2=João, 3=Luiza, 4=Rafael,
 -- 5=Bruno, 6=Aline, 7=Beatriz.
 
-INSERT INTO
-    public.Colaborador (ID_VOLUNTARIO)
-VALUES (1),
-    (2),
-    (3),
-    (4),
-    (6),
-    (7),
-    (8);
+INSERT INTO public.Colaborador (ID_VOLUNTARIO)
+VALUES
+    (1), (2), (3), (4),
+    (6), (7), (8),
+    (5), (9), (10);
 
 -- 4. ADMINISTRADORES (3): Camila, Felipe e Gabriela
 

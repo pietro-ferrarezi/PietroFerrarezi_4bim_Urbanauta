@@ -16,6 +16,7 @@ const listarPeticoes = async (req, res) => {
             FROM Peticao P
             LEFT JOIN Assinatura A
                 ON P.ID_PETICAO = A.ID_PETICAO
+            WHERE P.ativo = TRUE
             GROUP BY P.ID_PETICAO
             ORDER BY P.data_criacao DESC
         `)
@@ -44,6 +45,7 @@ const peticoesEmDestaque = async (req, res) => {
             FROM Peticao P
             LEFT JOIN Assinatura A
                 ON P.ID_PETICAO = A.ID_PETICAO
+            WHERE P.ativo = TRUE
             GROUP BY P.ID_PETICAO
             ORDER BY RANDOM()
             LIMIT 4
@@ -100,7 +102,7 @@ const buscarPeticao = async (req, res) => {
                 ON V.id_usuario = U.id_usuario
             LEFT JOIN Assinatura A
                 ON P.id_peticao = A.id_peticao
-            WHERE P.id_peticao = $1
+            WHERE P.id_peticao = $1 AND P.ativo = TRUE
             GROUP BY P.id_peticao, U.nome
         `, [id, userId]);
 
@@ -157,8 +159,8 @@ const assinarPeticao = async (req, res) => {
         // Verificar se a petição existe
         const peticao = await pool.query(`
             SELECT id_peticao
-            FROM Peticao
-            WHERE id_peticao = $1
+            FROM Peticao P
+            WHERE id_peticao = $1 AND P.ativo = TRUE
         `, [id]);
 
         if (peticao.rows.length === 0) {

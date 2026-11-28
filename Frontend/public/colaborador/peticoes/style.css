@@ -1,0 +1,8 @@
+/* Reaproveita os estilos gp-* em /colaborador/projetos/style.css.
+   Aqui ficam apenas ajustes exclusivos da página administrativa de petições. */
+.gestor-peticoes .gp-hero > strong { color: var(--highlight1); }
+.gestor-peticoes .gp-filtros { grid-template-columns: minmax(0, 1fr); }
+.gestor-peticoes .gp-busca { max-width: 560px; }
+.gestor-peticoes .gp-progresso { height: 6px; width: min(350px,100%); background: #d5d2dd; margin-top: 10px; overflow: hidden; }
+.gestor-peticoes .gp-progresso > span { display: block; height: 100%; background: linear-gradient(90deg, var(--highlight1), var(--highlight2)); }
+.gestor-peticoes .gp-progresso-texto { font-size: .73rem; font-weight: 750; color: #615d6a; margin-top: 5px; }

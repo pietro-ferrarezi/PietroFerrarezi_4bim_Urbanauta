@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Urbanauta - Gerenciamento de Projetos</title>
+    <link rel="stylesheet" href="/global/index.css" />
+    <link rel="stylesheet" href="/colaborador/projetos/style.css" />
+    <script defer src="/global/index.js"></script>
+    <script defer src="/global/paginacao.js"></script>
+    <script defer src="/colaborador/projetos/script.js"></script>
+  </head>
+  <body data-area="gerenciamento">
+    <header>
+      <a href="/" class="brand" aria-label="Urbanauta, página inicial"
+        ><h1 class="brandname">
+          <span class="brandname--highlight">Urban</span>auta
+        </h1></a
+      >
+      <nav class="menu" aria-label="Navegação de gerenciamento"></nav>
+      <div class="user"></div>
+    </header>
+
+    <main class="gestor-projetos">
+      <section class="gp-hero">
+        <div>
+          <a href="/gerenciamento" class="gp-voltar">← VOLTAR AO PAINEL</a>
+          <span class="gp-rotulo">URBANAUTA / GERENCIAMENTO / PROJETOS</span>
+          <h2>PROJETOS <span>EM MOVIMENTO.</span></h2>
+          <p>
+            Organize ideias, acompanhe suas iniciativas e mantenha os projetos
+            da cidade em dia.
+          </p>
+        </div>
+        <strong aria-hidden="true">01<span>/</span>Projetos</strong>
+      </section>
+
+      <div class="gp-conteudo">
+        <section class="gp-secao" id="secao-lista" aria-labelledby="gp-titulo">
+          <div class="gp-topo">
+            <div>
+              <span class="gp-indice">01 / ORGANIZAÇÃO</span>
+              <h2 id="gp-titulo">MEUS PROJETOS</h2>
+              <p>Gerencie seus registros sem sair desta página.</p>
+            </div>
+            <button class="primary-btt gp-novo" type="button" id="novo-projeto">
+              + NOVO PROJETO
+            </button>
+          </div>
+          <div class="gp-filtros">
+            <label class="gp-busca"
+              ><span>BUSCAR PROJETO</span
+              ><input
+                id="busca-projetos"
+                type="search"
+                placeholder="Título, descrição ou categoria..."
+                autocomplete="off"
+            /></label>
+            <label class="gp-busca gp-filtro-estado"
+              ><span>FILTRAR POR ESTADO</span
+              ><select id="filtro-estado">
+                <option value="">Todos os estados</option>
+              </select></label
+            >
+          </div>
+          <p class="gp-contador" id="contador-projetos" role="status">
+            Carregando projetos...
+          </p>
+          <div
+            class="gp-lista"
+            id="lista-projetos"
+            aria-live="polite"
+            aria-busy="true"
+          ></div>
+          <nav
+            id="paginacao-projetos"
+            class="paginacao"
+            aria-label="Páginas de projetos"
+            hidden
+          ></nav>
+        </section>
+
+        <section
+          class="gp-editor"
+          id="editor-projeto"
+          aria-labelledby="editor-titulo"
+          hidden
+        >
+          <div class="gp-editor-topo">
+            <div>
+              <span class="gp-indice">02 / EDIÇÃO</span>
+              <h2 id="editor-titulo">NOVO PROJETO</h2>
+              <p id="editor-descricao">
+                Preencha as informações para publicar o projeto.
+              </p>
+            </div>
+            <button
+              class="gp-botao gp-botao--simples"
+              id="fechar-editor"
+              type="button"
+            >
+              ✕ FECHAR
+            </button>
+          </div>
+          <form id="form-projeto">
+            <div class="gp-campos">
+              <label class="gp-campo gp-campo--inteiro"
+                ><span>TÍTULO *</span
+                ><input
+                  name="titulo"
+                  maxlength="100"
+                  required
+                  placeholder="Ex.: Corredores Verdes"
+              /></label>
+              <label class="gp-campo gp-campo--inteiro"
+                ><span>CHAMADA / LEAD *</span
+                ><input
+                  name="lead"
+                  maxlength="150"
+                  required
+                  placeholder="Uma frase curta sobre o projeto"
+                /><small>Até 150 caracteres.</small></label
+              >
+              <label class="gp-campo gp-campo--inteiro"
+                ><span>DESCRIÇÃO</span
+                ><textarea
+                  name="descricao"
+                  maxlength="500"
+                  rows="5"
+                  placeholder="Explique o objetivo do projeto..."
+                ></textarea
+                ><small>Até 500 caracteres.</small></label
+              >
+              <label class="gp-campo"
+                ><span>CATEGORIA *</span
+                ><select name="id_categoria" required>
+                  <option value="">Selecione...</option>
+                </select></label
+              >
+              <label class="gp-campo"
+                ><span>ESTADO *</span
+                ><select name="id_estado" required>
+                  <option value="">Selecione...</option>
+                </select></label
+              >
+            </div>
+            <p class="gp-feedback" id="feedback-form" role="status" hidden></p>
+            <div class="gp-acoes">
+              <button class="primary-btt" id="salvar-projeto" type="submit">
+                SALVAR PROJETO</button
+              ><button
+                class="gp-botao gp-botao--simples"
+                id="cancelar-editor"
+                type="button"
+              >
+                CANCELAR
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+    <dialog
+      id="confirmar-exclusao"
+      class="gp-dialog"
+      aria-labelledby="exclusao-titulo"
+    >
+      <div class="gp-dialog-conteudo">
+        <span class="gp-indice">ATENÇÃO / EXCLUSÃO</span>
+        <h2 id="exclusao-titulo">EXCLUIR PROJETO?</h2>
+        <p id="exclusao-texto">Essa ação não poderá ser desfeita.</p>
+        <p class="gp-feedback" id="feedback-exclusao" role="status" hidden></p>
+        <div class="gp-acoes">
+          <button
+            type="button"
+            class="gp-botao gp-botao--perigo"
+            id="confirmar-excluir"
+          >
+            SIM, EXCLUIR</button
+          ><button
+            type="button"
+            class="gp-botao gp-botao--simples"
+            id="cancelar-excluir"
+          >
+            CANCELAR
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <footer class="footer">
+      <div class="footer__main">
+        <div class="footer__identity">
+          <a href="/" class="footer__logo"><span>Urban</span>auta.</a>
+          <h2>A cidade não muda sozinha.</h2>
+          <p>
+            Conectando pessoas, ideias e iniciativas para transformar os espaços
+            que compartilhamos.
+          </p>
+        </div>
+        <nav class="footer__nav" aria-label="Navegação do rodapé">
+          <h3>EXPLORE</h3>
+          <a href="/">Início</a><a href="/voluntario/projetos">Projetos</a
+          ><a href="/voluntario/peticoes">Petições</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 URBANAUTA</span><span>CAMPO MOURÃO · PR</span>
+      </div>
+    </footer>
+  </body>
+</html>
