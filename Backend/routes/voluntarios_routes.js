@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-import authMiddleware from "../Middleware/auth.js";
+import { authMiddleware } from "../Middleware/auth.js";
 
 router.get("/", authMiddleware, (req, res) => {
   return res.sendFile(

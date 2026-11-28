@@ -1,0 +1,306 @@
+/* Página inicial do Gerenciamento. Header, footer, fontes e cores vêm de /global/index.css. */
+.painel {
+  width: 100%;
+}
+.painel__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.65fr);
+  min-height: 295px;
+  background: var(--second-black);
+  color: var(--base-white);
+  overflow: hidden;
+}
+.painel__hero-conteudo {
+  padding: 55px 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.painel__sobretitulo,
+.painel__marcador {
+  color: var(--highlight1);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+.painel__hero h2 {
+  font:
+    400 clamp(3.5rem, 6vw, 6.4rem)/0.91 "Bebas Neue",
+    sans-serif;
+  letter-spacing: 0.6px;
+  max-width: 900px;
+  margin: 15px 0 18px;
+}
+.painel__hero h2 span {
+  color: var(--highlight1);
+}
+.painel__hero p {
+  color: #cbc9d5;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  max-width: 560px;
+}
+.painel__pular {
+  text-decoration: none;
+  color: var(--highlight1);
+  border-bottom: 2px solid var(--highlight1);
+  margin-top: 23px;
+  padding-bottom: 4px;
+  font:
+    400 1.1rem "Bebas Neue",
+    sans-serif;
+  letter-spacing: 1px;
+}
+.painel__pular:hover {
+  color: var(--base-white);
+  border-color: var(--base-white);
+}
+.painel__hero-arte {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--highlight2);
+  border-left: 5px solid var(--highlight1);
+  padding: 30px;
+  overflow: hidden;
+}
+.painel__hero-arte > span {
+  z-index: 1;
+  position: relative;
+  font:
+    400 clamp(3.3rem, 5vw, 6rem)/0.9 "Bebas Neue",
+    sans-serif;
+}
+.painel__hero-arte strong {
+  position: absolute;
+  font-size: 23rem;
+  color: #c8ff0026;
+  right: -80px;
+  bottom: -155px;
+}
+.painel__conteudo {
+  padding: 45px 5% 90px;
+  max-width: 1480px;
+  margin: auto;
+}
+.painel__secao + .painel__secao {
+  margin-top: 58px;
+}
+.painel__secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.painel__marcador {
+  color: var(--highlight2);
+}
+.painel__secao h2 {
+  display: inline-block;
+  font:
+    400 clamp(2rem, 3vw, 3.1rem)/1 "Bebas Neue",
+    sans-serif;
+  margin-top: 11px;
+}
+.painel__atualizado {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #696674;
+  text-align: right;
+}
+.painel__indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.painel__indicador {
+  background: #fff;
+  border: 2px solid var(--second-black);
+  border-radius: 3px;
+  padding: 23px;
+  box-shadow: 4px 4px 0 var(--highlight2);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.painel__indicador > span {
+  text-transform: uppercase;
+  font-size: 0.71rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+.painel__indicador strong {
+  font:
+    400 clamp(3rem, 4vw, 4.8rem)/1 "Bebas Neue",
+    sans-serif;
+  color: var(--highlight2);
+  margin: 15px 0 8px;
+}
+.painel__indicador small {
+  font-size: 0.74rem;
+  color: #585562;
+  line-height: 1.4;
+}
+.painel__indicador--alerta {
+  box-shadow: 4px 4px 0 var(--highlight3);
+}
+.painel__indicador--alerta strong {
+  color: #e34715;
+}
+.painel__erro,
+.painel__vazio {
+  padding: 22px;
+  border: 1px dashed #85818e;
+  color: #504d57;
+  line-height: 1.6;
+}
+.painel__erro {
+  margin-bottom: 20px;
+}
+.painel__lista {
+  border-top: 2px solid var(--second-black);
+}
+.painel__linha {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 20px 5px;
+  border-bottom: 1px solid #c8c5d0;
+}
+.painel__linha-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.painel__linha h3 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+.painel__linha p {
+  font-size: 0.79rem;
+  color: #6a6675;
+}
+.painel__linha-direita {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+}
+.painel__pill {
+  font-size: 0.7rem;
+  white-space: nowrap;
+  font-weight: 900;
+  border: 1px solid #aaa4b7;
+  padding: 7px 10px;
+}
+.painel__linha a {
+  color: var(--highlight2);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+.painel__linha a:hover {
+  text-decoration: underline;
+}
+.painel__atalhos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.painel__atalho {
+  background: var(--base-white);
+  border: 2px solid var(--second-black);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+.painel__atalho > span {
+  color: var(--highlight2);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.painel__atalho h3 {
+  font:
+    400 2rem/1.02 "Bebas Neue",
+    sans-serif;
+}
+.painel__atalho p {
+  color: #585562;
+  line-height: 1.65;
+  font-size: 0.85rem;
+  flex: 1;
+}
+.painel__atalho a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--highlight1);
+  color: var(--second-black);
+  text-decoration: none;
+  border-radius: 3px;
+  padding: 12px 13px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  gap: 8px;
+}
+.painel__atalho a:hover {
+  background: var(--highlight3);
+}
+.painel__atalho[hidden] {
+  display: none;
+}
+.painel a:focus-visible {
+  outline: 3px solid var(--highlight2);
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .painel__indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .painel__atalhos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .painel__hero {
+    grid-template-columns: 1fr;
+  }
+  .painel__hero-arte {
+    display: none;
+  }
+  .painel__hero-conteudo {
+    padding: 40px 5%;
+  }
+  .painel__conteudo {
+    padding-top: 35px;
+  }
+  .painel__secao-topo {
+    align-items: start;
+    flex-direction: column;
+  }
+  .painel__linha {
+    align-items: start;
+    flex-direction: column;
+  }
+  .painel__linha-direita {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 540px) {
+  .painel__indicadores,
+  .painel__atalhos {
+    grid-template-columns: 1fr;
+  }
+  .painel__indicador {
+    padding: 20px;
+  }
+}

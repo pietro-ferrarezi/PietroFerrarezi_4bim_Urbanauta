@@ -1,4 +1,4 @@
-function authMiddleware(req, res, next) {
+export function authMiddleware(req, res, next) {
   if (!req.session.userId) {
     return res.redirect("/login")
   }
@@ -6,4 +6,12 @@ function authMiddleware(req, res, next) {
   next();
 }
 
-export default authMiddleware
+export function authAPI(req, res, next) {
+  if (!req.session?.userId) {
+    return res.status(401).json({
+      message: "Usuário não autenticado."
+    });
+  }
+
+  next();
+}
