@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Urbanauta | Gerenciar iniciativas</title>
+  <link rel="stylesheet" href="/global/index.css">
+  <link rel="stylesheet" href="/colaborador/projetos/style.css">
+  <link rel="stylesheet" href="/colaborador/iniciativas/style.css">
+  <script defer src="/global/index.js"></script>
+  <script defer src="/global/paginacao.js"></script>
+  <script defer src="/colaborador/iniciativas/script.js"></script>
+</head>
+<body data-area="gerenciamento">
+<header>
+  <a href="/" class="brand" aria-label="Urbanauta, início"><h1 class="brandname"><span class="brandname--highlight">Urban</span>auta</h1></a>
+  <nav class="menu" aria-label="Navegação de gerenciamento"></nav><div class="user"></div>
+</header>
+<main class="gp-wrap gi-wrap">
+  <section class="gi-hero"><div><span>URBANAUTA / GERENCIAMENTO / INICIATIVAS</span><h2>TRANSFORME PLANOS<br><em>EM AÇÕES.</em></h2><p>Crie atividades, organize responsáveis e responda às manifestações de interesse.</p></div><strong aria-hidden="true">✳</strong></section>
+  <div class="gi-conteudo">
+    <section class="gp-secao" id="secao-lista">
+      <div class="gi-topo"><div><span class="gi-sobre">01 / SUAS ATIVIDADES</span><h2>INICIATIVAS EM GESTÃO</h2><p id="contador-iniciativas">Carregando...</p></div><button type="button" id="nova-iniciativa" class="primary-btt">+ NOVA INICIATIVA</button></div>
+      <div class="gi-filtros"><label class="gi-filtro">BUSCAR<input type="search" id="busca-iniciativas" placeholder="Nome, projeto ou local"></label><label class="gi-filtro">PROJETO<select id="filtro-projeto"><option value="">Todos os projetos</option></select></label><label class="gi-filtro">SOLICITAÇÕES<select id="filtro-pendencias"><option value="">Todas</option><option value="pendente">Com pendências</option></select></label></div>
+      <div id="lista-iniciativas" class="gi-lista" aria-live="polite"></div><nav id="paginacao-iniciativas" class="paginacao" aria-label="Paginação das iniciativas"></nav>
+    </section>
+    <section id="editor-iniciativa" class="gi-editor" hidden>
+      <div class="gi-topo"><div><span class="gi-sobre">02 / FORMULÁRIO</span><h2 id="editor-titulo">NOVA INICIATIVA</h2><p id="editor-descricao">Preencha os dados abaixo.</p></div><button type="button" id="fechar-editor" class="gi-botao">FECHAR ×</button></div>
+      <form id="form-iniciativa" class="gi-form">
+        <label>PROJETO VINCULADO <select name="id_projeto" required></select></label>
+        <label>ESTADO <select name="id_estado" required></select></label>
+        <label class="gi-largo">TÍTULO <input name="titulo" maxlength="100" required></label>
+        <label class="gi-largo">DESCRIÇÃO <textarea name="descricao" maxlength="500" rows="4"></textarea></label>
+        <label class="gi-largo">LOCALIZAÇÃO <input name="localizacao" maxlength="500" required placeholder="Ex.: Parque do Lago, Campo Mourão - PR"></label>
+        <label>INÍCIO <input type="datetime-local" name="data_inicio" required></label>
+        <label>FIM <input type="datetime-local" name="data_fim"></label>
+        <label>VAGAS <input type="number" name="vagas" min="1" max="2147483647" required></label>
+        <p class="gi-largo gi-nota">A atividade será vinculada automaticamente a você como responsável. A aprovação de solicitações não confirma presença.</p>
+        <p id="feedback-form" class="gi-erro gi-largo" hidden role="alert"></p>
+        <div class="gi-acoes gi-largo"><button type="submit" id="salvar-iniciativa" class="primary-btt">SALVAR</button><button type="button" id="cancelar-editor" class="gi-botao">CANCELAR</button></div>
+      </form>
+    </section>
+    <section id="painel-solicitacoes" class="gi-solicitacoes" hidden>
+      <div class="gi-topo"><div><span class="gi-sobre">03 / PARTICIPAÇÃO</span><h2 id="solicitacoes-titulo">SOLICITAÇÕES</h2><p id="solicitacoes-resumo"></p></div><button type="button" id="fechar-solicitacoes" class="gi-botao">FECHAR ×</button></div>
+      <div class="gi-acoes"><button id="aceitar-todos" type="button" class="primary-btt">ACEITAR PENDENTES ATÉ LIMITE DE VAGAS</button><label class="gi-filtro">MOSTRAR <select id="filtro-manifestacoes"><option value="">Todas</option><option value="1">Pendentes</option><option value="2">Aceitas</option><option value="3">Negadas</option><option value="4">Canceladas</option></select></label></div>
+      <p id="feedback-solicitacoes" class="gi-erro" role="status" hidden></p><div id="lista-solicitacoes" class="gi-lista"></div><nav id="paginacao-solicitacoes" class="paginacao" aria-label="Paginação das solicitações"></nav>
+    </section>
+  </div>
+</main>
+<dialog id="confirmar-exclusao" class="gi-dialog"><h2>EXCLUIR INICIATIVA?</h2><p id="exclusao-texto"></p><p id="feedback-exclusao" class="gi-erro" hidden></p><div class="gi-acoes"><button id="confirmar-excluir" type="button" class="gi-botao gi-perigo">EXCLUIR</button><button id="cancelar-excluir" type="button" class="gi-botao">CANCELAR</button></div></dialog>
+<footer class="footer"><div class="footer__main"><div class="footer__identity"><a href="/" class="footer__logo"><span>Urban</span>auta.</a><h2>A cidade não muda sozinha.</h2><p>Conectando pessoas, ideias e iniciativas para transformar os espaços que compartilhamos.</p></div><nav class="footer__nav" aria-label="Navegação do rodapé"><h3>EXPLORE</h3><a href="/">Início</a><a href="/voluntario/projetos">Projetos</a><a href="/voluntario/peticoes">Petições</a></nav></div><div class="footer__bottom"><span>© 2026 URBANAUTA</span><span>CAMPO MOURÃO · PR</span></div></footer>
+</body></html>

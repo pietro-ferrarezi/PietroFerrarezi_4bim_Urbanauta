@@ -10,6 +10,7 @@ import gerenciamentoController from "../controllers/gerenciamento_controller.js"
 import gerenciamentoProjetosController from "../controllers/gerenciamento_projetos_controller.js";
 import gerenciamentoPeticoesController from "../controllers/gerenciamento_peticoes_controller.js";
 import gerenciamentoColaboradoresController from "../controllers/gerenciamento_colaboradores_controller.js";
+import gerenciamentoIniciativasController from "../controllers/gerenciamento_iniciativas_controller.js";
 import gestorMiddleware from "../Middleware/gestor.js";
 import { authMiddleware, authAPI } from "../Middleware/auth.js";
 
@@ -88,5 +89,16 @@ router.delete("/colaboradores/:id", authAPI, gestorMiddleware, somenteAdmin, ger
 router.post("/colaboradores/:id/administrador", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.promoverAdministrador);
 router.delete("/colaboradores/:id/administrador", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.rebaixarAdministrador);
 
+router.get("/iniciativas", authMiddleware, gestorMiddleware, (req, res) => {
+  return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "AreaColaborador", "iniciativas", "iniciativas.html"));
+});
+router.get("/iniciativas/dados", authAPI, gestorMiddleware, gerenciamentoIniciativasController.listar);
+router.get("/iniciativas/opcoes", authAPI, gestorMiddleware, gerenciamentoIniciativasController.projetos);
+router.post("/iniciativas", authAPI, gestorMiddleware, gerenciamentoIniciativasController.criar);
+router.put("/iniciativas/:id", authAPI, gestorMiddleware, gerenciamentoIniciativasController.editar);
+router.delete("/iniciativas/:id", authAPI, gestorMiddleware, gerenciamentoIniciativasController.excluir);
+router.get("/iniciativas/:id/manifestacoes", authAPI, gestorMiddleware, gerenciamentoIniciativasController.manifestacoes);
+router.patch("/iniciativas/:id/manifestacoes/:manifestacaoId", authAPI, gestorMiddleware, gerenciamentoIniciativasController.decidir);
+router.post("/iniciativas/:id/aceitar-pendentes", authAPI, gestorMiddleware, gerenciamentoIniciativasController.aceitarPendentes);
 
 export default router;
