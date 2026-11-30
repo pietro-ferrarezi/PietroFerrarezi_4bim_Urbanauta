@@ -63,7 +63,7 @@
     const editar = el("button", "gp-botao gp-botao--editar", "EDITAR");
     editar.type = "button";
     editar.addEventListener("click", () => abrirEditor(p));
-    const excluir = el("button", "gp-botao gp-botao--perigo-texto", "EXCLUIR");
+    const excluir = el("button", "gp-botao gp-botao--perigo-texto", "ARQUIVAR");
     excluir.type = "button";
     excluir.addEventListener("click", () => abrirExclusao(p));
     acoes.append(ver, editar, excluir);
@@ -137,7 +137,7 @@
 
   function abrirExclusao(p) {
     idExclusao = p.id_peticao;
-    $("#exclusao-texto").textContent = `Deseja excluir “${p.titulo}”? A exclusão é permanente e não é permitida quando existem assinaturas.`;
+    $("#exclusao-texto").textContent = `Deseja arquivar “${p.titulo}”? A petição deixará de aparecer para os voluntários, mas suas assinaturas serão preservadas.`;
     feedbackExclusao.hidden = true;
     dialog.showModal();
   }

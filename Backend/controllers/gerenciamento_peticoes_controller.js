@@ -45,10 +45,10 @@ async function listar(req, res) {
              p.data_criacao, p.id_colaborador_criador,
              (SELECT COUNT(*)::int FROM Assinatura a WHERE a.id_peticao = p.id_peticao) AS qtd_assinaturas
       FROM Peticao p
-      WHERE p.ativo = TRUE AND $2::boolean OR EXISTS (
+      WHERE p.ativo = TRUE AND ($2::boolean OR EXISTS (
         SELECT 1 FROM Colaborador c JOIN Voluntario v ON v.id_voluntario = c.id_voluntario
         WHERE c.id_colaborador = p.id_colaborador_criador AND v.id_usuario = $1
-      )
+    ))
       ORDER BY p.data_criacao DESC, p.id_peticao DESC
     `,
       [req.session.userId, req.gestor.administrador],
@@ -109,7 +109,7 @@ async function editar(req, res) {
       `
       UPDATE Peticao p
       SET titulo=$1, lead=$2, descricao=$3, meta_assinatura=$4
-      WHERE p.id_peticao=$5 AND (
+      WHERE p.id_peticao=$5 AND p.ativo = TRUE AND (
         $7::boolean OR EXISTS (
           SELECT 1 FROM Colaborador c JOIN Voluntario v ON v.id_voluntario=c.id_voluntario
           WHERE c.id_colaborador=p.id_colaborador_criador AND v.id_usuario=$6
@@ -138,9 +138,8 @@ async function editar(req, res) {
 }
 
 async function excluir(req, res) {
-  const id = req.params.id
-  if (!idValido(id))
-    return res.status(400).json({ message: "ID inválido." });
+  const id = req.params.id;
+  if (!idValido(id)) return res.status(400).json({ message: "ID inválido." });
   try {
     // Não apaga assinaturas. Exclui apenas se a petição não possuir assinaturas vinculadas.
     const resultado = await pool.query(

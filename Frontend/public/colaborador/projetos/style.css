@@ -1,61 +1,368 @@
 /* Gerenciamento de Projetos. Cores, header, footer, botão primário e paginação vêm dos estilos globais. */
-.gestor-projetos { width: 100%; }
-.gp-hero { background: var(--second-black); color: var(--base-white); padding: 44px 5% 48px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:5px solid var(--highlight2); }
-.gp-hero > div { display:flex; flex-direction:column; align-items:flex-start; }
-.gp-voltar { color:var(--highlight1); text-decoration:none; font:400 1.1rem "Bebas Neue",sans-serif; letter-spacing:1px; border-bottom:1px solid var(--highlight1); margin-bottom:27px; }
-.gp-rotulo { color:var(--highlight1); font-size:.7rem; font-weight:800; letter-spacing:1.5px; }
-.gp-hero h2 { font:400 clamp(3.2rem,5vw,5.5rem)/.95 "Bebas Neue",sans-serif; margin:12px 0; }
-.gp-hero h2 span { color:var(--highlight1); }
-.gp-hero p { color:#cbc9d5; line-height:1.6; font-size:.87rem; max-width:560px; }
-.gp-hero > strong { color:var(--highlight1); font:400 clamp(4rem,8vw,9rem)/1 "Bebas Neue",sans-serif; white-space:nowrap; }
-.gp-hero > strong span { color:var(--base-white); }
-.gp-conteudo { max-width:1480px; margin:0 auto; padding:45px 5% 90px; }
-.gp-topo,.gp-editor-topo { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:28px; }
-.gp-indice { color:var(--highlight2); font-size:.72rem; font-weight:900; letter-spacing:1.4px; }
-.gp-topo h2,.gp-editor h2 { font:400 clamp(2.3rem,3vw,3.4rem)/1 "Bebas Neue",sans-serif; margin:11px 0; }
-.gp-topo p,.gp-editor-topo p { color:#696674; font-size:.86rem; line-height:1.6; }
-.gp-novo { white-space:nowrap; font-size:.83rem; }
-.gp-filtros { display:flex; gap:20px; align-items:end; }
-.gp-busca { display:flex; flex-direction:column; gap:8px; flex:1; }
-.gp-busca span,.gp-campo > span { font-size:.72rem; font-weight:900; letter-spacing:.7px; }
-.gp-busca input,.gp-busca select,.gp-campo input,.gp-campo select,.gp-campo textarea { box-sizing:border-box; width:100%; border:2px solid var(--second-black); border-radius:3px; padding:13px 14px; background:#fff; color:var(--second-black); font:400 .9rem "Inter",sans-serif; }
-.gp-busca input:focus,.gp-busca select:focus,.gp-campo input:focus,.gp-campo textarea:focus,.gp-campo select:focus { outline:none; box-shadow:4px 4px 0 var(--highlight2); }
-.gp-filtro-estado { flex:0 1 260px; }
-.gp-contador { font-size:.76rem; font-weight:800; color:#625e6c; margin:25px 0 15px; }
-.gp-lista { border-top:2px solid var(--second-black); }
-.gp-linha { padding:23px 4px; display:flex; justify-content:space-between; gap:25px; align-items:center; border-bottom:1px solid #bcb9c7; }
-.gp-linha-info { min-width:0; flex:1; }
-.gp-linha-codigo { color:var(--highlight2); font-size:.69rem; font-weight:900; letter-spacing:1px; }
-.gp-linha h3 { font:400 1.8rem/1.1 "Bebas Neue",sans-serif; margin:5px 0 7px; overflow-wrap:anywhere; }
-.gp-linha-info > p { color:#565361; font-size:.81rem; line-height:1.5; max-width:740px; }
-.gp-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
-.gp-tag { background:var(--highlight1); padding:5px 9px; font-size:.66rem; font-weight:900; text-transform:uppercase; }
-.gp-tag--estado { background:#dbe0ff; }
-.gp-tag--neutra { background:#e4e1eb; }
-.gp-linha-acoes,.gp-acoes { display:flex; gap:9px; flex-wrap:wrap; align-items:center; }
-.gp-botao { padding:11px 13px; border:2px solid var(--second-black); border-radius:3px; text-decoration:none; font:800 .74rem "Inter",sans-serif; cursor:pointer; background:var(--base-white); color:var(--second-black); white-space:nowrap; }
-.gp-botao:hover { background:var(--highlight1); }
-.gp-botao--editar { background:var(--highlight1); }
-.gp-botao--simples { background:transparent; }
-.gp-botao--perigo-texto { border-color:#cf361e; color:#ae2c19; }
-.gp-botao--perigo { background:#c73d25; color:white; border-color:#96230f; }
-.gp-botao--perigo:hover { background:#a32d18; }
-.gp-botao:disabled,.gp-acoes button:disabled { opacity:.6; cursor:wait; }
-.gp-mensagem,.gp-feedback { padding:23px; border:1px dashed #85818e; color:#504d57; line-height:1.5; font-size:.85rem; }
-.gp-feedback { margin:15px 0; border-color:#c73d25; color:#912516; }
-.gp-editor { background:#e7e4f1; border:2px solid var(--second-black); box-shadow:6px 6px 0 var(--highlight2); margin-top:56px; padding:32px; scroll-margin-top:110px; }
-.gp-editor[hidden],.gp-feedback[hidden] { display:none; }
-.gp-campos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px; }
-.gp-campo { display:flex; flex-direction:column; gap:8px; min-width:0; }
-.gp-campo--inteiro { grid-column:1/-1; }
-.gp-campo small { color:#676370; font-size:.72rem; }
-.gp-acoes { margin-top:24px; }
-.gp-dialog { border:0; padding:0; max-width:min(490px,calc(100% - 28px)); width:100%; margin:auto; background:var(--base-white); box-shadow:8px 8px 0 var(--highlight2); }
-.gp-dialog::backdrop { background:rgba(10,10,12,.75); }
-.gp-dialog-conteudo { border:3px solid var(--second-black); padding:30px; }
-.gp-dialog h2 { font:400 2.8rem "Bebas Neue",sans-serif; margin:12px 0; }
-.gp-dialog p { color:#5b5764; line-height:1.55; font-size:.87rem; }
-.gp-dialog .gp-feedback { color:#912516; }
-.gp-secao { scroll-margin-top:120px; }
-@media(max-width:820px) { .gp-linha { align-items:stretch; flex-direction:column; } .gp-linha-acoes { justify-content:flex-start; } .gp-hero > strong { display:none; } }
-@media(max-width:630px) { .gp-topo,.gp-editor-topo { flex-direction:column; align-items:stretch; } .gp-filtros { flex-direction:column; align-items:stretch; } .gp-filtro-estado { flex:auto; } .gp-editor { padding:20px; } .gp-campos { grid-template-columns:1fr; } .gp-campo--inteiro { grid-column:auto; } .gp-novo { width:100%; } }
+.gestor-projetos {
+  width: 100%;
+}
+.gp-hero {
+  background: var(--second-black);
+  color: var(--base-white);
+  padding: 44px 5% 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 5px solid var(--highlight2);
+}
+.gp-hero > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.gp-voltar {
+  color: var(--highlight1);
+  text-decoration: none;
+  font:
+    400 1.1rem "Bebas Neue",
+    sans-serif;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--highlight1);
+  margin-bottom: 27px;
+}
+.gp-rotulo {
+  color: var(--highlight1);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.gp-hero h2 {
+  font:
+    400 clamp(3.2rem, 5vw, 5.5rem)/0.95 "Bebas Neue",
+    sans-serif;
+  margin: 12px 0;
+}
+.gp-hero h2 span {
+  color: var(--highlight1);
+}
+.gp-hero p {
+  color: #cbc9d5;
+  line-height: 1.6;
+  font-size: 0.87rem;
+  max-width: 560px;
+}
+.gp-hero > strong {
+  color: var(--highlight1);
+  font:
+    400 clamp(4rem, 8vw, 9rem)/1 "Bebas Neue",
+    sans-serif;
+  white-space: nowrap;
+}
+.gp-hero > strong span {
+  color: var(--base-white);
+}
+.gp-conteudo {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 45px 5% 90px;
+}
+.gp-topo,
+.gp-editor-topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.gp-indice {
+  color: var(--highlight2);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+.gp-topo h2,
+.gp-editor h2 {
+  font:
+    400 clamp(2.3rem, 3vw, 3.4rem)/1 "Bebas Neue",
+    sans-serif;
+  margin: 11px 0;
+}
+.gp-topo p,
+.gp-editor-topo p {
+  color: #696674;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.gp-novo {
+  white-space: nowrap;
+  font-size: 0.83rem;
+}
+.gp-filtros {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+}
+.gp-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.gp-busca span,
+.gp-campo > span {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+}
+.gp-busca input,
+.gp-busca select,
+.gp-campo input,
+.gp-campo select,
+.gp-campo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 2px solid var(--second-black);
+  border-radius: 3px;
+  padding: 13px 14px;
+  background: #fff;
+  color: var(--second-black);
+  font:
+    400 0.9rem "Inter",
+    sans-serif;
+}
+.gp-busca input:focus,
+.gp-busca select:focus,
+.gp-campo input:focus,
+.gp-campo textarea:focus,
+.gp-campo select:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--highlight2);
+}
+.gp-filtro-estado {
+  flex: 0 1 260px;
+}
+.gp-contador {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #625e6c;
+  margin: 25px 0 15px;
+}
+.gp-lista {
+  border-top: 2px solid var(--second-black);
+}
+.gp-linha {
+  padding: 23px 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  align-items: center;
+  border-bottom: 1px solid #bcb9c7;
+}
+.gp-linha-info {
+  min-width: 0;
+  flex: 1;
+}
+.gp-linha-codigo {
+  color: var(--highlight2);
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.gp-linha h3 {
+  font:
+    400 1.8rem/1.1 "Bebas Neue",
+    sans-serif;
+  margin: 5px 0 7px;
+  overflow-wrap: anywhere;
+}
+.gp-linha-info > p {
+  color: #565361;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  max-width: 740px;
+}
+.gp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+}
+.gp-tag {
+  background: var(--highlight1);
+  padding: 5px 9px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.gp-tag--estado {
+  background: #dbe0ff;
+}
+.gp-tag--neutra {
+  background: #e4e1eb;
+}
+.gp-linha-acoes,
+.gp-acoes {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.gp-botao {
+  padding: 11px 13px;
+  border: 2px solid var(--second-black);
+  border-radius: 3px;
+  text-decoration: none;
+  font:
+    800 0.74rem "Inter",
+    sans-serif;
+  cursor: pointer;
+  background: var(--base-white);
+  color: var(--second-black);
+  white-space: nowrap;
+  transition: all 0.1s linear;
+}
+.gp-botao:hover {
+  background: var(--highlight1);
+}
+.gp-botao--editar {
+  background: var(--highlight1);
+}
+.gp-botao--simples {
+  background: transparent;
+}
+.gp-botao--perigo-texto {
+  border-color: #cf361e;
+  color: #ae2c19;
+}
+.gp-botao--perigo-texto:hover {
+    background: #c73d25;
+    color: white;
+    border-color: #96230f;
+}
+.gp-botao--perigo {
+  background: #c73d25;
+  color: white;
+  border-color: #96230f;
+}
+.gp-botao--perigo:hover {
+  background: #a32d18;
+}
+.gp-botao:disabled,
+.gp-acoes button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.gp-mensagem,
+.gp-feedback {
+  padding: 23px;
+  border: 1px dashed #85818e;
+  color: #504d57;
+  line-height: 1.5;
+  font-size: 0.85rem;
+}
+.gp-feedback {
+  margin: 15px 0;
+  border-color: #c73d25;
+  color: #912516;
+}
+.gp-editor {
+  background: #e7e4f1;
+  border: 2px solid var(--second-black);
+  box-shadow: 6px 6px 0 var(--highlight2);
+  margin-top: 56px;
+  padding: 32px;
+  scroll-margin-top: 110px;
+}
+.gp-editor[hidden],
+.gp-feedback[hidden] {
+  display: none;
+}
+.gp-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+.gp-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.gp-campo--inteiro {
+  grid-column: 1/-1;
+}
+.gp-campo small {
+  color: #676370;
+  font-size: 0.72rem;
+}
+.gp-acoes {
+  margin-top: 24px;
+}
+.gp-dialog {
+  border: 0;
+  padding: 0;
+  max-width: min(490px, calc(100% - 28px));
+  width: 100%;
+  margin: auto;
+  background: var(--base-white);
+  box-shadow: 8px 8px 0 var(--highlight2);
+}
+.gp-dialog::backdrop {
+  background: rgba(10, 10, 12, 0.75);
+}
+.gp-dialog-conteudo {
+  border: 3px solid var(--second-black);
+  padding: 30px;
+}
+.gp-dialog h2 {
+  font:
+    400 2.8rem "Bebas Neue",
+    sans-serif;
+  margin: 12px 0;
+}
+.gp-dialog p {
+  color: #5b5764;
+  line-height: 1.55;
+  font-size: 0.87rem;
+}
+.gp-dialog .gp-feedback {
+  color: #912516;
+}
+.gp-secao {
+  scroll-margin-top: 120px;
+}
+@media (max-width: 820px) {
+  .gp-linha {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .gp-linha-acoes {
+    justify-content: flex-start;
+  }
+  .gp-hero > strong {
+    display: none;
+  }
+}
+@media (max-width: 630px) {
+  .gp-topo,
+  .gp-editor-topo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gp-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gp-filtro-estado {
+    flex: auto;
+  }
+  .gp-editor {
+    padding: 20px;
+  }
+  .gp-campos {
+    grid-template-columns: 1fr;
+  }
+  .gp-campo--inteiro {
+    grid-column: auto;
+  }
+  .gp-novo {
+    width: 100%;
+  }
+}

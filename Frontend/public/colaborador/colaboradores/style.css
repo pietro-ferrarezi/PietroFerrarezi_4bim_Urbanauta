@@ -1,0 +1,315 @@
+.equipe {
+  max-width: 1500px;
+  margin: auto;
+  min-height: 75vh;
+}
+.equipe__topo {
+  background: var(--second-black);
+  color: var(--base-white);
+  padding: 48px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.equipe__voltar {
+  color: #c9c7d3;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.equipe__voltar:hover {
+  color: var(--highlight1);
+}
+.equipe__kicker {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  color: var(--highlight2);
+  font-weight: 900;
+  margin: 16px 0 9px;
+}
+.equipe__topo .equipe__kicker {
+  color: var(--highlight1);
+}
+.equipe__topo h2 {
+  font:
+    400 clamp(3.5rem, 7vw, 6rem)/0.95 "Bebas Neue",
+    sans-serif;
+}
+.equipe__topo h2 span {
+  color: var(--highlight1);
+}
+.equipe__intro {
+  max-width: 650px;
+  color: #cac8d2;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+.equipe__selo {
+  font:
+    400 2.4rem/0.95 "Bebas Neue",
+    sans-serif;
+  padding: 26px;
+  background: var(--highlight2);
+  border: 3px solid var(--highlight1);
+  white-space: nowrap;
+  text-align: center;
+}
+.equipe__conteudo {
+  padding: 35px 5% 85px;
+}
+.equipe__resumo {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-bottom: 2px solid var(--second-black);
+  padding-bottom: 25px;
+}
+.equipe__resumo strong {
+  font:
+    400 4.6rem/1 "Bebas Neue",
+    sans-serif;
+  color: var(--highlight2);
+}
+.equipe__resumo span {
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+.equipe__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-top: 22px;
+}
+.equipe__cabecalho h3 {
+  font:
+    400 2.7rem/1 "Bebas Neue",
+    sans-serif;
+}
+.equipe__nota {
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+  color: #656270;
+}
+.equipe__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+.equipe__busca {
+  flex: 2;
+  min-width: 230px;
+}
+.equipe__filtro {
+  flex: 1;
+  min-width: 180px;
+}
+.equipe__filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.71rem;
+  font-weight: 900;
+}
+.equipe__filtros input,
+.equipe__filtros select {
+  padding: 13px;
+  border: 2px solid var(--second-black);
+  border-radius: 3px;
+  background: white;
+  font:
+    500 0.88rem "Inter",
+    sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+.equipe__lista {
+  border-top: 3px solid var(--second-black);
+}
+.equipe__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 21px 8px;
+  border-bottom: 1px solid #cbc8d2;
+}
+.equipe__pessoa {
+  min-width: 0;
+}
+.equipe__pessoa h4 {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.equipe__pessoa p {
+  font-size: 0.83rem;
+  color: #696673;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.equipe__acoes {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.equipe__papel {
+  padding: 6px 10px;
+  border: 1px solid #bdb8cb;
+  font-size: 0.69rem;
+  font-weight: 900;
+}
+.equipe__papel--admin {
+  background: var(--highlight2);
+  color: white;
+  border-color: var(--highlight2);
+}
+.equipe__papel--gestor {
+  background: var(--highlight1);
+  border-color: var(--second-black);
+}
+.equipe__botao {
+  cursor: pointer;
+  background: var(--highlight1);
+  border: 2px solid var(--second-black);
+  padding: 11px 13px;
+  font:
+    800 0.75rem "Inter",
+    sans-serif;
+  white-space: nowrap;
+}
+.equipe__botao:hover {
+  background: var(--highlight3);
+}
+.equipe__botao--remover {
+  background: white;
+}
+.equipe__botao--remover:hover {
+  background: #ffded3;
+}
+.equipe__botao:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.equipe__mensagem {
+  padding: 14px;
+  margin: 18px 0;
+  border: 2px solid var(--second-black);
+  background: #e7fbbb;
+  font-weight: 700;
+}
+.equipe__mensagem--erro {
+  background: #ffe2d9;
+}
+.equipe__vazio {
+  padding: 30px 5px;
+  color: #64616d;
+}
+.equipe button:focus-visible,
+.equipe input:focus-visible,
+.equipe select:focus-visible {
+  outline: 3px solid var(--highlight2);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .equipe__selo {
+    display: none;
+  }
+  .equipe__topo {
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+  .equipe__linha {
+    align-items: start;
+    flex-direction: column;
+  }
+  .equipe__acoes {
+    justify-content: flex-start;
+  }
+  .equipe__nota {
+    display: none;
+  }
+}
+
+.equipe__inativo {
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #a52e20;
+}
+.equipe__acoes .equipe__botao {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Busca separada dos voluntários, sem carregar toda a base de usuários. */
+.equipe__busca-painel {
+  border: 2px solid var(--second-black);
+  background: white;
+  padding: 24px;
+  margin-bottom: 42px;
+  box-shadow: 5px 5px 0 var(--highlight2);
+}
+.equipe__busca-painel h3 {
+  font:
+    400 clamp(2rem, 4vw, 2.8rem)/1 "Bebas Neue",
+    sans-serif;
+}
+.equipe__busca-painel > p {
+  font-size: 0.87rem;
+  margin-top: 10px;
+  color: #5d5965;
+  line-height: 1.6;
+}
+.equipe__busca-form {
+  margin-top: 24px;
+}
+.equipe__busca-form label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.equipe__busca-controles {
+  display: flex;
+  gap: 10px;
+}
+.equipe__busca-controles input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--second-black);
+  font:
+    500 0.9rem "Inter",
+    sans-serif;
+}
+.equipe__busca-painel .equipe__resultado-aviso {
+  font-size: 0.78rem;
+  margin: 14px 0 0;
+}
+.equipe__resultados {
+  margin-top: 12px;
+  border-top: 2px solid var(--second-black);
+}
+.equipe__linha--resultado {
+  background: #f8f7fc;
+}
+.equipe__identificador {
+  display: inline-block;
+  margin-top: 7px;
+  color: #66616e;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+@media (max-width: 700px) {
+  .equipe__busca-controles {
+    flex-direction: column;
+  }
+  .equipe__busca-controles button {
+    width: 100%;
+  }
+}

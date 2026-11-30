@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 import gerenciamentoController from "../controllers/gerenciamento_controller.js";
 import gerenciamentoProjetosController from "../controllers/gerenciamento_projetos_controller.js";
 import gerenciamentoPeticoesController from "../controllers/gerenciamento_peticoes_controller.js";
+import gerenciamentoColaboradoresController from "../controllers/gerenciamento_colaboradores_controller.js";
 import gestorMiddleware from "../Middleware/gestor.js";
 import { authMiddleware, authAPI } from "../Middleware/auth.js";
 
@@ -68,6 +69,24 @@ router.get("/peticoes/dados", authAPI, gestorMiddleware, gerenciamentoPeticoesCo
 router.post("/peticoes", authAPI, gestorMiddleware, gerenciamentoPeticoesController.criar);
 router.put("/peticoes/:id", authAPI, gestorMiddleware, gerenciamentoPeticoesController.editar);
 router.delete("/peticoes/:id", authAPI, gestorMiddleware, gerenciamentoPeticoesController.excluir);
+
+function somenteAdmin(req, res, next) {
+  if (!req.gestor?.administrador) {
+    return res.status(403).json({ message: "Acesso exclusivo de administradores." });
+  }
+  next();
+}
+
+router.get("/colaboradores", authMiddleware, gestorMiddleware, somenteAdmin, (req, res) => {
+  res.set("Cache-Control", "private, no-store");
+  res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "AreaColaborador", "colaboradores", "colaboradores.html"));
+});
+router.get("/colaboradores/dados", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.listar);
+router.get("/colaboradores/buscar", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.buscarVoluntarios);
+router.post("/colaboradores/:id", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.adicionar);
+router.delete("/colaboradores/:id", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.remover);
+router.post("/colaboradores/:id/administrador", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.promoverAdministrador);
+router.delete("/colaboradores/:id/administrador", authAPI, gestorMiddleware, somenteAdmin, gerenciamentoColaboradoresController.rebaixarAdministrador);
 
 
 export default router;
