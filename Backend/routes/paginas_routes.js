@@ -36,4 +36,10 @@ router.get("/recuperar-senha", (_req, res) => {
     return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "Auth", "recuperar_senha.html"))
 })
 
+router.get("/checkin/:codigo",(_req,res)=>{
+    res.set("Cache-Control","private, no-store")
+    res.set("Referrer-Policy","no-referrer")
+    return res.sendFile(path.join(__dirname,"..","..","Frontend","paginas","Auth","checkin.html"))
+})
+
 export default router

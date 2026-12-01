@@ -82,4 +82,10 @@ router.get("/peticoes/:id", authMiddleware, (req, res) => {
   );
 });
 
+router.get("/mapa",authMiddleware,(_req,res)=>{
+  return res.sendFile(path.join(__dirname,"..","..","Frontend","paginas","AreaVoluntario","iniciativas","mapa.html"));
+});
+router.get("/iniciativas/:id",authMiddleware,(_req,res)=>{
+  return res.sendFile(path.join(__dirname,"..","..","Frontend","paginas","AreaVoluntario","iniciativas","iniciativa.html"));
+});
 export default router;

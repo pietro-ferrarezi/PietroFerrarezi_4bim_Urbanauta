@@ -38,7 +38,13 @@ function validar(body) {
       !formato.test(inicio) || (fim && !formato.test(fim)) ||
       !Number.isInteger(vagas) || vagas < 1 || vagas > 2147483647 || !projeto || !estado ||
       Number.isNaN(Date.parse(inicio)) || (fim && (Number.isNaN(Date.parse(fim)) || fim < inicio))) return null;
-  return { titulo, descricao, localizacao, inicio, fim: fim || null, vagas, projeto, estado };
+  const lat = body.latitude, lon = body.longitude;
+  const vazio = v => v == null || v === "";
+  if (vazio(lat) !== vazio(lon)) return null;
+  if (!vazio(lat) && (typeof lat !== "number" || typeof lon !== "number" ||
+      !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat)>90 || Math.abs(lon)>180)) return null;
+  return { titulo, descricao, localizacao, inicio, fim: fim || null, vagas, projeto, estado,
+    latitude: vazio(lat) ? null : lat, longitude: vazio(lon) ? null : lon };
 }
 
 async function projetos(req, res) {
@@ -60,7 +66,7 @@ async function listar(req, res) {
       SELECT i.id_iniciativa, i.titulo, i.descricao, i.localizacao,
         to_char(i.data_inicio, 'YYYY-MM-DD"T"HH24:MI') AS data_inicio,
         to_char(i.data_fim, 'YYYY-MM-DD"T"HH24:MI') AS data_fim,
-        i.vagas, i.id_projeto, i.id_estado, p.titulo AS projeto, e.nome AS estado,
+        i.vagas, i.id_projeto, i.id_estado, i.latitude, i.longitude, p.titulo AS projeto, e.nome AS estado,
         COUNT(mi.id_manifestacao) FILTER (WHERE mi.id_estado = 1)::int AS pendentes,
         COUNT(mi.id_manifestacao) FILTER (WHERE mi.id_estado = 2)::int AS aceitas,
         COUNT(mi.id_manifestacao) FILTER (WHERE mi.id_estado = 3)::int AS negadas
@@ -91,9 +97,9 @@ async function criar(req, res) {
     const { rows: estados } = await client.query("SELECT 1 FROM Estado_Atividade WHERE id_estado_ativ = $1", [d.estado]);
     if (!estados.length) { await client.query("ROLLBACK"); return res.status(400).json({ message: "Estado inválido." }); }
     const { rows } = await client.query(`INSERT INTO Iniciativa
-      (titulo, descricao, localizacao, data_inicio, data_fim, vagas, id_projeto, id_estado)
-      VALUES ($1,$2,$3,$4::timestamp,$5::timestamp,$6,$7,$8) RETURNING id_iniciativa`,
-      [d.titulo,d.descricao,d.localizacao,d.inicio,d.fim,d.vagas,d.projeto,d.estado]);
+      (titulo, descricao, localizacao, data_inicio, data_fim, vagas, id_projeto, id_estado, latitude, longitude)
+      VALUES ($1,$2,$3,$4::timestamp,$5::timestamp,$6,$7,$8,$9,$10) RETURNING id_iniciativa`,
+      [d.titulo,d.descricao,d.localizacao,d.inicio,d.fim,d.vagas,d.projeto,d.estado,d.latitude,d.longitude]);
     await client.query(`INSERT INTO Responsavel_Iniciativa (id_iniciativa,id_colaborador) VALUES ($1,$2)`,
       [rows[0].id_iniciativa,autor[0].id_colaborador]);
     await client.query("COMMIT");
@@ -111,19 +117,21 @@ async function editar(req, res) {
     const { rows: perm } = await client.query(`SELECT i.id_iniciativa FROM Iniciativa i
       WHERE i.id_iniciativa = $3 AND ${acessoIniciativa} FOR UPDATE OF i`, [...gerente(req),id]);
     if (!perm.length) { await client.query("ROLLBACK"); return res.status(404).json({ message: "Atividade não encontrada ou sem permissão." }); }
-    const { rows: proj } = await client.query(`SELECT p.id_projeto FROM Projeto p
-      WHERE p.id_projeto = $3 AND ${acessoProjeto}`, [...gerente(req),d.projeto]);
-    if (!proj.length) { await client.query("ROLLBACK"); return res.status(403).json({ message: "Você não pode vincular a atividade a esse projeto." }); }
     const { rows: atual } = await client.query("SELECT id_projeto FROM Iniciativa WHERE id_iniciativa = $1", [id]);
     if (atual[0].id_projeto !== d.projeto) {
+      const { rows: proj } = await client.query(`SELECT p.id_projeto FROM Projeto p
+        WHERE p.id_projeto = $3 AND ${acessoProjeto}`, [...gerente(req),d.projeto]);
+      if (!proj.length) { await client.query("ROLLBACK"); return res.status(403).json({ message: "Você não pode vincular a atividade a esse projeto." }); }
       const { rows: depend } = await client.query("SELECT 1 FROM Manifestacao_Interesse WHERE id_iniciativa = $1 LIMIT 1", [id]);
       if (depend.length) { await client.query("ROLLBACK"); return res.status(409).json({ message: "Não é possível mudar de projeto uma atividade com manifestações registradas." }); }
     }
     const { rows: ocupadas } = await client.query("SELECT COUNT(*)::int AS total FROM Manifestacao_Interesse WHERE id_iniciativa = $1 AND id_estado = 2", [id]);
     if (d.vagas < ocupadas[0].total) { await client.query("ROLLBACK"); return res.status(409).json({ message: `Já existem ${ocupadas[0].total} solicitações aceitas. Aumente o número de vagas.` }); }
     await client.query(`UPDATE Iniciativa SET titulo=$1, descricao=$2, localizacao=$3,
-      data_inicio=$4::timestamp, data_fim=$5::timestamp, vagas=$6, id_projeto=$7, id_estado=$8
-      WHERE id_iniciativa=$9`, [d.titulo,d.descricao,d.localizacao,d.inicio,d.fim,d.vagas,d.projeto,d.estado,id]);
+      data_inicio=$4::timestamp, data_fim=$5::timestamp, vagas=$6, id_projeto=$7, id_estado=$8,
+      latitude=$10, longitude=$11,
+      checkin_aberto=CASE WHEN $8=3 OR data_inicio IS DISTINCT FROM $4::timestamp OR data_fim IS DISTINCT FROM $5::timestamp THEN FALSE ELSE checkin_aberto END
+      WHERE id_iniciativa=$9`, [d.titulo,d.descricao,d.localizacao,d.inicio,d.fim,d.vagas,d.projeto,d.estado,id,d.latitude,d.longitude]);
     await client.query("COMMIT");
     return res.json({ message: "Atividade atualizada." });
   } catch(e) { await client.query("ROLLBACK"); return falha(res,e); }
@@ -158,10 +166,12 @@ async function manifestacoes(req,res) {
       WHERE i.id_iniciativa=$3 AND ${acessoIniciativa}`, [...gerente(req),id]);
     if (!perm.rowCount) return res.status(404).json({ message: "Atividade não encontrada ou sem permissão." });
     const { rows } = await pool.query(`SELECT mi.id_manifestacao, mi.id_estado, em.nome AS estado,
-      mi.data, u.id_usuario, u.nome, u.email
+      mi.data, u.id_usuario, u.nome, u.email,
+      pa.id_estado AS estado_participacao, pa.data_confirmacao
       FROM Manifestacao_Interesse mi JOIN Voluntario v ON v.id_voluntario=mi.id_voluntario
       JOIN Usuario u ON u.id_usuario=v.id_usuario
       JOIN Estado_Manifestacao em ON em.id_estado_manis=mi.id_estado
+      LEFT JOIN Participacao pa ON pa.id_manifestacao=mi.id_manifestacao
       WHERE mi.id_iniciativa=$1 ORDER BY mi.id_estado, mi.data, mi.id_manifestacao`, [id]);
     return res.json({ manifestacoes: rows, vagas: perm.rows[0].vagas, aceitas: rows.filter(x=>x.id_estado===2).length });
   } catch(e) { return falha(res,e); }
@@ -218,4 +228,69 @@ async function aceitarPendentes(req,res) {
   } catch(e) {await client.query("ROLLBACK");return falha(res,e);} finally {client.release();}
 }
 
-export default {projetos,listar,criar,editar,excluir,manifestacoes,decidir,aceitarPendentes};
+// A página de gestão usa a mesma política de acesso que as operações do CRUD.
+async function detalhe(req,res) {
+  const id=numero(req.params.id);
+  if (!id) return res.status(400).json({message:"ID inválido."});
+  res.set("Cache-Control","private, no-store");
+  try {
+    const {rows:[i]}=await pool.query(`
+      SELECT i.id_iniciativa,i.titulo,i.descricao,i.localizacao,i.latitude,i.longitude,
+        to_char(i.data_inicio,'YYYY-MM-DD"T"HH24:MI') AS data_inicio,
+        to_char(i.data_fim,'YYYY-MM-DD"T"HH24:MI') AS data_fim,
+        i.vagas,i.id_projeto,i.id_estado,p.titulo AS projeto,e.nome AS estado,
+        i.codigo_checkin,i.checkin_aberto
+      FROM Iniciativa i JOIN Projeto p ON p.id_projeto=i.id_projeto
+      JOIN Estado_Atividade e ON e.id_estado_ativ=i.id_estado
+      WHERE i.id_iniciativa=$3 AND ${acessoIniciativa}
+    `,[...gerente(req),id]);
+    if (!i) return res.status(404).json({message:"Iniciativa não encontrada ou sem permissão."});
+    return res.json({iniciativa:i,public_base_url:process.env.APP_PUBLIC_URL || null,geocodificacao:Boolean(process.env.GEOAPIFY_API_KEY)});
+  } catch(e) { return falha(res,e); }
+}
+
+async function checkin(req,res) {
+  const id=numero(req.params.id), aberto=req.body?.aberto;
+  if (!id || typeof aberto!=="boolean") return res.status(400).json({message:"Dados inválidos."});
+  try {
+    const {rows:[i]}=await pool.query(`UPDATE Iniciativa i SET checkin_aberto=$4
+      WHERE i.id_iniciativa=$3 AND ${acessoIniciativa} AND (NOT $4 OR i.id_estado IN (1,2))
+      RETURNING checkin_aberto`,[...gerente(req),id,aberto]);
+    if (!i) return res.status(409).json({message:"Iniciativa concluída, inexistente ou sem permissão."});
+    return res.json({aberto:i.checkin_aberto,message:aberto?"Check-in aberto. A janela de horário também será verificada.":"Check-in encerrado."});
+  } catch(e){return falha(res,e);}
+}
+
+async function confirmarPresenca(req,res) {
+  const id=numero(req.params.id),mid=numero(req.params.manifestacaoId);
+  if(!id||!mid)return res.status(400).json({message:"ID inválido."});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const {rows:[i]}=await client.query(`SELECT i.id_iniciativa,i.id_estado,
+      (CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo') >= i.data_inicio - INTERVAL '1 hour'
+      AND (CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo') <= COALESCE(i.data_fim+INTERVAL '2 hours',i.data_inicio+INTERVAL '12 hours') AS no_horario
+      FROM Iniciativa i WHERE i.id_iniciativa=$3 AND ${acessoIniciativa} FOR UPDATE OF i`,[...gerente(req),id]);
+    if(!i){await client.query("ROLLBACK");return res.status(404).json({message:"Iniciativa não encontrada ou sem permissão."});}
+    const {rows:[m]}=await client.query(`SELECT mi.id_manifestacao,pa.id_estado AS estado_participacao
+      FROM Manifestacao_Interesse mi JOIN Voluntario v ON v.id_voluntario=mi.id_voluntario
+      JOIN Usuario u ON u.id_usuario=v.id_usuario
+      LEFT JOIN Participacao pa ON pa.id_manifestacao=mi.id_manifestacao
+      WHERE mi.id_manifestacao=$1 AND mi.id_iniciativa=$2 AND mi.id_estado=2 AND u.ativo AND u.email_verificado_em IS NOT NULL
+      FOR UPDATE OF mi`,[mid,id]);
+    if(!m||m.estado_participacao===3){await client.query("ROLLBACK");return res.status(409).json({message:"Apenas inscrições aceitas e não desistentes podem confirmar presença."});}
+    if(m.estado_participacao===2){await client.query("COMMIT");return res.json({message:"Presença já confirmada."});}
+    // Alternativa ao celular, pelo responsável, inclusive após o encontro.
+    if(!i.no_horario && i.id_estado!==3){
+      await client.query("ROLLBACK");return res.status(409).json({message:"Fora do horário da iniciativa. A confirmação manual posterior é possível após concluir a iniciativa."});
+    }
+    await client.query(`INSERT INTO Participacao(data_confirmacao,id_manifestacao,id_estado)
+      VALUES(CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo',$1,2)
+      ON CONFLICT(id_manifestacao) DO UPDATE SET id_estado=2,data_confirmacao=EXCLUDED.data_confirmacao
+      WHERE Participacao.id_estado=1`,[mid]);
+    await client.query("COMMIT");
+    return res.json({message:"Presença confirmada."});
+  }catch(e){await client.query("ROLLBACK");return falha(res,e);}finally{client.release();}
+}
+
+export default {projetos,listar,criar,editar,excluir,manifestacoes,decidir,aceitarPendentes,detalhe,checkin,confirmarPresenca};

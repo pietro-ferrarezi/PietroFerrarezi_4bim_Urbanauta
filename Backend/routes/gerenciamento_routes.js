@@ -12,6 +12,7 @@ import gerenciamentoPeticoesController from "../controllers/gerenciamento_petico
 import gerenciamentoColaboradoresController from "../controllers/gerenciamento_colaboradores_controller.js";
 import gerenciamentoIniciativasController from "../controllers/gerenciamento_iniciativas_controller.js";
 import imagemProjeto from "../controllers/imagem_projeto_controller.js";
+import geocodificacao from "../controllers/geocodificacao_controller.js";
 import { receberImagem } from "../Middleware/upload.js";
 import { limitarRequisicoes } from "../Middleware/limite.js";
 import gestorMiddleware from "../Middleware/gestor.js";
@@ -106,4 +107,13 @@ router.get("/iniciativas/:id/manifestacoes", authAPI, gestorMiddleware, gerencia
 router.patch("/iniciativas/:id/manifestacoes/:manifestacaoId", authAPI, gestorMiddleware, gerenciamentoIniciativasController.decidir);
 router.post("/iniciativas/:id/aceitar-pendentes", authAPI, gestorMiddleware, gerenciamentoIniciativasController.aceitarPendentes);
 
+router.get("/iniciativas/geocodificar", authAPI, gestorMiddleware, limitarRequisicoes(30,60_000), geocodificacao.buscar);
+router.get("/iniciativas/:id/dados", authAPI, gestorMiddleware, gerenciamentoIniciativasController.detalhe);
+router.patch("/iniciativas/:id/checkin", authAPI, gestorMiddleware, gerenciamentoIniciativasController.checkin);
+router.post("/iniciativas/:id/manifestacoes/:manifestacaoId/presenca", authAPI, gestorMiddleware, gerenciamentoIniciativasController.confirmarPresenca);
+router.get("/iniciativas/:id", authMiddleware, gestorMiddleware, (req,res)=>{
+  if(req.params.id!=="nova" && !/^\d+$/.test(req.params.id))return res.status(404).send("Iniciativa não encontrada.");
+  res.set("Cache-Control","private, no-store");
+  return res.sendFile(path.join(__dirname,"..","..","Frontend","paginas","AreaColaborador","iniciativas","gerenciar.html"));
+});
 export default router;
