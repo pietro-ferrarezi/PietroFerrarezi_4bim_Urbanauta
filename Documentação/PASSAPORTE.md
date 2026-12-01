@@ -7,7 +7,7 @@
 - Execute npm run test:passaporte e npm run dev.
 
 ## Funcionalidades
-- Clique no avatar de qualquer área para abrir /passaporte. O Passaporte abre como documento separado, sem menu ou rodapé global. O botão Voltar ao site retorna à área anterior quando conhecida, ou à área voluntária. As páginas internas de carimbos, registros e conta são alternadas sem recarregar.
+- Clique no avatar de qualquer área para abrir /passaporte. O Passaporte abre como documento separado, sem menu ou rodapé global. O botão Voltar ao site retorna à área anterior quando conhecida, ou à área voluntária. A credencial é um passe horizontal com canhoto de indicadores; abaixo, as seções Carimbos, Histórico e Minha conta são alternadas sem recarregar.
 - GET /usuarios/passaporte agrega dados do usuário da sessão, inscrições, participações e assinaturas; nenhum ID externo é aceito. Histórico inclui registros arquivados e desistências; indicadores e carimbos contam apenas participações concluídas (estado 2). Projetos são distintos e raízes urbanas considera categorias ambientais.
 - PATCH /usuarios/perfil altera nome. POST/DELETE /usuarios/avatar altera/remove foto. POST /usuarios/desativar exige senha, preserva dados, encerra a sessão e bloqueia o acesso. A última conta administradora ativa não pode desativar a si mesma; a reativação não foi implementada. Não cancela inscrições nem transfere responsabilidades automaticamente.
 - Upload: JPEG/PNG/WebP de até 5 MB e 20 MP, não animados. Multer recebe em memória; Sharp valida conteúdo, orienta, remove metadados e converte para WebP. Avatar 256 x 256 com recorte; projeto até 1600 x 1000 preservando proporção. Nome do arquivo = ID. O cabeçalho usa URL versionada por mtime; imagem padrão se ausente.

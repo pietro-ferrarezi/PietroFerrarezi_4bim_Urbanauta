@@ -22,7 +22,6 @@
       if (!paginas.includes(pagina) || ocupado) return;
       for (const nome of paginas) $("#pp-pagina-" + nome).hidden = nome !== pagina;
       document.querySelectorAll("[data-pagina]").forEach(b => b.setAttribute("aria-pressed", String(b === botao)));
-      $("#pp-numero-pagina").textContent = String(paginas.indexOf(pagina) + 1).padStart(2, "0");
     });
   });
   const data = v => {
@@ -62,7 +61,7 @@
     }
     const path = document.createElementNS(ns,"path");
     path.setAttribute("d",simbolos[c.id] || simbolos.agente); path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","4");path.setAttribute("stroke-linecap","round");path.setAttribute("stroke-linejoin","round");svg.append(path);
-    item.append(svg,el("h4","",c.nome),el("p","",c.descricao),el("small","",c.conquistado?"CONQUISTADO":"AINDA NÃO"));
+    item.append(svg,el("h4","",c.nome),el("p","",c.descricao),el("small","",c.conquistado?"CONQUISTADO":"A CONQUISTAR"));
     return item;
   }
   function renderizarPerfil() {

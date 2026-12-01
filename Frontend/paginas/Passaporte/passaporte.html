@@ -12,61 +12,75 @@
 </head>
 <body class="pp-experiencia">
   <main class="pp">
-    <a id="pp-voltar" class="pp-voltar" href="/voluntario"><span aria-hidden="true">←</span> VOLTAR AO SITE</a>
+    <div class="pp-topo">
+      <a id="pp-voltar" class="pp-voltar" href="/voluntario"><span aria-hidden="true">←</span> Voltar ao site</a>
+      <span class="pp-marca" aria-label="Urbanauta"><b>URBAN</b>AUTA<span aria-hidden="true">✳</span></span>
+    </div>
+    <div class="pp-titulo">
+      <div><p class="pp-kicker">CIDADE VIVA / ESPAÇO PESSOAL</p><h1>MEU PASSAPORTE<span>.</span></h1></div>
+      <p>Seu lugar na transformação da cidade.</p>
+    </div>
     <p id="pp-status" class="pp-status" role="status" aria-live="polite">Abrindo seu Passaporte...</p>
     <div id="pp-conteudo" class="pp-conteudo" hidden>
-      <div class="pp-livro">
-        <section class="pp-capa-interna" aria-labelledby="pp-titulo">
-          <div class="pp-capa__marca"><span><b>URBAN</b>AUTA</span><small>DOCUMENTO PESSOAL<br>ED. 01 / BR</small></div>
-          <div class="pp-capa__titulo"><p class="pp-kicker">PERMISSÃO PARA TRANSFORMAR.</p><h1 id="pp-titulo">PASSA<span>PORTE.</span></h1><span class="pp-capa__asterisco" aria-hidden="true">✳</span></div>
-          <div class="pp-credencial" aria-labelledby="pp-nome">
-            <div class="pp-credencial__topo"><span>IDENTIDADE URBANA</span><span id="pp-id"></span></div>
-            <div class="pp-credencial__corpo">
-              <div class="pp-retrato"><img id="pp-avatar" src="/uploads/perfis/default.jpg" alt="Sua imagem de perfil"><span aria-hidden="true">01 / ID</span></div>
-              <div class="pp-identidade"><span class="pp-kicker" id="pp-cargo"></span><h2 id="pp-nome"></h2><p id="pp-email"></p><p class="pp-verificado">✓ E-MAIL CONFIRMADO</p><p id="pp-desde"></p><button id="pp-editar" class="pp-link" type="button">EDITAR IDENTIDADE ↗</button></div>
+      <section class="pp-passe" aria-label="Credencial de participação comunitária">
+        <div class="pp-bilhete">
+          <div class="pp-bilhete__topo"><span>PASSE DE PARTICIPAÇÃO <b> / BR</b></span><span id="pp-id"></span></div>
+          <div class="pp-bilhete__corpo">
+            <div class="pp-retrato"><img id="pp-avatar" src="/uploads/perfis/default.jpg" alt="Sua imagem de perfil"><span aria-hidden="true">URBANAUTA / ID</span></div>
+            <div class="pp-identidade">
+              <p class="pp-cargo" id="pp-cargo"></p>
+              <h2 id="pp-nome"></h2>
+              <p id="pp-email"></p>
+              <div class="pp-identidade__meta"><span class="pp-verificado"><span aria-hidden="true">✓</span> E-mail confirmado</span><span id="pp-desde"></span></div>
+              <button id="pp-editar" class="pp-link" type="button">Editar perfil <span aria-hidden="true">↗</span></button>
             </div>
-            <section class="pp-canhtoto" aria-labelledby="pp-jornada">
-              <div class="pp-canhtoto__titulo"><h3 id="pp-jornada">MINHAS MARCAS</h3><span>TRAJETÓRIA / 01</span></div>
-              <div class="pp-indicadores">
-                <div><strong id="pp-atividades">0</strong><span>ATIVIDADES<br>CONCLUÍDAS</span></div>
-                <div><strong id="pp-projetos">0</strong><span>PROJETOS<br>VIVENCIADOS</span></div>
-                <div><strong id="pp-assinaturas">0</strong><span>PETIÇÕES<br>ASSINADAS</span></div>
-              </div>
-              <div class="pp-inscricoes"><span><strong id="pp-pendentes">0</strong> pendentes</span><span><strong id="pp-aceitas">0</strong> aceitas</span><span>INSCRIÇÕES</span></div>
-            </section>
+            <div class="pp-marca-dagua" aria-hidden="true">✳</div>
           </div>
-          <p class="pp-manifesto">A CIDADE NÃO<br>MUDA SOZINHA<span>.</span></p>
-          <p class="pp-capa__rodape">VÁLIDO PARA A PARTICIPAÇÃO COMUNITÁRIA <span>✳</span></p>
-        </section>
-        <section class="pp-folha" aria-label="Páginas do passaporte">
-          <div class="pp-abas" role="group" aria-label="Escolher página">
-            <button type="button" data-pagina="carimbos" aria-pressed="true" aria-controls="pp-pagina-carimbos">01 <span>CARIMBOS</span></button>
-            <button type="button" data-pagina="historico" aria-pressed="false" aria-controls="pp-pagina-historico">02 <span>REGISTROS</span></button>
-            <button type="button" data-pagina="conta" aria-pressed="false" aria-controls="pp-pagina-conta">03 <span>CONTA</span></button>
+          <div class="pp-bilhete__base"><span>A CIDADE NÃO MUDA SOZINHA.</span><span class="pp-serie" aria-hidden="true"></span></div>
+        </div>
+        <div class="pp-canhtoto" aria-labelledby="pp-jornada">
+          <div class="pp-canhtoto__topo"><h3 id="pp-jornada">MINHA JORNADA</h3><span aria-hidden="true">01 / ∞</span></div>
+          <div class="pp-indicadores">
+            <div><strong id="pp-atividades">0</strong><span>Atividades<br>concluídas</span></div>
+            <div><strong id="pp-projetos">0</strong><span>Projetos<br>vivenciados</span></div>
+            <div><strong id="pp-assinaturas">0</strong><span>Petições<br>assinadas</span></div>
           </div>
-          <div class="pp-folha__conteudo">
-            <section class="pp-secao" id="pp-pagina-carimbos" aria-labelledby="pp-carimbos">
-              <div class="pp-heading"><p class="pp-kicker">01 / VISTOS DE PARTICIPAÇÃO</p><h2 id="pp-carimbos">CARIMBOS<br>DA CIDADE.</h2><p>Experiências que deixam marcas. Cada carimbo conta um trecho da sua história.</p></div>
-              <div class="pp-progresso"><span id="pp-total-carimbos">0 / 5 CONQUISTADOS</span><span>SEM PRESSA, SEM RANKING.</span></div>
-              <div id="pp-selos" class="pp-selos"></div>
-              <p class="pp-nota">Os espaços vazios são convites para as próximas experiências.</p>
-            </section>
-            <section class="pp-secao" id="pp-pagina-historico" aria-labelledby="pp-historico" hidden>
-              <div class="pp-heading"><p class="pp-kicker">02 / ARQUIVO PESSOAL</p><h2 id="pp-historico">POR ONDE<br>EU PASSEI.</h2><p>Seus registros de participação na cidade.</p></div>
-              <div class="pp-filtros" role="group" aria-label="Filtrar histórico"><button type="button" data-filtro="inscricoes" aria-pressed="true">INSCRIÇÕES</button><button type="button" data-filtro="presencas" aria-pressed="false">PARTICIPAÇÕES</button><button type="button" data-filtro="assinaturas" aria-pressed="false">PETIÇÕES</button></div>
-              <div id="pp-historico-lista" class="pp-lista" aria-live="polite"></div>
-              <button type="button" id="pp-mais" class="pp-link" hidden>VER MAIS REGISTROS ↓</button>
-            </section>
-            <section class="pp-secao pp-conta" id="pp-pagina-conta" aria-labelledby="pp-conta" hidden>
-              <div class="pp-heading"><p class="pp-kicker">03 / IDENTIDADE E ACESSO</p><h2 id="pp-conta">MEU<br>DOCUMENTO.</h2><p>Cuide da sua identidade no Urbanauta.</p></div>
-              <div class="pp-conta__linha"><div><h3>Editar perfil</h3><p>Atualize seu nome ou foto de perfil.</p></div><button id="pp-editar-2" class="pp-acao" type="button">EDITAR ↗</button></div>
-              <div class="pp-conta__linha"><div><h3>Sair da conta</h3><p>Encerra sua sessão neste dispositivo.</p></div><button id="pp-sair" class="pp-acao" type="button">SAIR ↗</button></div>
-              <div class="pp-conta__linha pp-conta__perigo"><div><h3>Desativar conta</h3><p>Seu acesso será encerrado, mas o histórico permanece no sistema.</p></div><button id="pp-desativar" class="pp-acao" type="button">DESATIVAR</button></div>
-            </section>
-          </div>
-          <div class="pp-folha__numero" aria-hidden="true"><span>CIDADE VIVA / URBANAUTA</span><span id="pp-numero-pagina">01</span></div>
-        </section>
-      </div>
+          <div class="pp-inscricoes"><span><strong id="pp-pendentes">0</strong> inscrições pendentes</span><span><strong id="pp-aceitas">0</strong> aceitas</span></div>
+        </div>
+      </section>
+      <section class="pp-arquivo" aria-label="Minha trajetória">
+        <div class="pp-abas" role="group" aria-label="Escolher seção">
+          <button type="button" data-pagina="carimbos" aria-pressed="true" aria-controls="pp-pagina-carimbos"><span>01</span> Carimbos</button>
+          <button type="button" data-pagina="historico" aria-pressed="false" aria-controls="pp-pagina-historico"><span>02</span> Histórico</button>
+          <button type="button" data-pagina="conta" aria-pressed="false" aria-controls="pp-pagina-conta"><span>03</span> Minha conta</button>
+        </div>
+        <div class="pp-arquivo__corpo">
+          <section class="pp-secao" id="pp-pagina-carimbos" aria-labelledby="pp-carimbos">
+            <div class="pp-heading">
+              <div><h2 id="pp-carimbos">MARCAS DA CIDADE.</h2><p>Cada carimbo conta uma parte da sua história.</p></div>
+              <span class="pp-progresso" id="pp-total-carimbos">0 / 5 CONQUISTADOS</span>
+            </div>
+            <div id="pp-selos" class="pp-selos"></div>
+            <p class="pp-nota">Novos carimbos são conquistados ao participar de iniciativas e assinar petições.</p>
+          </section>
+          <section class="pp-secao" id="pp-pagina-historico" aria-labelledby="pp-historico" hidden>
+            <div class="pp-heading"><div><h2 id="pp-historico">POR ONDE EU PASSEI.</h2><p>Seus registros de participação na cidade.</p></div></div>
+            <div class="pp-filtros" role="group" aria-label="Filtrar histórico">
+              <button type="button" data-filtro="inscricoes" aria-pressed="true">Inscrições</button>
+              <button type="button" data-filtro="presencas" aria-pressed="false">Participações</button>
+              <button type="button" data-filtro="assinaturas" aria-pressed="false">Petições</button>
+            </div>
+            <div id="pp-historico-lista" class="pp-lista" aria-live="polite"></div>
+            <button type="button" id="pp-mais" class="pp-link" hidden>Ver mais registros ↓</button>
+          </section>
+          <section class="pp-secao pp-conta" id="pp-pagina-conta" aria-labelledby="pp-conta" hidden>
+            <div class="pp-heading"><div><h2 id="pp-conta">MINHA CONTA.</h2><p>Cuide da sua identidade e do seu acesso ao Urbanauta.</p></div></div>
+            <div class="pp-conta__linha"><div><h3>Editar perfil</h3><p>Atualize seu nome ou foto de perfil.</p></div><button id="pp-editar-2" class="pp-acao" type="button">Editar perfil ↗</button></div>
+            <div class="pp-conta__linha"><div><h3>Sair da conta</h3><p>Encerra sua sessão neste dispositivo.</p></div><button id="pp-sair" class="pp-acao" type="button">Sair da conta ↗</button></div>
+            <div class="pp-conta__linha pp-conta__perigo"><div><h3>Desativar conta</h3><p>Seu acesso será encerrado, mas o histórico permanece no sistema.</p></div><button id="pp-desativar" class="pp-acao" type="button">Desativar conta</button></div>
+          </section>
+        </div>
+      </section>
     </div>
   </main>
   <dialog id="pp-dialog" class="pp-dialog" aria-labelledby="pp-dialog-titulo">
