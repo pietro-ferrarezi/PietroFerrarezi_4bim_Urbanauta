@@ -19,7 +19,23 @@ body[data-area="home"] .projetos__display {
   padding-inline: 0; gap: 17px;
   grid-template-columns: repeat(4,minmax(0,1fr));
 }
-body[data-area="home"] .projeto-card { min-height: 390px; }
+body[data-area="home"] .projeto-card {
+  min-height: 390px; background: var(--ua-branco);
+  border: 1px solid #c7c3cb; border-radius: 0; box-shadow: none;
+  transition: transform .2s,box-shadow .2s,border-color .2s;
+}
+body[data-area="home"] .projeto-card:hover {
+  transform: translateY(-4px); border-color: var(--ua-asfalto);
+  box-shadow: 0 14px 30px #0a0a0c15;
+}
+body[data-area="home"] .projeto-card__tag {
+  background: var(--ua-asfalto); color: var(--ua-papel);
+  letter-spacing: .15em;
+}
+body[data-area="home"] .projeto-card:nth-child(3n+2) .projeto-card__tag { background: var(--ua-azul); }
+body[data-area="home"] .projeto-card:nth-child(3n+3) .projeto-card__tag { background: #48464f; }
+body[data-area="home"] .projeto-card__numero { color: var(--ua-azul); border-color: #d6d2d6; }
+
 body[data-area="home"] .projeto-card .primary-btt {
   background: transparent; border: 0; border-top: 1px solid #bbb6bc;
   border-radius: 0; padding: 16px 18px;
