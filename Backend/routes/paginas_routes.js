@@ -31,4 +31,9 @@ router.get("/passaporte", authMiddleware, (_req, res) => {
     return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "Passaporte", "passaporte.html"))
 })
 
+router.get("/recuperar-senha", (_req, res) => {
+    res.set("Cache-Control", "no-store")
+    return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "Auth", "recuperar_senha.html"))
+})
+
 export default router

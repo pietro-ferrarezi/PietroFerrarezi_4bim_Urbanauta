@@ -1,6 +1,6 @@
 import { pool } from "../database.js";
 
-// Também revalida sessões abertas antes da migração e contas desativadas.
+// Revalida contas ativas, confirmação de e-mail e versão da senha.
 async function validar(req, res, next, api) {
   const negar = () => api
     ? res.status(401).json({ message: "Usuário não autenticado ou e-mail não confirmado." })
@@ -8,10 +8,11 @@ async function validar(req, res, next, api) {
   if (!req.session?.userId) return negar();
   try {
     const { rowCount } = await pool.query(
-      "SELECT 1 FROM Usuario WHERE id_usuario=$1 AND ativo AND email_verificado_em IS NOT NULL",
-      [req.session.userId]);
+      "SELECT 1 FROM Usuario WHERE id_usuario=$1 AND ativo AND email_verificado_em IS NOT NULL AND senha_versao=$2",
+      [req.session.userId, req.session.senhaVersao ?? 0]);
     if (!rowCount) {
       delete req.session.userId;
+      delete req.session.senhaVersao;
       return negar();
     }
     return next();

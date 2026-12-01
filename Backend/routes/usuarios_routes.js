@@ -1,5 +1,6 @@
 import { Router } from "express";
 import usuarioController from "../controllers/usuario_controller.js";
+import recuperacao from "../controllers/recuperacao_senha_controller.js";
 import passaporte from "../controllers/passaporte_controller.js";
 import { receberImagem } from "../Middleware/upload.js";
 import { authAPI } from "../Middleware/auth.js";
@@ -19,4 +20,6 @@ router.patch("/perfil", authAPI, limitarRequisicoes(30, 15 * 60_000), passaporte
 router.post("/avatar", authAPI, limitarRequisicoes(15, 60 * 60_000), receberImagem, passaporte.editarAvatar);
 router.delete("/avatar", authAPI, limitarRequisicoes(15, 60 * 60_000), passaporte.removerAvatar);
 router.post("/desativar", authAPI, limitarRequisicoes(10, 60 * 60_000), passaporte.desativar);
+router.post("/recuperar-senha", limitarRequisicoes(10, 60 * 60_000), recuperacao.solicitar);
+router.post("/redefinir-senha", limitarRequisicoes(30, 15 * 60_000), recuperacao.redefinir);
 export default router;

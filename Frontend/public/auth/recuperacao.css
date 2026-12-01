@@ -1,0 +1,49 @@
+/* Recuperação mantém a linguagem visual das telas de autenticação. */
+.recuperacao-etapas {
+  display:flex;
+  gap:10px;
+  margin:8px 0 24px;
+  font-size:.66rem;
+  letter-spacing:.08em;
+  font-weight:800;
+}
+.recuperacao-etapas > span {
+  flex:1;
+  padding:9px 0;
+  border-bottom:2px solid var(--ua-linha);
+  color:var(--ua-muted);
+  transition:border-color .2s,color .2s;
+}
+.recuperacao-etapas > span[aria-current="step"] {
+  border-color:var(--ua-azul);
+  color:var(--ua-azul);
+}
+.recuperacao-painel:not([hidden]) { animation:recuperacao-entrada .23s ease-out both; }
+@keyframes recuperacao-entrada {
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.recuperacao-painel h2:focus { outline:none; }
+#email-destino { overflow-wrap:anywhere; }
+.recuperacao-acoes {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:9px;
+}
+.recuperacao-acoes button {
+  padding:10px 0;
+  color:var(--ua-azul);
+  font-size:.8rem;
+  text-decoration:underline;
+  font-weight:700;
+}
+.recuperacao-link { background:none; border:0; text-underline-offset:3px; }
+.recuperacao-feedback { margin-top:16px; min-height:0; }
+.recuperacao-entrar { box-sizing:border-box; text-decoration:none; }
+@media (prefers-reduced-motion:reduce) {
+  .recuperacao-painel:not([hidden]) { animation:none; }
+  .recuperacao-etapas > span { transition:none; }
+}

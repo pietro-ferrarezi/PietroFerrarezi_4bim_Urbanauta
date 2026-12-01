@@ -44,3 +44,21 @@ export function enviarCodigo(email, codigo, minutos) {
       '<p style="font-size:12px;color:#59585f">Não solicitou o cadastro? Ignore esta mensagem.</p></div></div></div>'
   });
 }
+
+export function enviarCodigoRecuperacao(email, codigo, minutos) {
+  return enviarEmail({
+    to: email,
+    subject: "Urbanauta | Recupere sua senha",
+    text: "A cidade continua esperando por você.\n\nSeu código de recuperação é: " + codigo +
+      "\nEle expira em " + minutos + " minutos e só pode ser usado uma vez. Não compartilhe.\n" +
+      "Se você não solicitou a recuperação, ignore este e-mail. Sua senha não foi alterada.",
+    html: '<div style="background:#f5f3ee;padding:28px;font-family:Arial,sans-serif;color:#0a0a0c">' +
+      '<div style="max-width:480px;margin:auto;background:#fff;border:1px solid #0a0a0c">' +
+      '<div style="background:#0a0a0c;color:#fff;padding:20px;font-weight:bold;font-size:24px"><span style="color:#73f600">URBAN</span>AUTA</div>' +
+      '<div style="padding:24px"><p style="font-size:12px;font-weight:bold">IDENTIDADE / RECUPERAÇÃO</p>' +
+      '<h1 style="font-size:26px">A CIDADE CONTINUA ESPERANDO POR VOCÊ.</h1><p>Use o código abaixo para definir uma nova senha e retomar sua jornada.</p>' +
+      '<p style="background:#73f600;padding:16px;text-align:center;font-size:32px;font-weight:bold;letter-spacing:6px">' + codigo + '</p>' +
+      '<p>Válido por ' + minutos + ' minutos e para um único uso. Nunca compartilhe este código.</p>' +
+      '<p style="font-size:12px;color:#59585f">Não solicitou a recuperação? Ignore este e-mail. Sua senha continua a mesma.</p></div></div></div>'
+  });
+}

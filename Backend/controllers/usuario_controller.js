@@ -15,14 +15,15 @@ function regenerar(req) {
 function salvar(req) {
   return new Promise((resolve, reject) => req.session.save(err => err ? reject(err) : resolve()));
 }
-async function iniciarPendencia(req, id) {
+async function iniciarPendencia(req, id, senhaVersao = 0) {
   await regenerar(req);
-  req.session.verificacao = { id, expiraEm: Date.now() + PENDENCIA_MS };
+  req.session.verificacao = { id, senhaVersao, expiraEm: Date.now() + PENDENCIA_MS };
   await salvar(req);
 }
-async function iniciarSessao(req, id) {
+async function iniciarSessao(req, id, senhaVersao = 0) {
   await regenerar(req);
   req.session.userId = id;
+  req.session.senhaVersao = senhaVersao;
   await salvar(req);
 }
 function pendencia(req) {
@@ -48,10 +49,10 @@ const auth = async (req, res) => {
     }
     if (!user.ativo) return res.status(403).json({ message: "Esta conta está desativada." });
     if (!user.email_verificado_em) {
-      await iniciarPendencia(req, user.id_usuario);
+      await iniciarPendencia(req, user.id_usuario, user.senha_versao);
       return res.status(202).json({ verificarEmail: true, message: "Confirme seu e-mail para entrar." });
     }
-    await iniciarSessao(req, user.id_usuario);
+    await iniciarSessao(req, user.id_usuario, user.senha_versao);
     return res.json({ message: "Login realizado com sucesso", user: { id: user.id_usuario, nome: user.nome, email: user.email } });
   } catch (err) { return erroInterno(res, err); }
 };
@@ -158,7 +159,7 @@ const verificarEmail = async (req, res) => {
     if (estado === "expirado") return res.status(410).json({ message: "Código expirado. Solicite outro." });
     if (estado === "bloqueado") return res.status(429).json({ message: "Limite de tentativas atingido. Solicite outro código." });
     if (estado === "incorreto") return res.status(400).json({ message: "Código incorreto." });
-    await iniciarSessao(req, id);
+    await iniciarSessao(req, id, req.session.verificacao?.senhaVersao ?? 0);
     return res.json({ message: "E-mail confirmado. Bem-vindo ao Urbanauta!" });
   } catch (err) { return erroInterno(res, err); }
 };
