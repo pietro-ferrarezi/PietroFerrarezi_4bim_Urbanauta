@@ -1,239 +1,165 @@
-import session from "express-session";
-import pgSession from "connect-pg-simple";
-const PostgreSQLStore = pgSession(session);
 import bcrypt from "bcrypt";
 import { pool } from "../database.js";
+import { emitirCodigo, confirmarCodigo } from "../services/verificacao_email.js";
 
-const auth = async (req, res) => {
-  const { email, pass } = req.body;
-
-  if (
-    typeof email !== "string" ||
-    typeof pass !== "string" ||
-    !email.trim() ||
-    !pass
-  ) {
-    return res.status(400).json({
-      message: "Email e senha são obrigatórios",
-    });
-  }
-
-  try {
-    const result = await pool.query("SELECT * FROM Usuario WHERE email = $1", [
-      email,
-    ]);
-
-    const user = result.rows[0];
-
-    if (!user) {
-      return res.status(401).json({ message: "Credenciais inválidas" });
-    }
-
-    const validPass = await bcrypt.compare(pass, user.senha);
-
-    if (!validPass) {
-      return res.status(401).json({ message: "Credenciais inválidas" });
-    }
-
-    req.session.regenerate((err) => {
-      if (err) {
-        return res.status(500).json({
-          message: "Erro ao criar sessão",
-        });
-      }
-
-      req.session.userId = user.id_usuario;
-
-      req.session.save((err) => {
-        if (err) {
-          return res.status(500).json({
-            message: "Erro ao salvar sessão",
-          });
-        }
-
-        return res.status(200).json({
-          message: "Login realizado com sucesso",
-          user: {
-            id: user.id_usuario,
-            nome: user.nome,
-            email: user.email,
-          },
-        });
-      });
-    });
-  } catch (err) {
-    console.error(err.message);
-    res.status(500).json({ message: "Erro no servidor" });
-  }
+const PENDENCIA_MS = 30 * 60 * 1000;
+const erroInterno = (res, err) => {
+  console.error("Erro na conta:", err.code || err.name);
+  return res.status(500).json({ message: "Erro interno no servidor." });
 };
 
-const logout = async (req, res) => {
-  req.session.destroy((err) => {
-    if (err) {
-      return res.status(500).json({
-        message: "Erro ao sair",
-      });
+function regenerar(req) {
+  return new Promise((resolve, reject) => req.session.regenerate(err => err ? reject(err) : resolve()));
+}
+function salvar(req) {
+  return new Promise((resolve, reject) => req.session.save(err => err ? reject(err) : resolve()));
+}
+async function iniciarPendencia(req, id) {
+  await regenerar(req);
+  req.session.verificacao = { id, expiraEm: Date.now() + PENDENCIA_MS };
+  await salvar(req);
+}
+async function iniciarSessao(req, id) {
+  await regenerar(req);
+  req.session.userId = id;
+  await salvar(req);
+}
+function pendencia(req) {
+  const p = req.session?.verificacao;
+  return p?.id && p.expiraEm > Date.now() ? p.id : null;
+}
+function semPendencia(res) {
+  return res.status(401).json({ message: "Sessão de confirmação expirada. Entre com sua senha novamente." });
+}
+const emailValido = email => /^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(email) && email.length <= 254;
+
+const auth = async (req, res) => {
+  const { email, pass } = req.body ?? {};
+  if (typeof email !== "string" || typeof pass !== "string" ||
+      !email.trim() || !pass || email.length > 254 || Buffer.byteLength(pass) > 72) {
+    return res.status(400).json({ message: "E-mail e senha inválidos." });
+  }
+  try {
+    const { rows: [user] } = await pool.query(
+      "SELECT * FROM Usuario WHERE email=$1", [email.trim().toLowerCase()]);
+    if (!user || !(await bcrypt.compare(pass, user.senha))) {
+      return res.status(401).json({ message: "Credenciais inválidas." });
     }
+    if (!user.ativo) return res.status(403).json({ message: "Esta conta está desativada." });
+    if (!user.email_verificado_em) {
+      await iniciarPendencia(req, user.id_usuario);
+      return res.status(202).json({ verificarEmail: true, message: "Confirme seu e-mail para entrar." });
+    }
+    await iniciarSessao(req, user.id_usuario);
+    return res.json({ message: "Login realizado com sucesso", user: { id: user.id_usuario, nome: user.nome, email: user.email } });
+  } catch (err) { return erroInterno(res, err); }
+};
 
-    res.clearCookie("connect.sid");
-
-    return res.json({
-      message: "Logout realizado",
-    });
+const logout = (req, res) => {
+  req.session.destroy(err => {
+    if (err) return erroInterno(res, err);
+    res.clearCookie("connect.sid", { path: "/" });
+    return res.json({ message: "Logout realizado" });
   });
 };
 
 const me = async (req, res) => {
-  const userID = req.session.userId
   try {
-    if (!userID) {
-      return res.status(401).json({ message: "Usuário não logado" });
-    }
-
-    const result = await pool.query(
-      `SELECT
-        u.ID_USUARIO AS id,
-        u.nome,
-        u.email,
-
-        EXISTS (
-            SELECT 1
-            FROM Colaborador c
-            WHERE c.ID_VOLUNTARIO = v.ID_VOLUNTARIO
-        ) AS colaborador,
-
-        EXISTS (
-            SELECT 1
-            FROM Administrador a
-            WHERE a.ID_VOLUNTARIO = v.ID_VOLUNTARIO
-        ) AS administrador
-
-      FROM Usuario u
-      INNER JOIN Voluntario v
-        ON v.ID_USUARIO = u.ID_USUARIO
-
-      WHERE u.ID_USUARIO = $1;`,
-      [userID],
-    );
-
-    if (result.rows.length === 0) {
-      return res.status(401).json({ message: "Usuário não encontrado" });
-    }
-
-    const usuario = result.rows[0];
-
-    return res.status(200).json({
-        id: usuario.id,
-        nome: usuario.nome,
-        email: usuario.email,
-        colaborador: usuario.colaborador,
-        administrador: usuario.administrador
-    });
-  } catch (err) {
-    console.log(err.message);
-    res.status(500).json({ message: "Erro interno no servidor" });
-  }
+    const { rows: [usuario] } = await pool.query(
+      `SELECT u.id_usuario AS id, u.nome, u.email,
+        EXISTS (SELECT 1 FROM Colaborador c WHERE c.id_voluntario=v.id_voluntario) AS colaborador,
+        EXISTS (SELECT 1 FROM Administrador a WHERE a.id_voluntario=v.id_voluntario) AS administrador
+        FROM Usuario u INNER JOIN Voluntario v ON v.id_usuario=u.id_usuario
+        WHERE u.id_usuario=$1 AND u.ativo AND u.email_verificado_em IS NOT NULL`,
+      [req.session.userId]);
+    if (!usuario) return res.status(401).json({ message: "Usuário não encontrado" });
+    return res.json(usuario);
+  } catch (err) { return erroInterno(res, err); }
 };
 
 const cadastrarVoluntario = async (req, res) => {
-  const { nome, email, pass } = req.body;
-
-  // Validar os dados recebidos
-  if (
-    typeof nome !== "string" ||
-    typeof email !== "string" ||
-    typeof pass !== "string" ||
-    !nome.trim() ||
-    !email.trim() ||
-    pass.length < 8
-  ) {
-    return res.status(400).json({
-      message: "Dados inválidos. A senha deve ter pelo menos 8 caracteres.",
-    });
+  const { nome, email, pass } = req.body ?? {};
+  if (typeof nome !== "string" || !nome.trim() || nome.trim().length > 100 ||
+      typeof email !== "string" || !emailValido(email.trim().toLowerCase()) ||
+      typeof pass !== "string" || pass.length < 8 || Buffer.byteLength(pass) > 72) {
+    return res.status(400).json({ message: "Informe nome, e-mail válido e senha de pelo menos 8 caracteres (até 72 bytes)." });
   }
-
-  const nomeFormatado = nome.trim();
-  const emailFormatado = email.trim().toLowerCase();
-
-  const client = await pool.connect();
-
+  let id;
   try {
-    // Iniciar transação
-    await client.query("BEGIN");
-
-    // Gerar hash da senha
     const senhaHash = await bcrypt.hash(pass, 12);
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const { rows: [usuario] } = await client.query(
+        "INSERT INTO Usuario(nome,email,senha) VALUES($1,$2,$3) RETURNING id_usuario",
+        [nome.trim(), email.trim().toLowerCase(), senhaHash]);
+      id = usuario.id_usuario;
+      await client.query("INSERT INTO Voluntario(id_usuario) VALUES($1)", [id]);
+      await client.query("COMMIT");
+    } catch (err) {
+      await client.query("ROLLBACK");
+      if (err.code === "23505") return res.status(409).json({ message: "E-mail já cadastrado. Entre para continuar a confirmação, se necessário." });
+      throw err;
+    } finally { client.release(); }
 
-    // Inserir usuário
-    const usuario = await client.query(
-      `INSERT INTO Usuario (nome, email, senha)
-             VALUES ($1, $2, $3)
-             RETURNING ID_USUARIO, nome, email`,
-      [nomeFormatado, emailFormatado, senhaHash],
-    );
-
-    const novoUsuario = usuario.rows[0];
-
-    // Inserir voluntário vinculado ao usuário
-    const voluntario = await client.query(
-      `INSERT INTO Voluntario (ID_USUARIO)
-             VALUES ($1)
-             RETURNING ID_VOLUNTARIO`,
-      [novoUsuario.id_usuario],
-    );
-
-    // Confirmar as duas inserções
-    await client.query("COMMIT");
-
-    req.session.regenerate((err) => {
-      if (err) {
-        console.error("Erro ao criar sessão:", err);
-
-        return res.status(500).json({
-          message: "Cadastro realizado, mas houve um erro ao iniciar sessão",
-        });
-      }
-
-      req.session.userId = novoUsuario.id_usuario;
-
-      req.session.save((err) => {
-        if (err) {
-          console.error("Erro ao salvar sessão:", err);
-
-          return res.status(500).json({
-            message: "Cadastro realizado, mas houve um erro ao iniciar sessão",
-          });
-        }
-
-        return res.status(201).json({
-          message: "Cadastro realizado com sucesso!",
-          user: {
-            id: novoUsuario.id_usuario,
-            nome: novoUsuario.nome,
-            email: novoUsuario.email,
-          },
-          id_voluntario: voluntario.rows[0].id_voluntario,
-        });
-      });
-    });
-  } catch (err) {
-    await client.query("ROLLBACK");
-
-    console.error("Erro ao cadastrar voluntário:", err);
-
-    // Violação de restrição UNIQUE do PostgreSQL
-    if (err.code === "23505") {
-      return res.status(409).json({
-        message: "Email já cadastrado",
-      });
+    // Uma sessão provisória não contém userId e não acessa rotas autenticadas.
+    await iniciarPendencia(req, id);
+    let resultado;
+    try { resultado = await emitirCodigo(id); }
+    catch (err) {
+      console.error("Falha na emissão:", err.code || err.name);
+      resultado = { estado: "falha_envio" };
     }
-
-    return res.status(500).json({
-      message: "Erro interno ao cadastrar voluntário",
+    return res.status(202).json({
+      verificarEmail: true, enviado: resultado.estado === "enviado",
+      message: resultado.estado === "enviado" ? "Código enviado." :
+        "Conta criada, mas não foi possível enviar o código. Tente reenviar."
     });
-  } finally {
-    client.release();
-  }
+  } catch (err) { return erroInterno(res, err); }
 };
 
-export default { auth, logout, me, cadastrarVoluntario };
+const statusVerificacao = async (req, res) => {
+  const id = pendencia(req);
+  if (!id) return semPendencia(res);
+  try {
+    const { rows: [user] } = await pool.query(
+      "SELECT email FROM Usuario WHERE id_usuario=$1 AND ativo AND email_verificado_em IS NULL", [id]);
+    if (!user) return semPendencia(res);
+    return res.json({ email: user.email });
+  } catch (err) { return erroInterno(res, err); }
+};
+
+const reenviar = async (req, res) => {
+  const id = pendencia(req);
+  if (!id) return semPendencia(res);
+  try {
+    const r = await emitirCodigo(id);
+    if (r.estado === "limite") {
+      res.set("Retry-After", String(r.retryAfter));
+      return res.status(429).json({ message: "Aguarde antes de solicitar outro código.", retryAfter: r.retryAfter });
+    }
+    if (r.estado === "indisponivel") return semPendencia(res);
+    if (r.estado === "falha_envio") return res.status(503).json({ message: "Não foi possível enviar o e-mail. Tente novamente depois." });
+    return res.json({ message: "Novo código enviado. O anterior não é mais válido.", retryAfter: 60 });
+  } catch (err) { return erroInterno(res, err); }
+};
+
+const verificarEmail = async (req, res) => {
+  const id = pendencia(req);
+  if (!id) return semPendencia(res);
+  const { codigo } = req.body ?? {};
+  if (typeof codigo !== "string" || !/^\d{6}$/.test(codigo)) {
+    return res.status(400).json({ message: "Informe os seis dígitos do código." });
+  }
+  try {
+    const estado = await confirmarCodigo(id, codigo);
+    if (estado === "indisponivel") return semPendencia(res);
+    if (estado === "expirado") return res.status(410).json({ message: "Código expirado. Solicite outro." });
+    if (estado === "bloqueado") return res.status(429).json({ message: "Limite de tentativas atingido. Solicite outro código." });
+    if (estado === "incorreto") return res.status(400).json({ message: "Código incorreto." });
+    await iniciarSessao(req, id);
+    return res.json({ message: "E-mail confirmado. Bem-vindo ao Urbanauta!" });
+  } catch (err) { return erroInterno(res, err); }
+};
+
+export default { auth, logout, me, cadastrarVoluntario, statusVerificacao, reenviar, verificarEmail };

@@ -1,23 +1,15 @@
 import { Router } from "express";
-const router = Router();
-
 import usuarioController from "../controllers/usuario_controller.js";
-import { authMiddleware } from "../Middleware/auth.js";
+import { authAPI } from "../Middleware/auth.js";
+import { limitarRequisicoes } from "../Middleware/limite.js";
 
-router.post("/login", async (req, res) => {
-  await usuarioController.auth(req, res);
-});
-
-router.post("/logout", async (req, res) => {
-  await usuarioController.logout(req, res);
-});
-
-router.get("/me", authMiddleware, async (req, res) => {
-  await usuarioController.me(req, res);
-});
-
-router.post("/cadastro", async (req, res) => {
-  await usuarioController.cadastrarVoluntario(req, res);
-});
-
+const router = Router();
+router.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
+router.post("/login", limitarRequisicoes(30, 15 * 60_000), usuarioController.auth);
+router.post("/cadastro", limitarRequisicoes(10, 60 * 60_000), usuarioController.cadastrarVoluntario);
+router.post("/logout", usuarioController.logout);
+router.get("/me", authAPI, usuarioController.me);
+router.get("/verificacao-email", usuarioController.statusVerificacao);
+router.post("/verificar-email", limitarRequisicoes(50, 15 * 60_000), usuarioController.verificarEmail);
+router.post("/reenviar-codigo", limitarRequisicoes(20, 60 * 60_000), usuarioController.reenviar);
 export default router;
