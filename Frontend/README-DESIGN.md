@@ -32,7 +32,7 @@ Frontend/
     ├── auth/                       CSS e JS próprios da autenticação
     ├── voluntario/                 CSS e JS dos catálogos e detalhes
     ├── colaborador/                CSS e JS do gerenciamento
-    └── Imagens_paginas/            imagens locais existentes
+    └── Imagens_paginas/            imagens locais existentes + cartazes SVG originais
 ```
 
 ## Como funciona a cascata
@@ -48,7 +48,7 @@ As novas regras sobrescrevem as antigas **sem usar !important para pintar págin
 ## Decisões visuais
 
 - **A home continua referência**. O hero principal, composto por `letreiro.png` e `imagem_lateral.png`, é preservado; os cards recebem tratamento editorial sem sombras duras repetidas.
-- **Páginas públicas** usam a foto original com tratamentos/crops distintos nas chamadas e mantêm os dados como texto legível. O design suporta uma etapa futura de **imagens individuais de projeto/causa** sem fingir que fotos genéricas representam eventos reais.
+- **Páginas públicas** usam a fotografia original da home nos cenários de descoberta e um cartaz SVG próprio (\`arte_voz.svg\`) nas petições; mantêm os dados como texto legível. A gestão usa \`arte_cidade.svg\`. O design suporta uma etapa futura de **imagens individuais de projeto/causa** sem fingir que fotos genéricas representam eventos reais.
 - **Gerenciamento** tem grande contraste no cabeçalho, superfícies claras e bordas discretas na operação. Verde reservado a CTA principal; vermelho para remoção, azul para informação.
 - **Sem mudanças em banco, controllers ou contratos da API**.
 - **Acessibilidade**: foco visível, responsividade, compatibilidade com `prefers-reduced-motion`, imagens decorativas via CSS sem texto alternativo redundante.
