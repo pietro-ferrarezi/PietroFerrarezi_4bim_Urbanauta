@@ -50,7 +50,17 @@ body.pp-experiencia {
 .pp-bilhete__corpo { display:grid; grid-template-columns:clamp(116px,14vw,164px) minmax(0,1fr); align-items:center; gap:clamp(20px,3vw,36px); position:relative; padding:clamp(20px,3vw,34px) 0; flex:1; min-width:0; }
 .pp-retrato { background:#d5d1dd; border:1px solid #141416; padding:5px; position:relative; z-index:1; }
 .pp-retrato img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
-.pp-retrato > span { display:block; padding:7px 3px 2px; font:700 .59rem/1.2 var(--pp-mono); letter-spacing:.05em; }
+.pp-retrato { width:100%; min-width:0; color:var(--pp-tinta); text-align:left; transition:background .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.pp-retrato > .pp-retrato__legenda { display:flex; align-items:center; justify-content:space-between; gap:3px; padding:7px 3px 2px; font:700 clamp(.48rem,.78vw,.59rem)/1.2 var(--pp-mono); letter-spacing:.025em; }
+.pp-retrato__legenda svg { width:14px; height:14px; flex-shrink:0; transition:transform .2s ease; }
+.pp-retrato:hover,.pp-retrato:focus-visible { background:#c9f2a9; border-color:#304b99; box-shadow:0 0 0 2px #304b991e; }
+.pp-retrato:hover svg { transform:rotate(-10deg); }
+.pp-nome-editavel { display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:flex-start; gap:8px 10px; max-width:100%; min-width:0; background:none; border:0; padding:0; color:inherit; font:inherit; text-align:left; transition:color .2s ease; }
+.pp-nome-editavel > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.pp-nome-editavel__icone { width:clamp(23px,3vw,30px); height:clamp(23px,3vw,30px); flex-shrink:0; display:inline-grid; place-items:center; border:1px solid #304b9950; border-radius:50%; color:#304b99; transition:background .2s ease,color .2s ease,border-color .2s ease; }
+.pp-nome-editavel__icone svg { width:55%; height:55%; }
+.pp-nome-editavel:hover,.pp-nome-editavel:focus-visible { color:#3040a5; }
+.pp-nome-editavel:hover .pp-nome-editavel__icone,.pp-nome-editavel:focus-visible .pp-nome-editavel__icone { background:#3040a5; color:white; border-color:#3040a5; }
 .pp-identidade { min-width:0; position:relative; z-index:1; }
 .pp-cargo { color:#3040a5; font-size:.7rem; font-weight:850; letter-spacing:.115em; }
 .pp-identidade h2 { font:400 clamp(2.3rem,4.2vw,4.05rem)/.95 var(--ua-type-display); margin:7px 0 8px; overflow-wrap:anywhere; }
@@ -84,12 +94,15 @@ body.pp-experiencia {
 
 /* Faixa contínua, sem cartões de dashboard. */
 .pp-arquivo { margin-top:clamp(32px,5vw,54px); }
-.pp-abas { display:flex; gap:clamp(12px,3.8vw,42px); border-bottom:1px solid var(--pp-linha); }
+.pp-abas { position:relative; display:flex; gap:clamp(12px,3.8vw,42px); border-bottom:1px solid var(--pp-linha); }
+.pp-abas--indicador::after { content:""; position:absolute; left:0; bottom:0; width:var(--pp-aba-largura,0px); height:3px; background:var(--ua-lima); transform:translateX(var(--pp-aba-x,0px)); pointer-events:none; transition:width .29s cubic-bezier(.2,.75,.25,1),transform .29s cubic-bezier(.2,.75,.25,1); }
+.pp-abas.pp-abas--indicador button[aria-pressed="true"] { border-bottom-color:transparent; }
 .pp-abas button { position:relative; display:flex; gap:9px; align-items:center; border:0; border-bottom:3px solid transparent; color:#bcbac4; background:transparent; padding:14px 3px 16px; font-size:.94rem; line-height:1.4; font-weight:650; text-align:left; }
+.pp-abas button,.pp-abas button span { transition:color .2s ease; }
 .pp-abas button span { color:#87858e; font:650 .69rem/1 var(--pp-mono); }
 .pp-abas button[aria-pressed="true"] { color:#f0edff; border-bottom-color:var(--ua-lima); }
 .pp-abas button[aria-pressed="true"] span,.pp-abas button:hover { color:var(--ua-lima); }
-.pp-arquivo__corpo { padding-top:28px; }
+.pp-arquivo__corpo { padding-top:28px; box-sizing:border-box; }
 .pp-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px; }
 .pp-heading h2 { font:400 clamp(2.4rem,4vw,3.5rem)/.95 var(--ua-type-display); }
 .pp-heading p { margin-top:8px; color:var(--pp-muted); font-size:.89rem; line-height:1.55; }
@@ -133,7 +146,14 @@ body.pp-experiencia {
 .pp-dialog__topo { display:flex; align-items:center; justify-content:space-between; gap:14px; }
 .pp-dialog__topo button { border:0; background:transparent; color:#f0edff; font-size:2rem; }
 .pp-dialog form { display:grid; gap:12px; margin-top:24px; }
-.pp-dialog form + form { padding-top:22px; border-top:1px solid #44424c; }
+.pp-dialog form:not([hidden]) + form:not([hidden]) { padding-top:22px; border-top:1px solid #44424c; }
+.pp-dialog[open] { animation:pp-dialog-entrar .2s ease-out both; }
+.pp-dialog[open]::backdrop { animation:pp-backdrop-entrar .2s ease-out both; }
+@keyframes pp-dialog-entrar { from { opacity:0; transform:translateY(7px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes pp-backdrop-entrar { from { opacity:0; } to { opacity:1; } }
+.pp-preview-avatar { display:flex; align-items:center; gap:14px; }
+.pp-preview-avatar img { width:88px; height:88px; object-fit:cover; border:1px solid #65636b; flex-shrink:0; }
+.pp-preview-avatar p { color:#c2bfca; font-size:.8rem; line-height:1.5; }
 .pp-dialog label { font-size:.73rem; font-weight:750; letter-spacing:.045em; }
 .pp-dialog input { width:100%; border:1px solid #65636b; background:#222227; color:#f0edff; padding:12px; font-size:.9rem; border-radius:3px; }
 .pp-dialog input::file-selector-button { padding:6px 8px; margin-right:8px; border:0; background:#f0edff; color:#141416; }
@@ -190,3 +210,6 @@ body.pp-experiencia {
   .pp-conta__linha { flex-wrap:wrap; }
   .pp-registro { align-items:flex-start; }
 }
+
+@media (max-width:440px) { .pp-retrato > .pp-retrato__legenda { font-size:.48rem; padding-inline:0; } .pp-retrato__legenda svg { width:12px; height:12px; } .pp-nome-editavel { gap:5px 7px; } }
+@media (prefers-reduced-motion:reduce) { .pp-abas--indicador::after,.pp-retrato,.pp-retrato__legenda svg,.pp-nome-editavel,.pp-nome-editavel__icone,.pp-abas button,.pp-abas button span { transition:none !important; } .pp-dialog[open],.pp-dialog[open]::backdrop { animation:none !important; } }

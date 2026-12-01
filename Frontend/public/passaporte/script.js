@@ -16,12 +16,76 @@
   } catch { /* Acesso direto: mantém /voluntario. */ }
 
   const paginas = ["carimbos", "historico", "conta"];
-  document.querySelectorAll("[data-pagina]").forEach(botao => {
+  const abas = $(".pp-abas");
+  const corpo = $(".pp-arquivo__corpo");
+  const botoesAbas = [...document.querySelectorAll("[data-pagina]")];
+  const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let paginaAtual = "carimbos";
+  let animacaoAltura, animacaoConteudo;
+
+  function posicionarIndicador() {
+    const ativa = botoesAbas.find(b => b.dataset.pagina === paginaAtual);
+    if (!ativa || !abas.clientWidth) return;
+    const x = ativa.getBoundingClientRect().left - abas.getBoundingClientRect().left;
+    abas.style.setProperty("--pp-aba-x", x + "px");
+    abas.style.setProperty("--pp-aba-largura", ativa.getBoundingClientRect().width + "px");
+    abas.classList.add("pp-abas--indicador");
+  }
+  if (typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(posicionarIndicador);
+    observer.observe(abas);
+    botoesAbas.forEach(b => observer.observe(b));
+  }
+  window.addEventListener("resize", posicionarIndicador);
+  if (document.fonts?.ready) document.fonts.ready.then(posicionarIndicador);
+
+  // Mede a altura anterior e a nova em pixels, mas deixa a altura final
+  // voltar a auto. Cliques rápidos cancelam a animação anterior sem travar.
+  function transicao(conteudo, mudar, direcao = 0) {
+    const alturaInicial = corpo.getBoundingClientRect().height;
+    animacaoAltura?.cancel();
+    animacaoConteudo?.cancel();
+    animacaoAltura = null;
+    animacaoConteudo = null;
+    corpo.style.overflow = "";
+    mudar();
+    const alturaFinal = corpo.getBoundingClientRect().height;
+    if (reduzirMovimento.matches || typeof corpo.animate !== "function") return;
+
+    if (Math.abs(alturaInicial - alturaFinal) > 1) {
+      corpo.style.overflow = "clip";
+      const a = corpo.animate(
+        [{ height: alturaInicial + "px" }, { height: alturaFinal + "px" }],
+        { duration: 290, easing: "cubic-bezier(.2,.75,.25,1)" }
+      );
+      animacaoAltura = a;
+      const limpar = () => {
+        if (animacaoAltura === a) {
+          corpo.style.overflow = "";
+          animacaoAltura = null;
+        }
+      };
+      a.onfinish = limpar;
+      a.oncancel = limpar;
+    }
+    const deslocamento = direcao ? "translateX(" + (direcao * 12) + "px)" : "translateY(5px)";
+    animacaoConteudo = conteudo.animate(
+      [{ opacity: .12, transform: deslocamento }, { opacity: 1, transform: "translate(0,0)" }],
+      { duration: 260, easing: "cubic-bezier(.2,.75,.25,1)" }
+    );
+  }
+
+  botoesAbas.forEach(botao => {
     botao.addEventListener("click", () => {
       const pagina = botao.dataset.pagina;
-      if (!paginas.includes(pagina) || ocupado) return;
-      for (const nome of paginas) $("#pp-pagina-" + nome).hidden = nome !== pagina;
-      document.querySelectorAll("[data-pagina]").forEach(b => b.setAttribute("aria-pressed", String(b === botao)));
+      if (!paginas.includes(pagina) || ocupado || pagina === paginaAtual) return;
+      const direcao = Math.sign(paginas.indexOf(pagina) - paginas.indexOf(paginaAtual));
+      transicao($("#pp-pagina-" + pagina), () => {
+        paginaAtual = pagina;
+        for (const nome of paginas) $("#pp-pagina-" + nome).hidden = nome !== pagina;
+        botoesAbas.forEach(b => b.setAttribute("aria-pressed", String(b === botao)));
+        posicionarIndicador();
+      }, direcao);
     });
   });
   const data = v => {
@@ -68,6 +132,7 @@
     const u = dados.usuario;
     $("#pp-id").textContent = "Nº " + String(u.id).padStart(5,"0");
     $("#pp-nome").textContent = u.nome;
+    $("#pp-editar-nome").setAttribute("aria-label", "Alterar nome: " + u.nome);
     $("#pp-email").textContent = u.email;
     $("#pp-cargo").textContent = u.administrador ? "ADMINISTRADOR" : u.colaborador ? "COLABORADOR" : "VOLUNTÁRIO";
     $("#pp-desde").textContent = u.criado_em ? "Membro desde " + data(u.criado_em) : "Data de cadastro não disponível";
@@ -107,13 +172,62 @@
       dados = await api("/usuarios/passaporte");
       renderizarPerfil(); renderizarHistorico();
       $("#pp-conteudo").hidden = false; $("#pp-status").textContent = "";
+      posicionarIndicador();
     } catch (erro) { $("#pp-status").textContent = erro.message; }
   }
   function atualizar() { renderizarPerfil(); }
-  function abrirEditor() {
-    if (!dados || ocupado) return;
-    $("#pp-input-nome").value = dados.usuario.nome; $("#pp-form-avatar").reset(); $("#pp-feedback").textContent = ""; $("#pp-dialog").showModal();
+  const editor = $("#pp-dialog");
+  const formNome = $("#pp-form-nome");
+  const formAvatar = $("#pp-form-avatar");
+  const inputAvatar = $("#pp-input-avatar");
+  const previewAvatar = $("#pp-preview-avatar");
+  let urlPreview = null;
+
+  function limparPreview() {
+    if (urlPreview) URL.revokeObjectURL(urlPreview);
+    urlPreview = null;
+    previewAvatar.src = dados?.usuario.avatar_url || "/uploads/perfis/default.jpg";
   }
+  previewAvatar.addEventListener("error", () => {
+    if (!previewAvatar.src.endsWith("/default.jpg")) previewAvatar.src = "/uploads/perfis/default.jpg";
+  });
+  inputAvatar.addEventListener("change", () => {
+    limparPreview();
+    const arquivo = inputAvatar.files[0];
+    if (!arquivo) return;
+    if (arquivo.size > 5 * 1024 * 1024) {
+      inputAvatar.value = "";
+      $("#pp-feedback").textContent = "Selecione uma imagem de até 5 MB.";
+      return;
+    }
+    // Prévia local, sem enviar nada até clicar no botão de salvar.
+    urlPreview = URL.createObjectURL(arquivo);
+    previewAvatar.src = urlPreview;
+    $("#pp-feedback").textContent = "";
+  });
+
+  function abrirEditor(modo = "perfil") {
+    if (!dados || ocupado || editor.open) return;
+    formNome.hidden = modo === "foto";
+    formAvatar.hidden = modo === "nome";
+    $("#pp-dialog-titulo").textContent = modo === "foto" ? "ALTERAR FOTO" :
+      modo === "nome" ? "ALTERAR NOME" : "EDITAR IDENTIDADE";
+    $("#pp-input-nome").value = dados.usuario.nome;
+    formAvatar.reset();
+    limparPreview();
+    $("#pp-feedback").textContent = "";
+    editor.showModal();
+    if (modo === "foto") inputAvatar.focus();
+    else {
+      const campo = $("#pp-input-nome");
+      campo.focus();
+      campo.select();
+    }
+  }
+  editor.addEventListener("close", () => {
+    formAvatar.reset();
+    limparPreview();
+  });
   async function operacao(dialog, feedback, acao) {
     if (ocupado) return;
     ocupado = true;
@@ -123,8 +237,10 @@
     try { await acao(); } catch (erro) { feedback.textContent = erro.message; }
     finally { ocupado=false; botoes.forEach(n=>n.disabled=false); }
   }
-  $("#pp-editar").addEventListener("click", abrirEditor);
-  $("#pp-editar-2").addEventListener("click", abrirEditor);
+  $("#pp-editar").addEventListener("click", () => abrirEditor());
+  $("#pp-editar-2").addEventListener("click", () => abrirEditor());
+  $("#pp-editar-foto").addEventListener("click", () => abrirEditor("foto"));
+  $("#pp-editar-nome").addEventListener("click", () => abrirEditor("nome"));
   $("#pp-fechar").addEventListener("click", () => $("#pp-dialog").close());
   $("#pp-form-nome").addEventListener("submit", e => {
     e.preventDefault(); const nome = $("#pp-input-nome").value;
@@ -137,14 +253,17 @@
     if(!arquivo || arquivo.size>5*1024*1024) { $("#pp-feedback").textContent="Selecione uma imagem de até 5 MB."; return; }
     const body=new FormData();body.append("imagem",arquivo);
     void operacao($("#pp-dialog"),$("#pp-feedback"),async()=>{
-      const r=await api("/usuarios/avatar",{method:"POST",body}); dados.usuario.avatar_url=r.avatar_url;atualizar(); e.target.reset();$("#pp-feedback").textContent=r.message;
+      const r=await api("/usuarios/avatar",{method:"POST",body}); dados.usuario.avatar_url=r.avatar_url;atualizar(); e.target.reset();limparPreview();$("#pp-feedback").textContent=r.message;
     });
   });
   $("#pp-remover-avatar").addEventListener("click",()=>void operacao($("#pp-dialog"),$("#pp-feedback"),async()=>{
-    const r=await api("/usuarios/avatar",{method:"DELETE"}); dados.usuario.avatar_url=null;atualizar();$("#pp-feedback").textContent=r.message;
+    const r=await api("/usuarios/avatar",{method:"DELETE"}); dados.usuario.avatar_url=null;atualizar();formAvatar.reset();limparPreview();$("#pp-feedback").textContent=r.message;
   }));
   document.querySelectorAll("[data-filtro]").forEach(b=>b.addEventListener("click",()=>{
-    filtro=b.dataset.filtro;limite=6;document.querySelectorAll("[data-filtro]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderizarHistorico();
+    if (!dados || ocupado || filtro === b.dataset.filtro) return;
+    transicao($("#pp-historico-lista"), () => {
+      filtro=b.dataset.filtro;limite=6;document.querySelectorAll("[data-filtro]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderizarHistorico();
+    });
   }));
   $("#pp-mais").addEventListener("click",()=>{limite+=6;renderizarHistorico();});
   $("#pp-sair").addEventListener("click",async()=>{

@@ -26,10 +26,13 @@
         <div class="pp-bilhete">
           <div class="pp-bilhete__topo"><span>PASSE DE PARTICIPAÇÃO <b> / BR</b></span><span id="pp-id"></span></div>
           <div class="pp-bilhete__corpo">
-            <div class="pp-retrato"><img id="pp-avatar" src="/uploads/perfis/default.jpg" alt="Sua imagem de perfil"><span aria-hidden="true">URBANAUTA / ID</span></div>
+            <button class="pp-retrato" id="pp-editar-foto" type="button" aria-label="Alterar foto de perfil" aria-haspopup="dialog" title="Alterar foto de perfil">
+              <img id="pp-avatar" src="/uploads/perfis/default.jpg" alt="">
+              <span class="pp-retrato__legenda" aria-hidden="true">ALTERAR FOTO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 5.5l5 5M4 20l4.6-.9L20 7.7a1.7 1.7 0 0 0 0-2.4l-1.3-1.3a1.7 1.7 0 0 0-2.4 0L4.9 15.4 4 20z"/></svg></span>
+            </button>
             <div class="pp-identidade">
               <p class="pp-cargo" id="pp-cargo"></p>
-              <h2 id="pp-nome"></h2>
+              <h2><button class="pp-nome-editavel" type="button" id="pp-editar-nome" aria-haspopup="dialog" title="Alterar nome"><span id="pp-nome"></span><span class="pp-nome-editavel__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 5.5l5 5M4 20l4.6-.9L20 7.7a1.7 1.7 0 0 0 0-2.4l-1.3-1.3a1.7 1.7 0 0 0-2.4 0L4.9 15.4 4 20z"/></svg></span></button></h2>
               <p id="pp-email"></p>
               <div class="pp-identidade__meta"><span class="pp-verificado"><span aria-hidden="true">✓</span> E-mail confirmado</span><span id="pp-desde"></span></div>
               <button id="pp-editar" class="pp-link" type="button">Editar perfil <span aria-hidden="true">↗</span></button>
@@ -86,7 +89,7 @@
   <dialog id="pp-dialog" class="pp-dialog" aria-labelledby="pp-dialog-titulo">
     <div class="pp-dialog__topo"><h3 id="pp-dialog-titulo">EDITAR IDENTIDADE</h3><button type="button" id="pp-fechar" aria-label="Fechar edição">×</button></div>
     <form id="pp-form-nome"><label for="pp-input-nome">NOME COMPLETO</label><input id="pp-input-nome" name="nome" required maxlength="100" autocomplete="name"><button class="primary-btt" type="submit">SALVAR NOME</button></form>
-    <form id="pp-form-avatar"><label for="pp-input-avatar">FOTO DE PERFIL</label><input type="file" id="pp-input-avatar" name="imagem" accept="image/jpeg,image/png,image/webp" required><p class="pp-ajuda">JPEG, PNG ou WebP, até 5 MB. A imagem será recortada para 256 × 256.</p><button class="primary-btt" type="submit">ENVIAR FOTO</button><button type="button" class="pp-link" id="pp-remover-avatar">REMOVER FOTO</button></form>
+    <form id="pp-form-avatar"><label for="pp-input-avatar">FOTO DE PERFIL</label><div class="pp-preview-avatar"><img id="pp-preview-avatar" src="/uploads/perfis/default.jpg" alt="Prévia da foto de perfil"><p>Esta é a imagem que aparecerá na sua credencial. A foto selecionada será recortada pelo servidor.</p></div><input type="file" id="pp-input-avatar" name="imagem" accept="image/jpeg,image/png,image/webp" required><p class="pp-ajuda">JPEG, PNG ou WebP, até 5 MB. A imagem será recortada para 256 × 256.</p><button class="primary-btt" type="submit">ENVIAR FOTO</button><button type="button" class="pp-link" id="pp-remover-avatar">REMOVER FOTO</button></form>
     <p class="pp-feedback" id="pp-feedback" role="status" aria-live="polite"></p>
   </dialog>
   <dialog id="pp-dialog-desativar" class="pp-dialog pp-dialog--perigo" aria-labelledby="pp-desativar-titulo">
