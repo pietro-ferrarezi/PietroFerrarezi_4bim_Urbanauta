@@ -27,27 +27,22 @@ $("#g-confirmar-ponto").addEventListener("click",()=>{const p=pontoAtual();if(!p
 $("#g-limpar-ponto").addEventListener("click",()=>{limpar();alterado=true;});
 function iniciarMapa(){m=mapa("g-mapa");if(m)m.on("click",e=>{sugerir([e.latlng.lat,e.latlng.lng]);alterado=true;});const p=iniciativa&&ponto(iniciativa);if(p){sugerir(p,true,true);localStatus.textContent="Localização salva. Você pode ajustar o marcador.";}atualizarBusca();}
 function cepLimpo(){return $("#g-cep").value.replace(/\D/g,"");}
-let ultimoCep="";
 $("#g-cep").addEventListener("input",()=>{const c=cepLimpo().slice(0,8);$("#g-cep").value=c.length>5?c.slice(0,5)+"-"+c.slice(5):c;});
 async function buscarCep(){
   const c=cepLimpo();if(c.length!==8){localStatus.textContent="Informe os oito dígitos do CEP.";return;}
-  if(consultando)return;
+  if(consultando||ocupado)return;
   consultando=true;$("#g-buscar-cep").disabled=true;localStatus.textContent="Consultando CEP...";
   const anterior=f.localizacao.value;
   try{
-    const r=await fetch("https://viacep.com.br/ws/"+c+"/json/",{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("Consulta de CEP indisponível.");
-    const d=await r.json();if(d.erro)throw Error("CEP não encontrado.");
+    const d=await api(base+"/cep/"+c);
     if(cepLimpo()!==c||f.localizacao.value!==anterior){localStatus.textContent="Endereço alterado durante a busca. Consulte novamente.";return;}
-    f.localizacao.value=[d.logradouro,d.bairro,[d.localidade,d.uf].filter(Boolean).join(" - "),c.slice(0,5)+"-"+c.slice(5)].filter(Boolean).join(", ");
-    mudarEndereco();limpar();alterado=true;ultimoCep=c;
-    localStatus.textContent="Endereço preenchido! Acrescente o número ou referência.";
-    // BrasilAPI pode retornar coordenadas aproximadas do CEP, não da porta.
-    try{
-      const rr=await fetch("https://brasilapi.com.br/api/cep/v2/"+c,{signal:AbortSignal.timeout(7000)});
-      if(rr.ok){const dd=await rr.json(),p=dd.location?.coordinates;
-        if(ultimoCep===c&&cepLimpo()===c&&!confirmado&&!pontoAtual()&&coords(p?.latitude,p?.longitude)){sugerir([Number(p.latitude),Number(p.longitude)],false,true);localStatus.textContent="Localização aproximada do CEP. Complete o endereço, ajuste e confirme o ponto.";}}
-    }catch{/* O endereço do ViaCEP permanece disponível. */}
-  }catch(e){localStatus.textContent=e.message||"Não foi possível consultar o CEP. Digite o endereço manualmente.";}
+    f.localizacao.value=d.endereco;
+    mudarEndereco();limpar();alterado=true;
+    if(coords(d.ponto?.latitude,d.ponto?.longitude)){
+      sugerir([d.ponto.latitude,d.ponto.longitude],false,true);
+      localStatus.textContent="Endereço preenchido e ponto aproximado encontrado. Acrescente o número, ajuste e confirme.";
+    }else localStatus.textContent="Endereço preenchido! Acrescente o número ou referência e localize pelo endereço ou no mapa.";
+  }catch(e){localStatus.textContent=e.message||"Consulta indisponível. Digite o endereço manualmente.";}
   finally{consultando=false;$("#g-buscar-cep").disabled=false;}
 }
 $("#g-buscar-cep").addEventListener("click",buscarCep);

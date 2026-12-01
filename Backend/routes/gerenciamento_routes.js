@@ -107,6 +107,7 @@ router.get("/iniciativas/:id/manifestacoes", authAPI, gestorMiddleware, gerencia
 router.patch("/iniciativas/:id/manifestacoes/:manifestacaoId", authAPI, gestorMiddleware, gerenciamentoIniciativasController.decidir);
 router.post("/iniciativas/:id/aceitar-pendentes", authAPI, gestorMiddleware, gerenciamentoIniciativasController.aceitarPendentes);
 
+router.get("/iniciativas/cep/:cep", authAPI, gestorMiddleware, limitarRequisicoes(30,60_000), geocodificacao.buscarCep);
 router.get("/iniciativas/geocodificar", authAPI, gestorMiddleware, limitarRequisicoes(30,60_000), geocodificacao.buscar);
 router.get("/iniciativas/:id/dados", authAPI, gestorMiddleware, gerenciamentoIniciativasController.detalhe);
 router.patch("/iniciativas/:id/checkin", authAPI, gestorMiddleware, gerenciamentoIniciativasController.checkin);
