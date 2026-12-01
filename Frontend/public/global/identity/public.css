@@ -1,0 +1,207 @@
+/* URBANAUTA / CIDADE VIVA | 03. EXPERIÊNCIA PÚBLICA
+   Escolhas editoriais derivadas da home; referências fotográficas locais.
+   Importado APÓS os estilos anteriores para manter scripts e estrutura. */
+:where(.voluntario,.catalogo,.peticoes-catalogo,.detalhe,.peticao-detalhe) {
+  --ua-public-gap: clamp(22px,3vw,45px);
+}
+:where(.voluntario,.catalogo,.peticoes-catalogo,.detalhe,.peticao-detalhe)
+  :where(.voluntario__selo,.vitrine__indice,.catalogo__rotulo,.catalogo__indice,
+    .peticoes-hero__sobretitulo,.peticoes-lista__marcador,
+    .detalhe__micro,.detalhe__indice,.peticao-topo__marcador,.peticao-detalhe__indice) {
+  letter-spacing: .17em; font-size: .69rem; text-transform: uppercase; font-weight: 900;
+}
+.voluntario__intro,
+.catalogo__intro,
+.peticoes-hero,
+.detalhe__topo,
+.peticao-topo { isolation: isolate; background: var(--ua-asfalto); }
+.voluntario__intro h2,
+.catalogo__intro h2,
+.peticoes-hero h2,
+.detalhe__topo h2,
+.peticao-topo h2 { text-wrap: balance; letter-spacing: .008em; }
+.voluntario__intro h2 span, .catalogo__intro h2 span,
+.peticoes-hero h2 span { color: var(--ua-lima); }
+/* Fotografia herdada da arte original da home, com recorte e tratamento.
+   Diferentes posições evitam a repetição de um 'card azul com símbolo'. */
+.voluntario__intro-grafico {
+  border-left: 0; min-height: 420px;
+  background: linear-gradient(90deg,#0a0a0c00,#0a0a0c5e),
+              url("/Imagens_paginas/imagem_lateral.png") center 47%/cover no-repeat,
+              var(--ua-asfalto);
+}
+.voluntario__intro-grafico::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg,transparent 45%,#0a0a0cb0 100%);
+  pointer-events: none;
+}
+.voluntario__grafico-numero { position: relative; z-index: 1; color: white; font-size: 1.4rem; }
+.voluntario__grafico-texto { position: relative; z-index: 1; max-width: 480px; font-size: clamp(2.5rem,4vw,4.7rem); text-shadow: 0 2px 20px #0009; }
+.voluntario__grafico-sinal { display: none; }
+.voluntario__intro-conteudo { padding: clamp(42px,6vw,86px) 6%; }
+.voluntario__intro p { max-width: 490px; }
+.voluntario__atalho { border-width: 1px; border-radius: 1px; }
+.voluntario__atalho--secundario { border-color: #777781; color: #f4f2f7; }
+.voluntario__atalho--secundario:hover { color: #101015; }
+/* Catálogo de projetos: fotografia, faixa editorial e contraste controlado. */
+.catalogo__intro { grid-template-columns: minmax(0,1.05fr) minmax(280px,.95fr); min-height: 380px; }
+.catalogo__intro-texto { padding: 55px 6%; }
+.catalogo__sinal {
+  border-left: 0; justify-content: flex-end;
+  padding: clamp(25px,4vw,60px);
+  background: linear-gradient(180deg,#0a0a0c30,#0a0a0cbd),
+              url("/Imagens_paginas/imagem_lateral.png") 70% 42%/cover no-repeat;
+}
+.catalogo__sinal::before {
+  content:""; position:absolute; right:0; top:0;
+  width: 28%; height: 100%; opacity:.45;
+  background-image: radial-gradient(#fafaf8 1.3px,transparent 1.3px);
+  background-size: 9px 9px; mask-image: linear-gradient(90deg,transparent,#000);
+}
+.catalogo__sinal strong { color: var(--ua-papel); font-size: clamp(2.7rem,4.4vw,5.2rem); text-shadow: 0 2px 20px #000a; }
+.catalogo__sinal > span:first-child { color: var(--ua-lima); position: relative; z-index: 1; }
+.catalogo__asterisco { display: none; }
+.catalogo__lista,.peticoes-lista { padding: clamp(36px,5vw,72px) 5% 90px; background: var(--ua-fundo); }
+.catalogo__cabecalho, .peticoes-lista__cabecalho { padding-bottom: 21px; border-bottom: 1px solid var(--ua-asfalto); }
+.catalogo__cabecalho h2,
+.peticoes-lista__cabecalho h2,
+.vitrine h2,
+.detalhe__sobre h2,
+.atividades__cabecalho h2 {
+  background: transparent; padding: 0; letter-spacing: .015em; line-height: .98;
+}
+.catalogo__busca input,.peticoes-lista__busca input {
+  border: 1px solid var(--ua-linha); background: #fff; border-radius: 0;
+}
+.catalogo__busca input:focus,.peticoes-lista__busca input:focus {
+  box-shadow: 0 3px 0 var(--ua-azul); border-color: var(--ua-azul);
+}
+/* Cartões editoriais: uma faixa escura, papel claro, sem sombra dura incessante. */
+.projeto-card,.destaque-card,.peticao-card {
+  border: 1px solid #c7c3cb; border-radius: 0; box-shadow: none;
+  background: var(--ua-branco);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.projeto-card:hover,.destaque-card:hover,.peticao-card:hover {
+  transform: translateY(-4px); border-color: var(--ua-asfalto);
+  box-shadow: 0 14px 30px #0a0a0c15;
+}
+.projeto-card__tag,.destaque-card__etiqueta,.peticao-card__etiqueta {
+  background: var(--ua-asfalto); color: var(--ua-papel);
+  font-size: .68rem; letter-spacing: .16em; padding: 11px 17px;
+}
+.projeto-card h3,.destaque-card h3,.peticao-card h3 {
+  background: transparent; color: var(--ua-asfalto); max-width: 100%; width: auto;
+  font-size: clamp(1.9rem,2.7vw,2.5rem); line-height: 1.03;
+}
+.projeto-card__numero,.destaque-card__numero,.peticao-card__numero {
+  border-bottom: 1px solid #dbd7dc; color: var(--ua-azul);
+}
+.projeto-card__conteudo,.destaque-card__conteudo,.peticao-card__corpo {
+  padding: clamp(18px,2.5vw,27px); gap: 14px;
+}
+.projeto-card__link,.destaque-card__link,.peticao-card__link {
+  background: transparent; border-top: 1px solid #bdbac5; border-radius: 0;
+  color: var(--ua-asfalto); padding: 15px 20px;
+  text-transform: uppercase; letter-spacing: .03em;
+}
+.projeto-card__link:hover,.destaque-card__link:hover,.peticao-card__link:hover {
+  background: var(--ua-lima); color: var(--ua-asfalto);
+}
+.projeto-card:nth-child(3n + 2) .projeto-card__tag,
+.destaque-card:nth-child(3n + 2) .destaque-card__etiqueta { background: var(--ua-azul); }
+.projeto-card:nth-child(3n + 3) .projeto-card__tag,
+.destaque-card:nth-child(3n + 3) .destaque-card__etiqueta { background: #48464f; }
+.peticao-card:nth-child(3n + 2) .peticao-card__etiqueta { background: var(--ua-spray); color: var(--ua-asfalto); }
+.peticao-card:nth-child(3n + 3) .peticao-card__etiqueta { background: var(--ua-azul); }
+.peticao-card__progresso { height: 7px; background: #e8e5e3; }
+.peticao-card__progresso div { background: var(--ua-azul); }
+/* Vitrines do voluntário */
+.vitrine { background: var(--ua-fundo); padding: clamp(38px,5vw,70px) 5% 78px; }
+.vitrine--peticoes { background: #e8e7e2; border-top: 1px solid var(--ua-linha); }
+.vitrine__cabecalho { border-bottom: 1px solid var(--ua-asfalto); padding-bottom: 20px; }
+.vitrine__ver-todos { border-color: var(--ua-asfalto); }
+.vitrine__ver-todos:hover { background: transparent; color: var(--ua-azul); }
+/* Petições: tom mais editorial, azul como apoio visual, não painel chapado. */
+.peticoes-hero { grid-template-columns: minmax(0,1.1fr) minmax(290px,.9fr); }
+.peticoes-hero__texto { padding: 55px 8%; }
+.peticoes-hero__arte {
+  position: relative; min-height: 340px; border-left: 0;
+  background: linear-gradient(125deg,#0a0a0cdd,#304bff8a),
+              url("/Imagens_paginas/imagem_lateral.png") 80% 35%/cover no-repeat;
+}
+.peticoes-hero__arte::after {
+  content: ""; position: absolute; right: 0; top: 0;
+  width: 54%; height: 80%; opacity: .35;
+  background-image: radial-gradient(white 1px,transparent 1px);
+  background-size: 8px 8px; pointer-events: none;
+}
+.peticoes-hero__arte strong, .peticoes-hero__arte small,.peticoes-hero__indice {
+  position: relative; z-index: 1;
+}
+.peticoes-lista h2 { background: transparent; }
+/* Projeto / petição: leitura primeiro, arte em segundo plano. */
+.detalhe__arte {
+  border-left: 0; min-height: 410px;
+  background: linear-gradient(180deg,#1116,#0a0a0c9c),
+              url("/Imagens_paginas/imagem_lateral.png") 69% center/cover no-repeat,
+              var(--ua-asfalto);
+}
+.detalhe__arte > img { z-index: 2; }
+.detalhe__arte-placeholder {
+  justify-content: flex-end; gap: 22px;
+  background: linear-gradient(180deg,transparent 36%,#08080cc7);
+}
+.detalhe__arte-placeholder > span { font-size: 1.2rem; letter-spacing: .15em; }
+.detalhe__arte-placeholder strong { font-size: clamp(2.7rem,4.5vw,5.1rem); }
+.detalhe__arte-placeholder::after { display: none; }
+.detalhe__conteudo, .peticao-conteudo { gap: clamp(35px,5vw,90px); }
+.detalhe__lateral {
+  background: #e2e4e4; border: 0; box-shadow: none;
+  border-left: 5px solid var(--ua-spray);
+  padding: clamp(22px,3vw,45px);
+}
+.detalhe__lateral strong { font-size: clamp(2.6rem,4.5vw,5rem); }
+.detalhe__lateral-asterisco { display: none; }
+.atividades { background: #eceae5; }
+.atividade-card { background: var(--ua-branco); box-shadow: none; border: 1px solid var(--ua-linha); }
+.atividade-card__topo {
+  background: var(--ua-asfalto); color: white; letter-spacing: .1em;
+}
+.atividade-card__corpo { gap: 14px; }
+.atividade-card button, .peticao-assinaturas__botao {
+  border: 1px solid var(--ua-asfalto); border-radius: 0;
+  background: var(--ua-lima); color: var(--ua-asfalto);
+}
+.atividade-card button:hover:not(:disabled),
+.peticao-assinaturas__botao:hover:not(:disabled) { background: #e4ff8a; }
+.peticao-topo__grafico {
+  position:relative;
+  background: linear-gradient(120deg,#0a0a0cca,#0a0a0c72),
+              url("/Imagens_paginas/imagem_lateral.png") center 20%/cover no-repeat;
+}
+.peticao-topo__grafico > * { position: relative; z-index: 1; }
+.peticao-topo__grafico > span:first-child span { color: var(--ua-spray); }
+.peticao-assinaturas {
+  box-shadow: none; border: 1px solid var(--ua-asfalto);
+  background: var(--ua-branco);
+  position: sticky; top: 105px;
+}
+.peticao-assinaturas__barra { background: #dad8d6; border: none; }
+.peticao-assinaturas__barra div { background: var(--ua-azul); }
+@media (max-width: 900px) {
+  .catalogo__intro, .peticoes-hero, .voluntario__intro { grid-template-columns: 1fr; }
+  .catalogo__sinal, .voluntario__intro-grafico { display: flex; min-height: 230px; }
+  .catalogo__sinal { padding: 28px 6%; }
+  .catalogo__sinal strong { font-size: 3.2rem; }
+  .peticao-assinaturas { position: static; }
+}
+@media (max-width: 650px) {
+  .catalogo__sinal, .voluntario__intro-grafico { min-height: 215px; }
+  .voluntario__grafico-texto { font-size: 3rem; }
+  .peticoes-hero__arte { min-height: 230px; }
+  .catalogo__lista, .peticoes-lista,.atividades { padding-left: 5%; padding-right: 5%; }
+  .detalhe__arte { min-height: 280px; }
+  .peticao-conteudo, .detalhe__conteudo { padding: 40px 6% 65px; }
+  .projeto-card,.destaque-card,.peticao-card { min-height: auto; }
+}
