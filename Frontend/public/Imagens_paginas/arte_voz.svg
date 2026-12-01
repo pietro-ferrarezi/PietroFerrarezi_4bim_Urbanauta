@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-label="Ilustração editorial de um megafone e recortes de cartaz">
+<defs>
+  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#f0edff" opacity=".3"/></pattern>
+  <pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 3h5" stroke="#0a0a0c" stroke-width=".7" opacity=".18"/></pattern>
+</defs>
+<rect width="900" height="680" fill="#161621"/>
+<path d="M460-80L1000 80 930 850 210 520Z" fill="#304bff"/>
+<path d="M505-40L1000 100 940 680H380Z" fill="url(#dots)"/>
+<path d="M660 35l230-30 15 650-260-15Z" fill="#e7e5e0" opacity=".95"/>
+<path d="M660 35l230-30 15 650-260-15Z" fill="url(#paper)"/>
+<path d="M652 38l245-34m-240 630l245 17" stroke="#0a0a0c" stroke-width="4"/>
+<path d="M60 570L650 450l-6 120-580 97Z" fill="#c8ff00"/>
+<g transform="translate(130 154) rotate(-12 280 230)">
+  <path d="M184 214L572 65l30 358-393-118Z" fill="#f0edff" stroke="#0a0a0c" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M511 102l61-29 20 340-60-30Z" fill="#ff5a24"/>
+  <path d="M198 219L86 228l11 78 115 7Z" fill="#ff5a24" stroke="#0a0a0c" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M128 309l86 7 45 172-90 14Z" fill="#f0edff" stroke="#0a0a0c" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M206 318l49-10 13 58-48 14Z" fill="#304bff" stroke="#0a0a0c" stroke-width="9"/>
+  <path d="M275 226l188-81m-182 128l182-55" stroke="#0a0a0c" stroke-width="11" opacity=".13"/>
+  <path d="M605 116l68-65M620 232l89-5m-90 101l70 56" stroke="#c8ff00" stroke-width="19" stroke-linecap="square"/>
+</g>
+<path d="M20 76l195-27M30 94l250-30" stroke="#ff5a24" stroke-width="9"/>
+<path d="M18 615l86-20m-35 39l192-47" stroke="#f0edff" stroke-width="6" opacity=".85"/>
+</svg>
