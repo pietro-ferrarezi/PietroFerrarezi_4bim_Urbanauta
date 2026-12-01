@@ -128,7 +128,7 @@
 .peticoes-hero__arte {
   position: relative; min-height: 340px; border-left: 0;
   background: linear-gradient(125deg,#0a0a0cdd,#304bff8a),
-              url("/Imagens_paginas/imagem_lateral.png") 80% 35%/cover no-repeat;
+              url("/Imagens_paginas/arte_voz.svg") center/cover no-repeat;
 }
 .peticoes-hero__arte::after {
   content: ""; position: absolute; right: 0; top: 0;
@@ -178,7 +178,7 @@
 .peticao-topo__grafico {
   position:relative;
   background: linear-gradient(120deg,#0a0a0cca,#0a0a0c72),
-              url("/Imagens_paginas/imagem_lateral.png") center 20%/cover no-repeat;
+              url("/Imagens_paginas/arte_voz.svg") center/cover no-repeat;
 }
 .peticao-topo__grafico > * { position: relative; z-index: 1; }
 .peticao-topo__grafico > span:first-child span { color: var(--ua-spray); }
