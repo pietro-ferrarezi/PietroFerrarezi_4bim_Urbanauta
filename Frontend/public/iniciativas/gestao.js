@@ -89,7 +89,7 @@ function urlCheckin(){
   const entrada=$("#g-url-base").value.trim();
   if(entrada.length>250)throw Error("Endereço do site muito longo para o cartão.");
   const url=new URL(entrada);
-  if(!["https:","http:"].includes(url.protocol)||url.username||url.password||url.pathname!=="/"||url.search||url.hash)throw Error("Informe apenas a origem do site, como https://urbanauta.exemplo ou http://192.168.1.10:3030.");
+  if(!["https:","http:"].includes(url.protocol)||url.username||url.password||url.pathname!=="/"||url.search||url.hash)throw Error("Informe apenas a origem do site, como https://urbanauta.exemplo ou http://192.168.1.10"+(location.port?":"+location.port:"")+".");
   return new URL("/checkin/"+iniciativa.codigo_checkin,url.origin);
 }
 function linhas(ctx,texto,x,y,max,passo,limite){

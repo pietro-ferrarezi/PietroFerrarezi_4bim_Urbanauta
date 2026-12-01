@@ -229,6 +229,24 @@ async function aceitarPendentes(req,res) {
 }
 
 // A página de gestão usa a mesma política de acesso que as operações do CRUD.
+// Em desenvolvimento, um endereço HTTP de rede local aponta diretamente
+// para o servidor Node. A porta acompanha a porta em que ele está ouvindo.
+// URLs HTTPS e domínios públicos permanecem intactos (proxy/hospedagem).
+function urlPublicaCheckin(req, configurada=process.env.APP_PUBLIC_URL){
+  const valor=String(configurada||"").trim();
+  if(!valor)return null; // O frontend usa location.origin, com a porta real.
+  let url;
+  try{url=new URL(valor);}catch{return valor;} // O formulário informa configuração inválida.
+  if(url.protocol!=="http:"||url.username||url.password||url.pathname!=="/"||url.search||url.hash)return valor;
+  const host=url.hostname.toLowerCase();
+  const redeLocal=host==="localhost"||host==="[::1]"||host.endsWith(".localhost")||host.endsWith(".local")||
+    /^127\./.test(host)||/^10\./.test(host)||/^192\.168\./.test(host)||/^172\.(1[6-9]|2\d|3[01])\./.test(host)||/^169\.254\./.test(host);
+  if(!redeLocal)return url.origin;
+  const porta=Number(req.socket?.localPort);
+  if(Number.isInteger(porta)&&porta>0&&porta<=65535)url.port=String(porta);
+  return url.origin;
+}
+
 async function detalhe(req,res) {
   const id=numero(req.params.id);
   if (!id) return res.status(400).json({message:"ID inválido."});
@@ -245,7 +263,7 @@ async function detalhe(req,res) {
       WHERE i.id_iniciativa=$3 AND ${acessoIniciativa}
     `,[...gerente(req),id]);
     if (!i) return res.status(404).json({message:"Iniciativa não encontrada ou sem permissão."});
-    return res.json({iniciativa:i,public_base_url:process.env.APP_PUBLIC_URL || null,geocodificacao:Boolean(process.env.GEOAPIFY_API_KEY)});
+    return res.json({iniciativa:i,public_base_url:urlPublicaCheckin(req),geocodificacao:Boolean(process.env.GEOAPIFY_API_KEY)});
   } catch(e) { return falha(res,e); }
 }
 
