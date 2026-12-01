@@ -4,6 +4,7 @@
 BEGIN;
 
 TRUNCATE TABLE
+    public.Recuperacao_Senha,
     public.Verificacao_Email,
     public.Participacao,
     public.Manifestacao_Interesse,
