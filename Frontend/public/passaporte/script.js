@@ -7,6 +7,24 @@
     return n;
   };
   let dados, filtro = "inscricoes", limite = 6, ocupado = false;
+  // Retorna à área anterior somente quando é uma rota conhecida do próprio site.
+  try {
+    const origem = new URL(document.referrer);
+    if (origem.origin === location.origin && /^\/(?:$|voluntario(?:\/.*)?$|gerenciamento(?:\/.*)?$)/.test(origem.pathname)) {
+      $("#pp-voltar").href = origem.pathname + origem.search + origem.hash;
+    }
+  } catch { /* Acesso direto: mantém /voluntario. */ }
+
+  const paginas = ["carimbos", "historico", "conta"];
+  document.querySelectorAll("[data-pagina]").forEach(botao => {
+    botao.addEventListener("click", () => {
+      const pagina = botao.dataset.pagina;
+      if (!paginas.includes(pagina) || ocupado) return;
+      for (const nome of paginas) $("#pp-pagina-" + nome).hidden = nome !== pagina;
+      document.querySelectorAll("[data-pagina]").forEach(b => b.setAttribute("aria-pressed", String(b === botao)));
+      $("#pp-numero-pagina").textContent = String(paginas.indexOf(pagina) + 1).padStart(2, "0");
+    });
+  });
   const data = v => {
     if (!v) return "Data não disponível";
     const d = new Date(v);
@@ -60,6 +78,7 @@
       const n = $("#pp-"+k); if (n) n.textContent = v;
     }
     $("#pp-selos").replaceChildren(...dados.carimbos.map(carimbo));
+    $("#pp-total-carimbos").textContent = dados.carimbos.filter(c => c.conquistado).length + " / " + dados.carimbos.length + " CONQUISTADOS";
   }
   function registro(i) {
     const peticao = filtro === "assinaturas";
@@ -91,7 +110,7 @@
       $("#pp-conteudo").hidden = false; $("#pp-status").textContent = "";
     } catch (erro) { $("#pp-status").textContent = erro.message; }
   }
-  function atualizar() { renderizarPerfil(); document.dispatchEvent(new Event("urbanauta:perfil-atualizado")); }
+  function atualizar() { renderizarPerfil(); }
   function abrirEditor() {
     if (!dados || ocupado) return;
     $("#pp-input-nome").value = dados.usuario.nome; $("#pp-form-avatar").reset(); $("#pp-feedback").textContent = ""; $("#pp-dialog").showModal();
