@@ -10,7 +10,7 @@ function exibir(d){
   $("#in-vagas").textContent=i.vagas_restantes+" / "+i.vagas;$("#in-estado").textContent=i.estado;$("#in-endereco").textContent=i.localizacao;
   const b=$("#in-participar");
   if(m){b.disabled=true;b.textContent=m.estado_participacao===2?"PRESENÇA CONFIRMADA ✓":"INSCRIÇÃO: "+m.estado.toUpperCase();}
-  else if(![1,2].includes(i.id_estado)||new Date((i.data_fim||i.data_inicio)+"-03:00").getTime()+(i.data_fim?0:12*3600000)<Date.now()){b.disabled=true;b.textContent="INSCRIÇÕES ENCERRADAS";}
+  else if(!d.inscricoes_abertas){b.disabled=true;b.textContent="INSCRIÇÕES ENCERRADAS";}
   $("#in-conteudo").hidden=false;$("#in-status").textContent="";
   const p=ponto(i);
   if(p){map=mapa("in-mapa",16);if(map){map.setView(p,17);marcador(map,p,cor(i.id_categoria));}$("#in-mapa-aviso").textContent="Ponto de encontro confirmado pelo responsável.";}

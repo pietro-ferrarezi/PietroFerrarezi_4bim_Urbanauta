@@ -101,3 +101,7 @@
   #g-cartao{display:block;width:100%!important;height:auto!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   @page{size:A4 landscape;margin:12mm}
 }
+
+.atlas-tile-aviso{position:absolute;bottom:28px;left:10px;right:10px;z-index:700;background:#f0edff;border:1px solid #141416;padding:8px;color:#141416;font:600 .75rem/1.4 var(--ua-type-body);pointer-events:none}
+.atlas [hidden]{display:none!important}
+@media print{.atlas [hidden]{display:none!important}}

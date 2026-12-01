@@ -18,7 +18,12 @@
     const area=document.getElementById(id);
     if(!window.L){area.textContent="Mapa indisponível. Verifique a conexão com a internet.";return null;}
     const m=L.map(area,{scrollWheelZoom:false}).setView(centro,zoom);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+    const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+    const aviso=el("p","atlas-tile-aviso","Mapa-base indisponível. Verifique a internet; os pontos e endereços continuam disponíveis.");
+    aviso.hidden=true;area.append(aviso);
+    tiles.on("tileerror",()=>{aviso.hidden=false;});
+    tiles.on("load",()=>{if(Object.values(tiles._tiles||{}).some(t=>t.el?.complete&&t.el.naturalWidth>0))aviso.hidden=true;});
+    tiles.addTo(m);
     return m;
   }
   function marcador(m,p,c="#304bff",arrastar=false){

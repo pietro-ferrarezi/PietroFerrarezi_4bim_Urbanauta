@@ -8,7 +8,7 @@ const json=(method,body)=>({method,body:JSON.stringify(body)});
 function preencher(select,items){select.replaceChildren(...items.map(i=>{const o=el("option","",i.nome);o.value=i.id;return o;}));}
 function pontoAtual(){return coords(lat.value,lon.value)?[Number(lat.value),Number(lon.value)]:null;}
 function sugerir(p,confirmar=false,zoom=false){
-  if(!p)return;
+  if(!p||ocupado)return;
   lat.value=p[0].toFixed(6);lon.value=p[1].toFixed(6);confirmado=confirmar?pontoAtual():null;
   if(m){
     if(!pin){pin=marcador(m,p,"#304bff",true);pin.on("dragend",()=>{const pos=pin.getLatLng();sugerir([pos.lat,pos.lng]);alterado=true;});}
@@ -25,7 +25,7 @@ form.addEventListener("input",()=>{alterado=true;});
 for(const campo of [lat,lon])campo.addEventListener("input",()=>{confirmado=null;const p=pontoAtual();if(p){if(pin)pin.setLatLng(p);else if(m){pin=marcador(m,p,"#304bff",true);pin.on("dragend",()=>{const pos=pin.getLatLng();sugerir([pos.lat,pos.lng]);alterado=true;});}}else{pin?.remove();pin=null;}localStatus.textContent="Confirme as coordenadas antes de salvar.";});
 $("#g-confirmar-ponto").addEventListener("click",()=>{const p=pontoAtual();if(!p){localStatus.textContent="Selecione um ponto válido primeiro.";return;}sugerir(p,true,true);alterado=true;});
 $("#g-limpar-ponto").addEventListener("click",()=>{limpar();alterado=true;});
-function iniciarMapa(){m=mapa("g-mapa");if(m)m.on("click",e=>{sugerir([e.latlng.lat,e.latlng.lng]);alterado=true;});const p=iniciativa&&ponto(iniciativa);if(p){sugerir(p,true,true);localStatus.textContent="Localização salva. Você pode ajustar o marcador.";}atualizarBusca();}
+function iniciarMapa(){m=mapa("g-mapa");if(m)m.on("click",e=>{if(ocupado)return;sugerir([e.latlng.lat,e.latlng.lng]);alterado=true;});const p=iniciativa&&ponto(iniciativa);if(p){sugerir(p,true,true);localStatus.textContent="Localização salva. Você pode ajustar o marcador.";}atualizarBusca();}
 function cepLimpo(){return $("#g-cep").value.replace(/\D/g,"");}
 $("#g-cep").addEventListener("input",()=>{const c=cepLimpo().slice(0,8);$("#g-cep").value=c.length>5?c.slice(0,5)+"-"+c.slice(5):c;});
 async function buscarCep(){
@@ -65,12 +65,14 @@ form.addEventListener("submit",async e=>{
   if((lat.value||lon.value)&&(!p||!confirmado||Math.abs(p[0]-confirmado[0])>1e-7||Math.abs(p[1]-confirmado[1])>1e-7)){$("#g-feedback").textContent="Confirme o ponto no mapa ou remova as coordenadas antes de salvar.";return;}
   ocupado=true;salvar.disabled=true;$("#g-feedback").textContent="Salvando...";
   const d={titulo:f.titulo.value.trim(),descricao:f.descricao.value.trim(),localizacao:f.localizacao.value.trim(),data_inicio:f.data_inicio.value,data_fim:f.data_fim.value,vagas:Number(f.vagas.value),id_projeto:Number(f.id_projeto.value),id_estado:Number(f.id_estado.value),latitude:confirmado?.[0]??null,longitude:confirmado?.[1]??null};
+  const controles=[...form.querySelectorAll("input,select,textarea,button")].filter(e=>!e.disabled);
+  controles.forEach(e=>e.disabled=true);
   try{
     const r=await api(novo?base:base+"/"+id,json(novo?"POST":"PUT",d));alterado=false;
     if(novo){location.assign(base+"/"+r.id_iniciativa);return;}
     $("#g-feedback").textContent=r.message;
     const atual=await api(base+"/"+id+"/dados");iniciativa=atual.iniciativa;exibirCabecalho();atualizarCheckin();gerarCartao();await carregarInscricoes();
-  }catch(e){$("#g-feedback").textContent=e.message;}finally{ocupado=false;salvar.disabled=false;}
+  }catch(e){$("#g-feedback").textContent=e.message;}finally{ocupado=false;salvar.disabled=false;controles.forEach(e=>e.disabled=false);}
 });
 window.addEventListener("beforeunload",e=>{if(alterado){e.preventDefault();e.returnValue="";}});
 function exibirCabecalho(){$("#g-titulo").textContent=iniciativa.titulo;$("#g-subtitulo").textContent=iniciativa.projeto+" · "+iniciativa.estado+" · #"+iniciativa.id_iniciativa;document.title=iniciativa.titulo+" | Gestão Urbanauta";}
@@ -79,9 +81,9 @@ function atualizarCheckin(){
   const b=$("#g-checkin-toggle");b.textContent=aberto?"FECHAR CHECK-IN":"ABRIR CHECK-IN";b.disabled=!aberto&&![1,2].includes(iniciativa.id_estado);
 }
 $("#g-checkin-toggle").addEventListener("click",async()=>{
-  if(alterado){$("#g-qr-feedback").textContent="Salve as alterações da iniciativa antes de mudar o check-in.";return;}
+  if(alterado||ocupado){$("#g-qr-feedback").textContent="Salve as alterações da iniciativa antes de mudar o check-in.";return;}
   const b=$("#g-checkin-toggle");b.disabled=true;
-  try{const d=await api(base+"/"+id+"/checkin",json("PATCH",{aberto:!iniciativa.checkin_aberto}));iniciativa.checkin_aberto=d.aberto;$("#g-qr-feedback").textContent=d.message;}catch(e){$("#g-qr-feedback").textContent=e.message;}finally{atualizarCheckin();}
+  try{const d=await api(base+"/"+id+"/checkin",json("PATCH",{aberto:!iniciativa.checkin_aberto}));iniciativa.checkin_aberto=d.aberto;$("#g-qr-feedback").textContent=d.message;if(d.aberto)void carregarInscricoes(true);}catch(e){$("#g-qr-feedback").textContent=e.message;}finally{atualizarCheckin();}
 });
 function urlCheckin(){
   const entrada=$("#g-url-base").value.trim();
@@ -140,20 +142,36 @@ function exibirInscricoes(){
   }
   if(!items.length)lista.append(el("p","atlas-vazio","Nenhuma inscrição corresponde aos filtros."));
 }
-async function carregarInscricoes(){
-  try{
-    const d=await api(base+"/"+id+"/manifestacoes");manifestacoes=d.manifestacoes;
+let consultandoInscricoes=false,acaoInscricao=false,assinaturaLista="",carregamentoInscricoes=null;
+async function carregarInscricoes(silencioso=false){
+  if(!iniciativa)return;
+  if(consultandoInscricoes)return carregamentoInscricoes;
+  consultandoInscricoes=true;
+  const atualizar=$("#g-atualizar-presencas");atualizar.disabled=true;
+  carregamentoInscricoes=(async()=>{try{
+    const d=await api(base+"/"+id+"/manifestacoes");const assinatura=JSON.stringify(d);manifestacoes=d.manifestacoes;
     const pendentes=manifestacoes.filter(m=>m.id_estado===1).length,presencas=manifestacoes.filter(m=>m.estado_participacao===2).length;
     $("#g-resumo").textContent=d.aceitas+"/"+d.vagas+" vagas ocupadas · "+pendentes+" pendentes · "+presencas+" presenças confirmadas";
-    $("#g-aceitar-todos").disabled=!pendentes||d.aceitas>=d.vagas;exibirInscricoes();
-  }catch(e){$("#g-inscricao-feedback").textContent=e.message;}
+    $("#g-aceitar-todos").disabled=!pendentes||d.aceitas>=d.vagas||acaoInscricao;
+    if(assinatura!==assinaturaLista||!silencioso){assinaturaLista=assinatura;exibirInscricoes();}
+  }catch(e){if(!silencioso)$("#g-inscricao-feedback").textContent=e.message;}
+  finally{consultandoInscricoes=false;atualizar.disabled=false;}})();
+  return carregamentoInscricoes;
 }
+$("#g-atualizar-presencas").addEventListener("click",()=>void carregarInscricoes());
+setInterval(()=>{if(iniciativa?.checkin_aberto&&!document.hidden&&!acaoInscricao&&!ocupado)void carregarInscricoes(true);},5000);
 async function executar(b,url,opcoes){
-  b.disabled=true;try{const d=await api(url,opcoes);$("#g-inscricao-feedback").textContent=d.message;await carregarInscricoes();}catch(e){$("#g-inscricao-feedback").textContent=e.message;}finally{if(b.isConnected)b.disabled=false;}
+  if(acaoInscricao)return;
+  acaoInscricao=true;b.disabled=true;
+  try{
+    if(consultandoInscricoes)await carregamentoInscricoes;
+    const d=await api(url,opcoes);$("#g-inscricao-feedback").textContent=d.message;
+  }catch(e){$("#g-inscricao-feedback").textContent=e.message;}
+  finally{acaoInscricao=false;if(b.isConnected)b.disabled=false;await carregarInscricoes();}
 }
 function decidir(b,m,acao){if(confirm("Deseja "+acao+" a inscrição de "+m.nome+"?"))return executar(b,base+"/"+id+"/manifestacoes/"+m.id_manifestacao,json("PATCH",{acao}));}
 function presenca(b,m){if(confirm("Confirmar que "+m.nome+" esteve presente?"))return executar(b,base+"/"+id+"/manifestacoes/"+m.id_manifestacao+"/presenca",{method:"POST"});}
-$("#g-aceitar-todos").addEventListener("click",async e=>{if(confirm("Aceitar inscrições pendentes por ordem de solicitação até o limite de vagas?")){await executar(e.currentTarget,base+"/"+id+"/aceitar-pendentes",{method:"POST"});await carregarInscricoes();}});
+$("#g-aceitar-todos").addEventListener("click",async e=>{if(confirm("Aceitar inscrições pendentes por ordem de solicitação até o limite de vagas?")){await executar(e.currentTarget,base+"/"+id+"/aceitar-pendentes",{method:"POST"});}});
 $("#g-busca").addEventListener("input",exibirInscricoes);$("#g-filtro").addEventListener("change",exibirInscricoes);
 (async()=>{
   try{

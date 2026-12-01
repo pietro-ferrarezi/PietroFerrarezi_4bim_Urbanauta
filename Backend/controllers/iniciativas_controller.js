@@ -132,7 +132,8 @@ async function buscarIniciativa(req,res){
       JOIN Estado_Manifestacao em ON em.id_estado_manis=mi.id_estado
       LEFT JOIN Participacao pa ON pa.id_manifestacao=mi.id_manifestacao
       WHERE mi.id_iniciativa=$1 AND v.id_usuario=$2`,[i.id_iniciativa,req.session.userId]);
-    return res.json({iniciativa:i,manifestacao:m||null,rota_interna:Boolean(process.env.GEOAPIFY_API_KEY)});
+    const {rows:[prazo]}=await pool.query(`SELECT ${disponivel} AS aberta FROM Iniciativa i WHERE i.id_iniciativa=$1`,[i.id_iniciativa]);
+    return res.json({iniciativa:i,manifestacao:m||null,inscricoes_abertas:Boolean(prazo?.aberta),rota_interna:Boolean(process.env.GEOAPIFY_API_KEY)});
   }catch(e){console.error("Iniciativa:",e.code||e.name);return res.status(500).json({message:"Não foi possível carregar a iniciativa."});}
 }
 async function calcularRota(req,res){
