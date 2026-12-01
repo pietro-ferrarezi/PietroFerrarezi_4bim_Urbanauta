@@ -1,3 +1,6 @@
+@import url("./cards.css");
+@import url("./heroes.css");
+
 /* URBANAUTA / CIDADE VIVA | 02. DESIGN SYSTEM
    Base incremental: não substitui os IDs/classes usados pelos scripts existentes.
    Carregar DEPOIS do CSS da página. */
