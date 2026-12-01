@@ -89,7 +89,9 @@ $("#g-checkin-toggle").addEventListener("click",async()=>{
   try{const d=await api(base+"/"+id+"/checkin",json("PATCH",{aberto:!iniciativa.checkin_aberto}));iniciativa.checkin_aberto=d.aberto;$("#g-qr-feedback").textContent=d.message;}catch(e){$("#g-qr-feedback").textContent=e.message;}finally{atualizarCheckin();}
 });
 function urlCheckin(){
-  const url=new URL($("#g-url-base").value.trim());
+  const entrada=$("#g-url-base").value.trim();
+  if(entrada.length>250)throw Error("Endereço do site muito longo para o cartão.");
+  const url=new URL(entrada);
   if(!["https:","http:"].includes(url.protocol)||url.username||url.password||url.pathname!=="/"||url.search||url.hash)throw Error("Informe apenas a origem do site, como https://urbanauta.exemplo ou http://192.168.1.10:3030.");
   return new URL("/checkin/"+iniciativa.codigo_checkin,url.origin);
 }
@@ -106,7 +108,7 @@ function gerarCartao(){
   try{
     const url=urlCheckin();$("#g-qr-link").value=url.href;$("#g-copiar").disabled=false;
     aviso.textContent=["localhost","127.0.0.1","[::1]","0.0.0.0"].includes(url.hostname)?"Atenção: localhost não funciona em outro celular. Use o IP da máquina na mesma rede ou a URL publicada.":"Confira se essa URL abre no celular antes de imprimir.";
-    if(typeof window.qrcode!=="function")throw Error("Biblioteca QR indisponível. Confira a internet; o link ainda pode ser copiado.");
+    if(typeof window.qrcode!=="function")throw Error("Biblioteca QR indisponível. Recarregue a página; o link ainda pode ser copiado.");
     const qr=window.qrcode(0,"M");qr.addData(url.href);qr.make();
     ctx.fillStyle="#0a0a0c";ctx.fillRect(0,0,1000,94);
     ctx.font="bold 42px Arial";ctx.fillStyle="#73f600";ctx.fillText("URBAN",40,60);ctx.fillStyle="#fff";ctx.fillText("AUTA",190,60);
@@ -123,7 +125,7 @@ function gerarCartao(){
     ctx.fillStyle="#0a0a0c";ctx.font="bold 24px Arial";ctx.fillText("A CIDADE NÃO MUDA SOZINHA.",40,594);
     ctx.font="16px Arial";ctx.textAlign="right";ctx.fillText("ENTRE E CONFIRME SUA PRESENÇA",960,594);ctx.textAlign="left";
     qrPronto=true;$("#g-baixar").disabled=false;$("#g-imprimir").disabled=false;
-  }catch(e){ctx.fillStyle="#141416";ctx.font="bold 23px Arial";ctx.fillText("QR indisponível. Confira a URL e a conexão.",40,70,900);aviso.textContent=e.message;}
+  }catch(e){ctx.fillStyle="#141416";ctx.font="bold 23px Arial";ctx.fillText("QR indisponível. Confira a URL.",40,70,900);aviso.textContent=e.message;}
 }
 $("#g-url-base").addEventListener("input",gerarCartao);
 $("#g-copiar").addEventListener("click",async()=>{const campo=$("#g-qr-link");try{await navigator.clipboard.writeText(campo.value);$("#g-qr-feedback").textContent="Link copiado.";}catch{campo.focus();campo.select();$("#g-qr-feedback").textContent="Copie o link selecionado (Ctrl+C).";}});
