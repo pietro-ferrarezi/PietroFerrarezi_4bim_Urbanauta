@@ -15,6 +15,7 @@
   let idEdicao = null;
   let idExclusao = null;
   let carregado = false;
+  let enviandoImagem = false;
 
   const paginador = window.UrbanautaPaginacao.criarPaginador({
     lista: listaEl, controles: $("#paginacao-projetos"), renderizarItem: criarLinha, porPagina: 8
@@ -31,7 +32,7 @@
   async function solicitar(url, opcoesFetch = {}) {
     const resposta = await fetch(url, {
       credentials: "same-origin",
-      headers: { Accept: "application/json", ...(opcoesFetch.body ? { "Content-Type": "application/json" } : {}) },
+      headers: { Accept: "application/json", ...(opcoesFetch.body && !(opcoesFetch.body instanceof FormData) ? { "Content-Type": "application/json" } : {}) },
       ...opcoesFetch
     });
     if (resposta.status === 401) { location.assign("/login"); throw new Error("Sessão encerrada."); }
@@ -116,7 +117,12 @@
   }
 
   function abrirEditor(projeto = null) {
+    if (enviandoImagem) return;
     idEdicao = projeto?.id_projeto ?? null;
+    $("#gp-imagem-painel").hidden = !projeto;
+    $("#gp-imagem-form").reset();
+    $("#gp-imagem-feedback").textContent = "";
+    mostrarImagem(projeto?.imagem_url);
     form.reset();
     feedback.hidden = true;
     form.elements.titulo.value = projeto?.titulo ?? "";
@@ -132,11 +138,11 @@
     form.elements.titulo.focus({ preventScroll: true });
   }
 
-  function fecharEditor() { editor.hidden = true; idEdicao = null; feedback.hidden = true; }
+  function fecharEditor() { if (enviandoImagem) return; editor.hidden = true; idEdicao = null; feedback.hidden = true; }
   async function salvar(evento) {
     evento.preventDefault();
     const botao = $("#salvar-projeto");
-    if (botao.disabled || !form.reportValidity()) return;
+    if (enviandoImagem || botao.disabled || !form.reportValidity()) return;
     const dados = {
       titulo: form.elements.titulo.value.trim(), lead: form.elements.lead.value.trim(),
       descricao: form.elements.descricao.value.trim(),
@@ -146,7 +152,8 @@
     botao.disabled = true;
     feedback.hidden = true;
     try {
-      await solicitar(idEdicao ? `/gerenciamento/projetos/${idEdicao}` : "/gerenciamento/projetos", {
+      const criando = !idEdicao;
+      const salvo = await solicitar(idEdicao ? `/gerenciamento/projetos/${idEdicao}` : "/gerenciamento/projetos", {
         method: idEdicao ? "PUT" : "POST", body: JSON.stringify(dados)
       });
       fecharEditor();
@@ -154,6 +161,10 @@
       filtroEl.value = "";
       await carregar();
       contadorEl.textContent += " · ALTERAÇÕES SALVAS";
+      if (criando && salvo.id_projeto) {
+        const novo = projetos.find(p => p.id_projeto === salvo.id_projeto);
+        if (novo) { abrirEditor(novo); $("#gp-imagem-feedback").textContent = "Projeto criado! Se quiser, adicione uma foto."; return; }
+      }
       $("#secao-lista").scrollIntoView({ behavior: "smooth" });
     } catch (erro) {
       feedback.textContent = erro.message;
@@ -183,6 +194,38 @@
     } finally { botao.disabled = false; }
   }
 
+  function mostrarImagem(url) {
+    const preview = $("#gp-imagem-preview");
+    preview.hidden = !url;
+    if (url) preview.src = url; else preview.removeAttribute("src");
+    $("#gp-imagem-remover").hidden = !url;
+  }
+  async function alterarImagem(remover) {
+    if (!idEdicao || enviandoImagem || $("#salvar-projeto").disabled) return;
+    const arquivo = $("#gp-imagem-arquivo").files[0];
+    const aviso = $("#gp-imagem-feedback");
+    if (!remover && (!arquivo || arquivo.size > 5 * 1024 * 1024)) {
+      aviso.textContent = "Selecione uma imagem de até 5 MB."; return;
+    }
+    const id = idEdicao;
+    enviandoImagem = true;
+    const botoes = [...$("#gp-imagem-painel").querySelectorAll("input,button"), $("#salvar-projeto")];
+    botoes.forEach(b => b.disabled = true);
+    aviso.textContent = "Processando imagem...";
+    try {
+      const body = new FormData();
+      if (!remover) body.append("imagem", arquivo);
+      const r = await solicitar("/gerenciamento/projetos/" + id + "/imagem", remover ? { method: "DELETE" } : { method: "POST", body });
+      const p = projetos.find(p => p.id_projeto === id);
+      if (p) p.imagem_url = r.imagem_url;
+      mostrarImagem(r.imagem_url);
+      $("#gp-imagem-form").reset();
+      aviso.textContent = r.message;
+    } catch (erro) { aviso.textContent = erro.message; }
+    finally { enviandoImagem = false; botoes.forEach(b => b.disabled = false); }
+  }
+  $("#gp-imagem-form").addEventListener("submit", e => { e.preventDefault(); void alterarImagem(false); });
+  $("#gp-imagem-remover").addEventListener("click", () => void alterarImagem(true));
   $("#novo-projeto").addEventListener("click", () => abrirEditor());
   $("#fechar-editor").addEventListener("click", fecharEditor);
   $("#cancelar-editor").addEventListener("click", fecharEditor);

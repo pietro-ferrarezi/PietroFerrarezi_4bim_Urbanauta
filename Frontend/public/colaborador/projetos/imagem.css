@@ -1,0 +1,8 @@
+.gp-imagem-painel { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--ua-linha); display: grid; gap: 12px; }
+.gp-imagem-painel h3 { font: 400 2rem/1 var(--ua-type-display); }
+.gp-imagem-painel p,.gp-imagem-painel label { font-size: .85rem; line-height: 1.5; }
+.gp-imagem-painel img { display: block; width: min(100%, 430px); aspect-ratio: 16/9; object-fit: contain; background: var(--ua-asfalto); }
+.gp-imagem-painel form { display: grid; gap: 10px; }
+.gp-imagem-painel input { max-width: 100%; padding: 10px; border: 1px solid var(--ua-linha); background: white; }
+.gp-imagem-acoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.gp-imagem-painel button:disabled { opacity: .55; cursor: not-allowed; }
