@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urbanauta - Recupere sua senha</title>
+  <link rel="stylesheet" href="/global/index.css">
+  <link rel="stylesheet" href="/auth/style.css">
+  <link rel="stylesheet" href="/global/identity/base.css">
+  <link rel="stylesheet" href="/global/identity/auth.css">
+  <link rel="stylesheet" href="/auth/verificacao.css">
+  <link rel="stylesheet" href="/auth/recuperacao.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <aside class="auth-brand">
+      <a href="/" class="auth-logo"><span>URBAN</span>AUTA</a>
+      <div class="auth-brand__content">
+        <span class="auth-decoration"></span>
+        <h1>A CIDADE CONTINUA ESPERANDO POR VOCÊ.</h1>
+        <p>Recupere seu acesso e continue fazendo parte da transformação.</p>
+      </div>
+      <span class="auth-brand__footer">#FAÇAPARTE</span>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-container">
+        <span class="auth-eyebrow">IDENTIDADE / RECUPERAÇÃO</span>
+        <div class="recuperacao-etapas" aria-label="Etapas da recuperação">
+          <span data-etapa="email" aria-current="step">01 / E-MAIL</span>
+          <span data-etapa="senha">02 / NOVA SENHA</span>
+        </div>
+        <div id="recuperacao-email" class="recuperacao-painel">
+          <h2 tabindex="-1" id="titulo-email">ESQUECEU A SENHA?</h2>
+          <p class="auth-subtitle">Informe o e-mail da sua conta. Vamos enviar um código de recuperação se ela estiver ativa e confirmada.</p>
+          <form class="auth-form" id="form-email">
+            <div class="auth-field">
+              <label for="email">E-MAIL CADASTRADO</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="seu@email.com" required>
+            </div>
+            <button type="submit" class="auth-submit">ENVIAR CÓDIGO <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div id="recuperacao-senha" class="recuperacao-painel" hidden>
+          <h2 tabindex="-1" id="titulo-senha">CRIE UMA NOVA SENHA.</h2>
+          <p class="auth-subtitle">Se houver uma conta ativa e confirmada, o código chegará em <strong id="email-destino"></strong>. Confira também o spam. Ele vale por dez minutos.</p>
+          <form class="auth-form" id="form-senha">
+            <div class="auth-field">
+              <label for="codigo">CÓDIGO DE RECUPERAÇÃO</label>
+              <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" required>
+            </div>
+            <div class="auth-field">
+              <label for="nova-senha">NOVA SENHA</label>
+              <input id="nova-senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required>
+            </div>
+            <div class="auth-field">
+              <label for="confirmar-senha">CONFIRME A NOVA SENHA</label>
+              <input id="confirmar-senha" name="confirmacao" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Repita a senha" required>
+            </div>
+            <button type="submit" class="auth-submit">REDEFINIR SENHA <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="recuperacao-acoes">
+            <button type="button" id="reenviar" class="verificacao-reenviar">Reenviar código</button>
+            <button type="button" id="trocar-email" class="recuperacao-link">Alterar e-mail</button>
+          </div>
+        </div>
+        <div id="recuperacao-sucesso" class="recuperacao-painel" hidden>
+          <div class="verificacao-selo" aria-hidden="true">ACESSO<br>RECUPERADO ✓</div>
+          <h2 tabindex="-1" id="titulo-sucesso">DE VOLTA À CIDADE.</h2>
+          <p class="auth-subtitle">Sua senha foi redefinida. As sessões anteriores da sua conta foram invalidadas. Entre novamente para continuar sua jornada.</p>
+          <a class="auth-submit recuperacao-entrar" href="/login">VOLTAR AO LOGIN <span aria-hidden="true">→</span></a>
+        </div>
+        <p id="authMensagem" class="auth-feedback recuperacao-feedback" role="status" aria-live="polite"></p>
+        <p class="auth-switch" id="voltar-login">Lembrou da senha? <a href="/login">Voltar ao login</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/auth/recuperar_senha.js"></script>
+</body>
+</html>
