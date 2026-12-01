@@ -13,7 +13,7 @@
 }
 .painel__hero-arte {
   border: none; background: linear-gradient(180deg,#0a0a0c44,#0a0a0cbb),
-    url("/Imagens_paginas/imagem_lateral.png") center 41%/cover no-repeat;
+    url("/Imagens_paginas/arte_cidade.svg") center/cover no-repeat;
 }
 .painel__hero-arte::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
