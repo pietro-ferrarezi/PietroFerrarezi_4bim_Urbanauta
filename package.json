@@ -15,8 +15,7 @@
     "nodemon": "^3.1.11"
   },
   "scripts": {
-    "dev": "nodemon ./Backend/app.js",
-    "test:recuperacao": "node --test tests/recuperacao-senha.test.js"
+    "dev": "nodemon ./Backend/app.js"
   },
   "type": "module"
 }
