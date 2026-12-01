@@ -6,13 +6,15 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "nodemailer": "^10.6.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
   },
   "scripts": {
-    "dev": "nodemon ./Backend/app.js"
+    "dev": "nodemon ./Backend/app.js",
+    "test:email": "node --test tests/verificacao-email.test.js"
   },
   "type": "module"
 }

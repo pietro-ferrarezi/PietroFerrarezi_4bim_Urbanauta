@@ -1,12 +1,25 @@
 -- Active: 1793153335742@@127.0.0.1@5432@sistema_urbanauta
-DROP TABLE IF EXISTS Participacao, Manifestacao_Interesse, Assinatura, Peticao, Responsavel_Iniciativa, Iniciativa, Projeto, Categoria, Estado_Atividade, Estado_Manifestacao, Estado_Participacao, Voluntario, Colaborador, Administrador , Usuario CASCADE;  
+DROP TABLE IF EXISTS Verificacao_Email, Participacao, Manifestacao_Interesse, Assinatura, Peticao, Responsavel_Iniciativa, Iniciativa, Projeto, Categoria, Estado_Atividade, Estado_Manifestacao, Estado_Participacao, Voluntario, Colaborador, Administrador , Usuario CASCADE;  
 
 CREATE TABLE public.Usuario (
     ID_USUARIO SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email TEXT NOT NULL UNIQUE,
     senha TEXT NOT NULL,
-    ativo BOOLEAN NOT NULL DEFAULT TRUE
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    email_verificado_em TIMESTAMPTZ
+);
+
+CREATE TABLE public.Verificacao_Email (
+    ID_USUARIO INT PRIMARY KEY REFERENCES public.Usuario(ID_USUARIO) ON DELETE CASCADE,
+    codigo_hash TEXT NOT NULL,
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expira_em TIMESTAMPTZ NOT NULL,
+    tentativas INT NOT NULL DEFAULT 0 CHECK (tentativas BETWEEN 0 AND 5),
+    janela_envio_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    envios_na_janela INT NOT NULL DEFAULT 1 CHECK (envios_na_janela BETWEEN 1 AND 5),
+    utilizado_em TIMESTAMPTZ,
+    CHECK (expira_em > criado_em)
 );
 
 CREATE TABLE public.Voluntario (
