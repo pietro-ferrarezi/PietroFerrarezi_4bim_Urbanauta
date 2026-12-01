@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urbanauta - Confirme seu e-mail</title>
+  <link rel="stylesheet" href="/global/index.css">
+  <link rel="stylesheet" href="/auth/style.css">
+  <link rel="stylesheet" href="/global/identity/base.css">
+  <link rel="stylesheet" href="/global/identity/auth.css">
+  <link rel="stylesheet" href="/auth/verificacao.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <aside class="auth-brand">
+      <a href="/" class="auth-logo"><span>URBAN</span>AUTA</a>
+      <div class="auth-brand__content">
+        <span class="auth-decoration"></span>
+        <h1>A CIDADE NÃO MUDA SOZINHA.</h1>
+        <p>Um pequeno passo para conectar você a quem transforma a cidade.</p>
+      </div>
+      <span class="auth-brand__footer">#FAÇAPARTE</span>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-container">
+        <span class="auth-eyebrow">FAÇA PARTE / 03</span>
+        <div class="verificacao-selo" aria-hidden="true">IDENTIDADE<br>EM CONFIRMAÇÃO</div>
+        <h2>CONFIRME SEU E-MAIL</h2>
+        <p class="auth-subtitle">Informe o código de seis dígitos enviado para <strong id="emailDestino">seu e-mail</strong>. Ele é válido por dez minutos. Confira também o spam.</p>
+        <form class="auth-form" id="verificacaoForm">
+          <div class="auth-field">
+            <label for="codigo">CÓDIGO DE CONFIRMAÇÃO</label>
+            <input type="text" id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" required disabled>
+          </div>
+          <button type="submit" id="confirmar" class="auth-submit" disabled>CONFIRMAR <span aria-hidden="true">→</span></button>
+          <p id="authMensagem" class="auth-feedback" role="status" aria-live="polite"></p>
+          <button type="button" class="verificacao-reenviar" id="reenviar" disabled>Reenviar código</button>
+          <p class="auth-switch">Precisa entrar novamente? <a href="/login">Voltar ao login</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/auth/verificar_email.js"></script>
+</body>
+</html>

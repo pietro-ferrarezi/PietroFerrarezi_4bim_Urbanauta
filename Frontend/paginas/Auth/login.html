@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
     <!-- Urbanauta Cidade Viva: componentes visuais compartilhados -->
     <link rel="stylesheet" href="/global/identity/base.css" />
     <link rel="stylesheet" href="/global/identity/auth.css" />
+    <link rel="stylesheet" href="/auth/verificacao.css" />
 </head>
 <body class="auth-page">
 
@@ -49,6 +50,7 @@
                 </p>
 
                 <form id="loginForm" class="auth-form">
+                    <p id="authMensagem" class="auth-feedback" role="status" aria-live="polite"></p>
 
                     <div class="auth-field">
                         <label for="email">E-MAIL</label>

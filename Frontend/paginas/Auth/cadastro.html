@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,7 @@
       <!-- Urbanauta Cidade Viva: componentes visuais compartilhados -->
     <link rel="stylesheet" href="/global/identity/base.css" />
     <link rel="stylesheet" href="/global/identity/auth.css" />
+    <link rel="stylesheet" href="/auth/verificacao.css" />
 </head>
  <body class="auth-page">
 
@@ -49,6 +50,7 @@
                 </p>
 
                 <form id="loginForm" class="auth-form">
+                    <p id="authMensagem" class="auth-feedback" role="status" aria-live="polite"></p>
 
                     <div class="auth-field">
                         <label for="nome">NOME COMPLETO</label>
@@ -57,7 +59,7 @@
                             name="nome"
                             id="nome"
                             placeholder="Como podemos te chamar?"
-                            autocomplete="name"
+                            autocomplete="name" maxlength="100"
                             required
                         />
                     </div>
@@ -69,7 +71,7 @@
                             name="email"
                             id="email"
                             placeholder="seu@email.com"
-                            autocomplete="email"
+                            autocomplete="email" maxlength="254"
                             required
                         />
                     </div>
@@ -81,7 +83,7 @@
                             name="senha"
                             id="senha"
                             placeholder="Crie uma senha"
-                            autocomplete="new-password"
+                            autocomplete="new-password" minlength="8"
                             required
                         />
                     </div>
@@ -93,7 +95,7 @@
                             name="senhaconf"
                             id="senhaconf"
                             placeholder="Repita sua senha"
-                            autocomplete="new-password"
+                            autocomplete="new-password" minlength="8"
                             required
                         />
                     </div>
