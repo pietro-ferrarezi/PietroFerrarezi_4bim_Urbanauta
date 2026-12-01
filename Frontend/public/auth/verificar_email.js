@@ -48,7 +48,11 @@ form.addEventListener("submit", async e => {
   carregando = true; atualizar(); informar("Confirmando...");
   try {
     const { r, data } = await requisicao("/usuarios/verificar-email", { codigo: codigo.value });
-    if (r.ok) { location.assign("/voluntario"); return; }
+    if (r.ok) {
+      const retorno = new URLSearchParams(location.search).get("retorno") || "";
+      location.assign(/^\/checkin\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(retorno) ? retorno : "/voluntario");
+      return;
+    }
     informar(data.message || "Não foi possível confirmar.");
   } catch { informar("Falha de conexão. Tente novamente."); }
   finally { carregando = false; atualizar(); }

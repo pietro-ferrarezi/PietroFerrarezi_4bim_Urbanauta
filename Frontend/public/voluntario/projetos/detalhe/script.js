@@ -235,6 +235,9 @@
     }
     
     corpo.append(botao);
+    const detalhes = texto("a", "atividade-card__detalhes", "VER INICIATIVA E MAPA ↗");
+    detalhes.href = "/voluntario/iniciativas/" + encodeURIComponent(id);
+    corpo.append(detalhes);
     artigo.append(corpo);
     return artigo;
   }

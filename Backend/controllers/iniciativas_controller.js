@@ -41,7 +41,7 @@ const participar = async (req, res) => {
     // Verificar a existência da iniciativa
     const iniciativa = await pool.query(
       `
-            SELECT id_estado
+            SELECT id_estado, COALESCE(data_fim,data_inicio+INTERVAL '12 hours') >= (CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo') AS no_prazo
             FROM Iniciativa
             WHERE id_iniciativa = $1
         `,
@@ -55,7 +55,7 @@ const participar = async (req, res) => {
     }
 
     // Verificar se a iniciativa aceita manifestações
-    if (![1, 2].includes(iniciativa.rows[0].id_estado)) {
+    if (![1, 2].includes(iniciativa.rows[0].id_estado) || !iniciativa.rows[0].no_prazo) {
       return res.status(409).json({
         message: "Iniciativa indisponível para participação",
       });
@@ -70,6 +70,7 @@ const participar = async (req, res) => {
             FROM Iniciativa I
             WHERE I.id_iniciativa = $2
                 AND I.id_estado IN (1, 2)
+                AND COALESCE(I.data_fim,I.data_inicio+INTERVAL '12 hours') >= (CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo')
             ON CONFLICT (id_voluntario, id_iniciativa)
                 DO NOTHING
             RETURNING id_manifestacao, data,
