@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,9 @@
     <script defer src="/global/index.js"></script>
     <link rel="stylesheet" href="/voluntario/voluntario.css">
     <script defer src="/voluntario/voluntario.js"></script>
+    <!-- Urbanauta Cidade Viva: componentes visuais compartilhados -->
+    <link rel="stylesheet" href="/global/identity/base.css" />
+    <link rel="stylesheet" href="/global/identity/public.css" />
 </head>
 <body data-area="voluntario">
     <header>
@@ -16,17 +19,8 @@
           <span class="brandname--highlight">Urban</span>auta
         </h1>
       </a>
-      <nav class="menu">
-        <div class="menu__item">
-          <p>Iniciativas</p>
-        </div>
-        <div class="menu__item">
-          <p>Administrativo</p>
-        </div>
-      </nav>
-      <div class="user">
-        <button class="btt-login">Entrar</button>
-      </div>
+      <nav class="menu" aria-label="Navegação principal"></nav>
+      <div class="user"></div>
     </header>
     <main class="voluntario">
       <section class="voluntario__intro" aria-labelledby="intro-titulo">
