@@ -132,7 +132,30 @@ async function buscarIniciativa(req,res){
       JOIN Estado_Manifestacao em ON em.id_estado_manis=mi.id_estado
       LEFT JOIN Participacao pa ON pa.id_manifestacao=mi.id_manifestacao
       WHERE mi.id_iniciativa=$1 AND v.id_usuario=$2`,[i.id_iniciativa,req.session.userId]);
-    return res.json({iniciativa:i,manifestacao:m||null});
+    return res.json({iniciativa:i,manifestacao:m||null,rota_interna:Boolean(process.env.GEOAPIFY_API_KEY)});
   }catch(e){console.error("Iniciativa:",e.code||e.name);return res.status(500).json({message:"Não foi possível carregar a iniciativa."});}
 }
-export default { participar, buscarIniciativa, mapa };
+async function calcularRota(req,res){
+  res.set("Cache-Control","private, no-store");
+  const {latitude,longitude,modo}=req.body??{};
+  const modos={walking:"walk",bicycling:"bicycle",driving:"drive"};
+  if(!idValido(req.params.id)||typeof latitude!=="number"||typeof longitude!=="number"||
+    !Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180||
+    !Object.hasOwn(modos,modo))return res.status(400).json({message:"Informe uma origem e modalidade válidas."});
+  if(!process.env.GEOAPIFY_API_KEY)return res.status(503).json({message:"Rota interna indisponível. Use o Google Maps."});
+  try{
+    const {rows:[i]}=await pool.query("SELECT latitude,longitude FROM Iniciativa WHERE id_iniciativa=$1",[Number(req.params.id)]);
+    if(!i||i.latitude===null||i.longitude===null)return res.status(404).json({message:"Ponto de encontro ainda não confirmado."});
+    // A origem é utilizada apenas nesta solicitação e não é armazenada.
+    const url=new URL("https://api.geoapify.com/v1/routing");
+    url.search=new URLSearchParams({waypoints:latitude+","+longitude+"|"+i.latitude+","+i.longitude,mode:modos[modo],format:"geojson",apiKey:process.env.GEOAPIFY_API_KEY});
+    const r=await fetch(url,{signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw Error("Routing indisponível");
+    const d=await r.json(),f=d.features?.[0];
+    if(!f||!["LineString","MultiLineString"].includes(f.geometry?.type)||
+        !Number.isFinite(f.properties?.distance)||!Number.isFinite(f.properties?.time))
+      return res.status(404).json({message:"Não encontramos um trajeto. Tente outra origem ou modalidade."});
+    return res.json({geometria:f.geometry,distancia:f.properties.distance,segundos:f.properties.time});
+  }catch(e){console.error("Rota:",e.code||e.name);return res.status(503).json({message:"Não foi possível calcular a rota interna. Use o Google Maps."});}
+}
+export default { participar, buscarIniciativa, mapa, calcularRota };

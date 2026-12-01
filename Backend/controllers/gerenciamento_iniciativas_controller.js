@@ -55,7 +55,7 @@ async function projetos(req, res) {
         WHERE ${acessoProjeto} ORDER BY p.titulo`, gerente(req)),
       pool.query(`SELECT id_estado_ativ AS id, nome FROM Estado_Atividade ORDER BY id_estado_ativ`)
     ]);
-    return res.json({ projetos: lista.rows, estados: estados.rows });
+    return res.json({ projetos: lista.rows, estados: estados.rows, geocodificacao:Boolean(process.env.GEOAPIFY_API_KEY) });
   } catch (e) { return falha(res, e); }
 }
 

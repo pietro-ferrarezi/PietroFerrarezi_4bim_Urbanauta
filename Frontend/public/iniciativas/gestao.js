@@ -11,7 +11,7 @@ function sugerir(p,confirmar=false,zoom=false){
   if(!p)return;
   lat.value=p[0].toFixed(6);lon.value=p[1].toFixed(6);confirmado=confirmar?pontoAtual():null;
   if(m){
-    if(!pin){pin=marcador(m,p,"#304bff",true);pin.on("dragend",()=>{const pos=pin.getLatLng();sugerir([pos.lat,pos.lng]);});}
+    if(!pin){pin=marcador(m,p,"#304bff",true);pin.on("dragend",()=>{const pos=pin.getLatLng();sugerir([pos.lat,pos.lng]);alterado=true;});}
     else pin.setLatLng(p);
     if(zoom)m.setView(p,16);
   }
@@ -22,7 +22,7 @@ function atualizarBusca(){const url=new URL("https://www.google.com/maps/search/
 function mudarEndereco(){if(confirmado){confirmado=null;localStatus.textContent="Endereço alterado. Confirme novamente o ponto.";}atualizarBusca();alterado=true;}
 f.localizacao.addEventListener("input",mudarEndereco);
 form.addEventListener("input",()=>{alterado=true;});
-for(const campo of [lat,lon])campo.addEventListener("input",()=>{confirmado=null;const p=pontoAtual();if(p){if(pin)pin.setLatLng(p);else if(m){pin=marcador(m,p,"#304bff",true);pin.on("dragend",()=>{const pos=pin.getLatLng();sugerir([pos.lat,pos.lng]);});}}else{pin?.remove();pin=null;}localStatus.textContent="Confirme as coordenadas antes de salvar.";});
+for(const campo of [lat,lon])campo.addEventListener("input",()=>{confirmado=null;const p=pontoAtual();if(p){if(pin)pin.setLatLng(p);else if(m){pin=marcador(m,p,"#304bff",true);pin.on("dragend",()=>{const pos=pin.getLatLng();sugerir([pos.lat,pos.lng]);alterado=true;});}}else{pin?.remove();pin=null;}localStatus.textContent="Confirme as coordenadas antes de salvar.";});
 $("#g-confirmar-ponto").addEventListener("click",()=>{const p=pontoAtual();if(!p){localStatus.textContent="Selecione um ponto válido primeiro.";return;}sugerir(p,true,true);alterado=true;});
 $("#g-limpar-ponto").addEventListener("click",()=>{limpar();alterado=true;});
 function iniciarMapa(){m=mapa("g-mapa");if(m)m.on("click",e=>{sugerir([e.latlng.lat,e.latlng.lng]);alterado=true;});const p=iniciativa&&ponto(iniciativa);if(p){sugerir(p,true,true);localStatus.textContent="Localização salva. Você pode ajustar o marcador.";}atualizarBusca();}
@@ -162,7 +162,7 @@ $("#g-busca").addEventListener("input",exibirInscricoes);$("#g-filtro").addEvent
   try{
     if(!novo&&!/^\d+$/.test(id))throw Error("Iniciativa inválida.");
     const [opcoes,d]=await Promise.all([api(base+"/opcoes"),novo?Promise.resolve(null):api(base+"/"+id+"/dados")]);
-    iniciativa=d?.iniciativa||null;publica=d?.public_base_url||location.origin;geo=d?.geocodificacao??true;
+    iniciativa=d?.iniciativa||null;publica=d?.public_base_url||location.origin;geo=d?.geocodificacao??opcoes.geocodificacao??false;
     const projetos=opcoes.projetos.slice();
     if(iniciativa&&!projetos.some(p=>Number(p.id)===iniciativa.id_projeto))projetos.push({id:iniciativa.id_projeto,nome:iniciativa.projeto});
     preencher(f.id_projeto,projetos);preencher(f.id_estado,opcoes.estados);
@@ -174,6 +174,7 @@ $("#g-busca").addEventListener("input",exibirInscricoes);$("#g-filtro").addEvent
     }else f.id_estado.value="1";
     $("#g-conteudo").hidden=false;$("#g-status").textContent="";iniciarMapa();if(iniciativa){gerarCartao();await carregarInscricoes();}
     alterado=false;
+    if(location.hash==="#g-inscricoes")document.getElementById("g-inscricoes").scrollIntoView();
   }catch(e){$("#g-status").textContent=e.message;}
 })();
 })();

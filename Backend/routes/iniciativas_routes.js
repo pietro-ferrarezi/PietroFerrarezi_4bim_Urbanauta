@@ -9,4 +9,5 @@ router.get("/checkin/:codigo",authAPI,limitarRequisicoes(60,60000),checkin.consu
 router.post("/checkin/:codigo",authAPI,limitarRequisicoes(30,60000),checkin.confirmar);
 router.get("/:id",authAPI,iniciativasController.buscarIniciativa);
 router.post("/:id/participar",authAPI,iniciativasController.participar);
+router.post("/:id/rota",authAPI,limitarRequisicoes(20,60_000),iniciativasController.calcularRota);
 export default router;

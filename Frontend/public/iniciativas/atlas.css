@@ -94,4 +94,10 @@
 .atlas-vazio{padding:15px}
 @media(max-width:850px){.atlas-grade,.atlas-detalhe-grade,.atlas-gestao-grade,.atlas-qr-grade{grid-template-columns:1fr}.atlas-lista-painel{border-right:0;border-top:2px solid var(--ink);order:2}.atlas-lista{max-height:380px}.atlas-mapa--grande{height:420px}.atlas-hero__marca{font-size:6rem}.atlas-topo{align-items:flex-start;flex-wrap:wrap}.atlas-qr-preview{max-width:650px}.atlas-salvar{align-items:flex-start;flex-wrap:wrap}}
 @media(max-width:480px){.atlas-hero__marca{display:none}.atlas-form{grid-template-columns:1fr}.atlas-full{grid-column:auto}.atlas-inscrito{align-items:flex-start;flex-direction:column}.atlas-inscrito .atlas-acoes{margin:0}.atlas-mapa--grande{height:350px}.atlas-mapa-topo{font-size:.64rem}.atlas-cep{grid-template-columns:1fr}.atlas-cep .atlas-btn{justify-self:start}}
-@media print{body *{visibility:hidden!important}#g-cartao{visibility:visible!important;position:absolute;top:0;left:0;width:100%!important;max-width:none!important;height:auto!important}body{background:white!important}@page{size:A4 landscape;margin:12mm}}
+ .atlas-rota-resumo{font-size:.95rem;font-weight:800;line-height:1.5;margin:10px 0;color:#3040a5}
+@media print {
+  body > header, body > footer, .atlas-hero, #g-status, #g-conteudo > :not(#g-checkin), #g-checkin > :not(.atlas-qr-grade), .atlas-qr-grade > :not(.atlas-qr-preview){display:none!important}
+  body,.atlas,.atlas-wrap,#g-conteudo,#g-checkin,.atlas-qr-grade,.atlas-qr-preview{display:block!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:white!important;width:100%!important;max-width:none!important}
+  #g-cartao{display:block;width:100%!important;height:auto!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  @page{size:A4 landscape;margin:12mm}
+}
