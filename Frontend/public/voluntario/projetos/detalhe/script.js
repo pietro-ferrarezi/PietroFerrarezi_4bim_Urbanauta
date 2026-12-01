@@ -76,10 +76,9 @@
       estadoEl.hidden = false;
     }
 
-    // Sua consulta ainda não retorna uma imagem; mantém a arte padrão.
+    // Imagem local padronizada por ID; mantém a arte padrão quando ausente.
     const imagem = projeto.imagem_url;
     if (urlImagemValida(imagem)) {
-      imagemEl.src = imagem;
       imagemEl.alt = `Imagem do projeto ${titulo}`;
       imagemEl.onload = () => {
         imagemEl.hidden = false;
@@ -89,6 +88,7 @@
         imagemEl.hidden = true;
         placeholderEl.hidden = false;
       };
+      imagemEl.src = imagem;
     }
   }
 

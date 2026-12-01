@@ -11,6 +11,9 @@ import gerenciamentoProjetosController from "../controllers/gerenciamento_projet
 import gerenciamentoPeticoesController from "../controllers/gerenciamento_peticoes_controller.js";
 import gerenciamentoColaboradoresController from "../controllers/gerenciamento_colaboradores_controller.js";
 import gerenciamentoIniciativasController from "../controllers/gerenciamento_iniciativas_controller.js";
+import imagemProjeto from "../controllers/imagem_projeto_controller.js";
+import { receberImagem } from "../Middleware/upload.js";
+import { limitarRequisicoes } from "../Middleware/limite.js";
 import gestorMiddleware from "../Middleware/gestor.js";
 import { authMiddleware, authAPI } from "../Middleware/auth.js";
 
@@ -51,6 +54,8 @@ router.get("/projetos/opcoes", authAPI, gestorMiddleware, gerenciamentoProjetosC
 router.post("/projetos", authAPI, gestorMiddleware, gerenciamentoProjetosController.criar);
 router.put("/projetos/:id", authAPI, gestorMiddleware, gerenciamentoProjetosController.editar);
 router.delete("/projetos/:id", authAPI, gestorMiddleware, gerenciamentoProjetosController.excluir);
+router.post("/projetos/:id/imagem", authAPI, gestorMiddleware, limitarRequisicoes(20, 60 * 60_000), imagemProjeto.autorizar, receberImagem, imagemProjeto.enviar);
+router.delete("/projetos/:id/imagem", authAPI, gestorMiddleware, limitarRequisicoes(20, 60 * 60_000), imagemProjeto.autorizar, imagemProjeto.remover);
 
 router.get("/peticoes", authMiddleware, gestorMiddleware, (req, res) => {
     return res.sendFile(

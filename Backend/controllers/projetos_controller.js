@@ -1,4 +1,5 @@
 import { pool } from "../database.js";
+import { urlImagem } from "../services/imagens.js";
 
 const listarProjetos = async (req, res) => {
     try {
@@ -110,7 +111,7 @@ const buscarProjeto = async (req, res) => {
             `, [id, userId]);
 
         return res.status(200).json({
-            projeto: projeto.rows[0],
+            projeto: { ...projeto.rows[0], imagem_url: await urlImagem("projetos", id) },
             iniciativas: iniciativas.rows
         });
 

@@ -5,6 +5,7 @@
 (() => {
     const ROTAS = {
         login: "/login",
+        passaporte: "/passaporte",
         voluntario: "/voluntario",
         gerenciamento: "/gerenciamento"
     };
@@ -58,16 +59,16 @@
 
     function criarAvatar(usuario) {
         const link = document.createElement("a");
-        link.href = ROTAS.voluntario;
+        link.href = ROTAS.passaporte;
         link.className = "user__avatar";
-        link.setAttribute("aria-label", "Minha área de voluntário");
-        link.title = "Minha área";
+        link.setAttribute("aria-label", "Meu Passaporte Urbanauta");
+        link.title = "Meu Passaporte";
 
         const imagem = document.createElement("img");
         imagem.alt = "";
 
         // Primeiro a foto do usuário; depois a imagem padrão.
-        imagem.src = `/uploads/perfis/${encodeURIComponent(usuario.id)}.webp`;
+        imagem.src = usuario.avatar_url || "/uploads/perfis/default.jpg";
         imagem.addEventListener("error", () => {
             if (!imagem.src.endsWith("/default.jpg")) {
                 imagem.src = "/uploads/perfis/default.jpg";
@@ -130,4 +131,5 @@
     }
 
     document.addEventListener("DOMContentLoaded", iniciarHeader);
+    document.addEventListener("urbanauta:perfil-atualizado", iniciarHeader);
 })();

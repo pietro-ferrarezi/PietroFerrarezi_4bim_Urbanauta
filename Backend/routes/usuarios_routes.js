@@ -1,5 +1,7 @@
 import { Router } from "express";
 import usuarioController from "../controllers/usuario_controller.js";
+import passaporte from "../controllers/passaporte_controller.js";
+import { receberImagem } from "../Middleware/upload.js";
 import { authAPI } from "../Middleware/auth.js";
 import { limitarRequisicoes } from "../Middleware/limite.js";
 
@@ -12,4 +14,9 @@ router.get("/me", authAPI, usuarioController.me);
 router.get("/verificacao-email", usuarioController.statusVerificacao);
 router.post("/verificar-email", limitarRequisicoes(50, 15 * 60_000), usuarioController.verificarEmail);
 router.post("/reenviar-codigo", limitarRequisicoes(20, 60 * 60_000), usuarioController.reenviar);
+router.get("/passaporte", authAPI, passaporte.consultar);
+router.patch("/perfil", authAPI, limitarRequisicoes(30, 15 * 60_000), passaporte.editarNome);
+router.post("/avatar", authAPI, limitarRequisicoes(15, 60 * 60_000), receberImagem, passaporte.editarAvatar);
+router.delete("/avatar", authAPI, limitarRequisicoes(15, 60 * 60_000), passaporte.removerAvatar);
+router.post("/desativar", authAPI, limitarRequisicoes(10, 60 * 60_000), passaporte.desativar);
 export default router;

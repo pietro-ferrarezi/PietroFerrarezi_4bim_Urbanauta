@@ -12,6 +12,7 @@
       <!-- Urbanauta Cidade Viva: componentes visuais compartilhados -->
     <link rel="stylesheet" href="/global/identity/base.css" />
     <link rel="stylesheet" href="/global/identity/management.css" />
+    <link rel="stylesheet" href="/colaborador/projetos/imagem.css" />
 </head>
   <body data-area="gerenciamento">
     <header>
@@ -159,6 +160,17 @@
               </button>
             </div>
           </form>
+          <section id="gp-imagem-painel" class="gp-imagem-painel" hidden aria-labelledby="gp-imagem-titulo">
+            <h3 id="gp-imagem-titulo">FOTO DO PROJETO</h3>
+            <p>Quando houver uma foto, ela substituirá a colagem padrão na página pública.</p>
+            <img id="gp-imagem-preview" alt="Foto atual do projeto" hidden>
+            <form id="gp-imagem-form">
+              <label for="gp-imagem-arquivo">JPEG, PNG ou WebP · até 5 MB</label>
+              <input id="gp-imagem-arquivo" type="file" name="imagem" accept="image/jpeg,image/png,image/webp" required>
+              <div class="gp-imagem-acoes"><button class="primary-btt" type="submit">ENVIAR FOTO</button><button type="button" id="gp-imagem-remover" class="gp-botao" hidden>REMOVER FOTO</button></div>
+            </form>
+            <p id="gp-imagem-feedback" class="gp-feedback" role="status" aria-live="polite"></p>
+          </section>
         </section>
       </div>
     </main>

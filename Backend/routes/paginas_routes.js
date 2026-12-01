@@ -1,4 +1,5 @@
 import {Router} from "express"
+import { authMiddleware } from "../Middleware/auth.js"
 const router = Router()
 import path from "path"
 import { fileURLToPath } from 'url';
@@ -23,6 +24,11 @@ router.get("/verificar-email", (req, res) => {
     }
     res.set("Cache-Control", "no-store")
     return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "Auth", "verificar_email.html"))
+})
+
+router.get("/passaporte", authMiddleware, (_req, res) => {
+    res.set("Cache-Control", "private, no-store")
+    return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "Passaporte", "passaporte.html"))
 })
 
 export default router

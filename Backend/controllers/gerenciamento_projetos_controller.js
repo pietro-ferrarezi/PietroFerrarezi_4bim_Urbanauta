@@ -1,4 +1,5 @@
 import { pool } from "../database.js";
+import { urlImagem, apagarImagem } from "../services/imagens.js";
 
 const validoId = (valor) =>
   /^\d+$/.test(String(valor)) &&
@@ -74,7 +75,7 @@ const listar = async (req, res) => {
     `,
       [req.session.userId, req.gestor.administrador],
     );
-    return res.json({ projetos: rows });
+    return res.json({ projetos: await Promise.all(rows.map(async p => ({ ...p, imagem_url: await urlImagem("projetos", p.id_projeto) }))) });
   } catch (erro) {
     return erroServidor(res, erro, "listar");
   }
@@ -197,6 +198,8 @@ const excluir = async (req, res) => {
         .json({
           message: "Projeto não encontrado ou sem permissão para excluir.",
         });
+    // O projeto já foi excluído. Não transforme eventual falha de limpeza em erro de exclusão.
+    await apagarImagem("projetos", rows[0].id_projeto).catch(erro => console.error("Falha ao limpar imagem do projeto:", erro.code || erro.name));
     return res.json({ message: "Projeto excluído." });
   } catch (erro) {
     if (erro.code === "23503")
