@@ -1,4 +1,4 @@
--- Active: 1793153335742@@127.0.0.1@5432@sistema_urbanauta
+-- Active: 1788443360522@@127.0.0.1@5432@urbanauta
 DROP TABLE IF EXISTS Recuperacao_Senha,
 Verificacao_Email,
 Participacao,
