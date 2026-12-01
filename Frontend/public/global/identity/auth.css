@@ -1,0 +1,41 @@
+/* URBANAUTA / CIDADE VIVA | 06. ACESSO
+   Interface de entrada editorial e legível. */
+.auth-layout { grid-template-columns: minmax(300px, 44%) minmax(0, 56%); }
+.auth-brand {
+  background: var(--ua-asfalto);
+  padding: clamp(30px,5vw,75px) 8%;
+}
+.auth-brand::after {
+  content: ""; width: min(65%,490px); height: 55%;
+  right: -4%; bottom: -8%;
+  background: url("/Imagens_paginas/imagem_lateral.png") center/cover no-repeat;
+  transform: rotate(-7deg); opacity: .38; filter: grayscale(100%) contrast(1.25);
+  clip-path: polygon(10% 0,100% 5%,90% 100%,0 91%);
+}
+.auth-brand__content { max-width: 480px; }
+.auth-brand h1 { text-wrap: balance; font-size: clamp(3.8rem,5.6vw,6rem); }
+.auth-decoration { width: 90px; height: 5px; background: var(--ua-spray); }
+.auth-brand__footer { color: var(--ua-papel); font-size: 1.15rem; }
+.auth-panel { background: var(--ua-fundo); padding: 60px 8%; }
+.auth-container { max-width: 450px; }
+.auth-eyebrow { color: var(--ua-azul); }
+.auth-field input {
+  border: 1px solid #b8b5b8; border-radius: 0;
+  padding: 15px 16px; background: white;
+}
+.auth-field input:focus {
+  border-color: var(--ua-azul);
+  box-shadow: 0 3px 0 var(--ua-azul);
+}
+.auth-submit {
+  border: 1px solid var(--ua-asfalto);
+  border-radius: 0; box-shadow: none;
+}
+.auth-submit:hover { background: #e5ff91; box-shadow: none; transform: translateY(-1px); }
+.auth-switch a,.auth-forgot { color: var(--ua-azul); }
+@media (max-width:850px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-brand { min-height: 110px; padding: 25px; }
+  .auth-brand::after { opacity: 0; }
+  .auth-panel { padding: 50px 6%; }
+}
