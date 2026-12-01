@@ -1,0 +1,159 @@
+/* URBANAUTA / CIDADE VIVA | 04. ORGANIZAÇÃO DE MOVIMENTO
+   Admin não é marketing: densidade, clareza, hierarquia, ações funcionais.
+   Herda tipos, cores, navegação e foco de base.css. */
+:where(.painel,.gestor-projetos,.gestor-peticoes,.gi-wrap,.equipe) {
+  --ua-adm-bg: #f3f1ec;
+  --ua-adm-line: #d3d0cc;
+  background: var(--ua-adm-bg);
+}
+.painel__hero, .gp-hero, .gi-hero, .equipe__topo {
+  position: relative; isolation: isolate;
+  overflow: hidden; background: var(--ua-asfalto);
+  border: none; color: var(--ua-papel);
+}
+.painel__hero-arte { --ua-hero-art: url("/Imagens_paginas/hero_operacoes.webp"); }
+.painel__hero-arte > span { font-size: clamp(3rem,4.7vw,5.5rem); color: var(--ua-branco); text-shadow: 0 3px 24px #000; }
+.painel__hero-arte strong { display: none; }
+.painel__sobretitulo,.gp-rotulo,.gi-hero span,.equipe__topo .equipe__kicker {
+  color: var(--ua-lima); letter-spacing: .17em;
+}
+.painel__hero h2 span,.gp-hero h2 span,.gi-hero h2 em,.equipe__topo h2 span {
+  color: var(--ua-lima);
+}
+.painel__hero-conteudo { padding: clamp(40px,5vw,75px) 5%; }
+.painel__hero h2 { max-width: 710px; font-size: clamp(3.3rem,5.6vw,6rem); }
+.painel__conteudo,.gp-conteudo,.gi-conteudo,.equipe__conteudo {
+  max-width: var(--ua-max); margin-inline: auto; padding: clamp(30px,4vw,60px) 5% 90px;
+}
+.painel__marcador,.gp-indice,.gi-topo .gi-sobre,.equipe__kicker { color: var(--ua-azul); }
+.painel__atualizado,.gp-contador,.equipe__nota { color: var(--ua-muted); }
+.painel__secao-topo,.gp-topo,.gi-topo { padding-bottom: 14px; border-bottom: 1px solid var(--ua-adm-line); }
+.painel__indicadores { gap: 10px; }
+.painel__indicador {
+  background: var(--ua-branco); border: 1px solid var(--ua-adm-line);
+  border-top: 3px solid var(--ua-asfalto); box-shadow: none;
+  border-radius: 0; padding: clamp(18px,2vw,29px);
+}
+.painel__indicador strong { color: var(--ua-asfalto); }
+.painel__indicador--alerta { border-top-color: var(--ua-spray); }
+.painel__indicador--alerta strong { color: #b83b1d; }
+.painel__lista, .gp-lista, .gi-lista, .equipe__lista {
+  border-top: 1px solid var(--ua-asfalto);
+}
+.painel__linha, .gp-linha, .gi-linha, .equipe__linha {
+  border-bottom: 1px solid var(--ua-adm-line);
+  transition: background-color .15s;
+}
+.painel__linha:hover, .gp-linha:hover,.gi-linha:hover,.equipe__linha:hover { background: #ffffffb0; }
+.painel__atalhos { gap: 12px; }
+.painel__atalho {
+  border: 1px solid var(--ua-adm-line); border-top: 3px solid var(--ua-asfalto);
+  background: var(--ua-branco); padding: clamp(19px,2vw,27px); gap: 13px;
+}
+.painel__atalho > span { color: var(--ua-azul); }
+.painel__atalho a {
+  border: 1px solid var(--ua-asfalto); background: transparent;
+  color: var(--ua-asfalto); border-radius: 0;
+}
+.painel__atalho a:hover { background: var(--ua-asfalto); color: #fff; }
+/* Cabeçalhos de ferramentas operacionais: editorial, menos 'banner neon'. */
+.gp-hero { padding: clamp(30px,4.6vw,60px) 5%; }
+.gp-hero > strong { font-size: clamp(4rem,7vw,8rem); color: #eeeeee1a; }
+.gp-hero > strong span { color: var(--ua-spray); }
+.gp-hero h2 { max-width: 800px; text-wrap: balance; }
+.gp-conteudo { background: var(--ua-adm-bg); }
+.gp-topo h2, .gi-topo h2, .equipe__cabecalho h3 { letter-spacing: .015em; }
+/* Reaproveitamento real: mesmos padrões de campos e ações para 4 CRUDs. */
+:where(.gp-busca input,.gp-busca select,.gp-campo input,.gp-campo select,
+.gp-campo textarea,.gi-filtros input,.gi-filtros select,.gi-form input,
+.gi-form select,.gi-form textarea,.gi-solicitacoes select,
+.equipe__filtros input,.equipe__filtros select,.equipe__busca-controles input) {
+  border: 1px solid #b6b4b0; border-radius: 0; box-shadow: none;
+  background: #fff; min-height: 42px;
+  transition: border-color .15s, box-shadow .15s;
+}
+:where(.gp-busca input,.gp-busca select,.gp-campo input,.gp-campo select,
+.gp-campo textarea,.gi-filtros input,.gi-filtros select,.gi-form input,
+.gi-form select,.gi-form textarea,.equipe__filtros input,.equipe__filtros select,
+.equipe__busca-controles input):focus {
+  border-color: var(--ua-azul); outline: none;
+  box-shadow: 0 3px 0 var(--ua-azul);
+}
+.gp-botao,.gi-botao,.equipe__botao {
+  border: 1px solid var(--ua-asfalto);
+  border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--ua-asfalto); transition: background-color .15s,color .15s;
+}
+.gp-botao:hover, .gi-botao:hover,.equipe__botao:hover {
+  background: var(--ua-asfalto); color: #fff;
+}
+.gp-botao--editar { background: #e7e5df; }
+.gp-botao--perigo-texto,.gi-perigo,.equipe__botao--remover {
+  color: #a62f1c; border-color: #ba634e; background: transparent;
+}
+.gp-botao--perigo-texto:hover,.gp-botao--perigo:hover,
+.gi-perigo:hover,.equipe__botao--remover:hover {
+  background: #a52e1a; border-color: #a52e1a; color: white;
+}
+.gp-botao--perigo { background: #ba3922; border-color: #ba3922; color: white; }
+.gp-tag,.gi-tag { background: #e6e4df; color: var(--ua-asfalto); border: 1px solid #d3d0ca; border-radius: 0; }
+.gp-tag--estado { background: #dfe5ff; border-color: #ccd5ff; }
+.gp-tag--neutra { background: #eeeae3; }
+.gi-tag--atencao { background: #ffe5c8; border-color: #f1c298; }
+.gp-linha h3 { letter-spacing: .015em; }
+.gp-linha-codigo { color: var(--ua-azul); }
+/* Editor: sem sombra azul em todos os lados. */
+.gp-editor, .gi-editor, .gi-solicitacoes,.equipe__busca-painel {
+  border: 1px solid var(--ua-adm-line);
+  border-top: 4px solid var(--ua-asfalto);
+  background: var(--ua-branco);
+  box-shadow: none;
+  border-radius: 0;
+}
+.gp-dialog { box-shadow: 0 22px 65px #0005; }
+.gp-dialog-conteudo { border: 1px solid #a9a6a6; }
+.gi-hero { align-items: center; }
+.gi-hero strong {
+  font: 400 clamp(4rem,9vw,9rem)/.85 var(--ua-type-display);
+  color: #f0edff14;
+}
+.gi-hero::after {
+  content:"CM / AÇÕES"; position:absolute; right:5%; bottom: 8%;
+  font: 400 1.7rem var(--ua-type-display); letter-spacing: .12em; color: #f0edff77;
+}
+.gi-linha h3 { font: 400 1.72rem/1.1 var(--ua-type-display); letter-spacing: .02em; }
+.gi-linha .gi-linha-acoes { gap: 7px; }
+.gi-solicitacoes { border-top-color: var(--ua-azul); }
+.gi-dialog { box-shadow: 0 24px 50px #0005; }
+.gestor-peticoes .gp-progresso { background: #ddd9d2; height: 7px; }
+.gestor-peticoes .gp-progresso > span { background: var(--ua-azul); }
+/* Gerenciar cargos: busca e equipe permanecem áreas diferentes. */
+.equipe__topo { max-width: none; border-bottom: 0; }
+.equipe__selo {
+  border: 0; background: #2f2f37; padding: 22px; color: var(--ua-papel); font-size: 2rem;
+}
+.equipe__resumo { border-color: var(--ua-asfalto); }
+.equipe__resumo strong { color: var(--ua-asfalto); }
+.equipe__papel--gestor { background: #e5e4db; border-color: #c5c3b9; }
+.equipe__papel--admin { background: var(--ua-azul); color: white; }
+.equipe__mensagem { background: #eef3e0; border: 1px solid #cbd3b3; }
+.equipe__mensagem--erro { background: #ffebe2; border-color: #eac8b8; }
+.equipe__busca-painel { margin-bottom: 46px; }
+.equipe__linha--resultado { background: #f9f8f4; }
+.equipe__busca-painel h3 { letter-spacing: .025em; }
+@media (max-width: 950px) {
+  .painel__hero { grid-template-columns: 1.25fr .75fr; }
+  .painel__hero-arte { min-width: 0; }
+}
+@media (max-width: 760px) {
+  .painel__hero { grid-template-columns: 1fr; }
+  .painel__hero-arte { display: none; }
+  .gp-hero > strong,.gi-hero strong,.equipe__selo { display: none; }
+  .gi-hero::after { display: none; }
+  .gp-linha,.gi-linha,.equipe__linha { padding-block: 17px; }
+}
+
+/* A colagem de organização é o destaque visual do painel; sem grafismos repetidos. */
+.painel__hero-arte > span, .painel__hero-arte strong, .gi-hero > strong { display: none; }
+.painel__hero { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); align-items: center; }
+@media (max-width:760px) { .painel__hero { grid-template-columns: 1fr; } .painel__hero-arte { display: block; aspect-ratio: 16/9; min-height: 0; padding: 0; } }

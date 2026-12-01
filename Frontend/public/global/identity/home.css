@@ -1,0 +1,45 @@
+/* URBANAUTA / CIDADE VIVA | 05. HOME
+   A composição original do hero NÃO é modificada aqui.
+   Só refinamos cartões e responsividade. */
+body[data-area="home"] { background: var(--ua-asfalto); }
+body[data-area="home"] .projetos {
+  background: var(--ua-fundo); color: var(--ua-asfalto);
+  padding: clamp(35px,4.5vw,70px) 5% 90px;
+  gap: 28px;
+}
+body[data-area="home"] .projetos h2 {
+  color: var(--ua-asfalto);
+  background: transparent;
+  font-size: clamp(2.65rem,4vw,4rem);
+  letter-spacing: .02em;
+  border-bottom: 2px solid var(--ua-asfalto);
+  padding-bottom: 10px;
+}
+body[data-area="home"] .projetos__display {
+  padding-inline: 0; gap: 17px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+/* Os cartões da home herdam o componente editorial de cards.css. */
+@media(max-width:1100px) {
+  body[data-area="home"] .projetos__display { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body[data-area="home"] .welcome__features { gap: 14px; padding: 25px 3%; }
+  body[data-area="home"] .features__item { gap: 10px; }
+  body[data-area="home"] .f__item__imagem { margin-left: 5%; }
+}
+@media(max-width:700px) {
+  body[data-area="home"] .welcome__hero { align-items: center; flex-direction: column; }
+  body[data-area="home"] .hero__left { width: 100%; box-sizing: border-box; padding: 55px 7% 20px; gap: 25px; }
+  body[data-area="home"] .hero__left > img { width: min(80vw,520px) !important; }
+  body[data-area="home"] .hero__right { width: 100%; text-align: center; }
+  body[data-area="home"] .hero__right > img { width: min(90vw,580px) !important; }
+  body[data-area="home"] .hero__btt { margin-left: 0; }
+  body[data-area="home"] .welcome__features { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body[data-area="home"] .features__item:not(:first-child) { border-left: none; }
+  body[data-area="home"] .features__item { padding: 10px 0; }
+}
+@media(max-width:510px) {
+  body[data-area="home"] .projetos__display { grid-template-columns: 1fr; }
+  body[data-area="home"] .welcome__features { grid-template-columns:1fr; }
+  body[data-area="home"] .features__item { min-height: 60px; border-bottom:1px solid #ffffff35; }
+  body[data-area="home"] .f__item__imagem { width: 55px; }
+}

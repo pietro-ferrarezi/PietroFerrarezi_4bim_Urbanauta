@@ -1,0 +1,160 @@
+/* URBANAUTA / CIDADE VIVA | 03. EXPERIÊNCIA PÚBLICA
+   Escolhas editoriais derivadas da home; referências fotográficas locais.
+   Importado APÓS os estilos anteriores para manter scripts e estrutura. */
+:where(.voluntario,.catalogo,.peticoes-catalogo,.detalhe,.peticao-detalhe) {
+  --ua-public-gap: clamp(22px,3vw,45px);
+}
+:where(.voluntario,.catalogo,.peticoes-catalogo,.detalhe,.peticao-detalhe)
+  :where(.voluntario__selo,.vitrine__indice,.catalogo__rotulo,.catalogo__indice,
+    .peticoes-hero__sobretitulo,.peticoes-lista__marcador,
+    .detalhe__micro,.detalhe__indice,.peticao-topo__marcador,.peticao-detalhe__indice) {
+  letter-spacing: .17em; font-size: .69rem; text-transform: uppercase; font-weight: 900;
+}
+.voluntario__intro,
+.catalogo__intro,
+.peticoes-hero,
+.detalhe__topo,
+.peticao-topo { isolation: isolate; background: var(--ua-asfalto); }
+.voluntario__intro h2,
+.catalogo__intro h2,
+.peticoes-hero h2,
+.detalhe__topo h2,
+.peticao-topo h2 { text-wrap: balance; letter-spacing: .008em; }
+.voluntario__intro h2 span, .catalogo__intro h2 span,
+.peticoes-hero h2 span { color: var(--ua-lima); }
+/* Colagens originais por contexto. A fotografia da home permanece exclusiva da home. */
+.voluntario__intro-grafico { --ua-hero-art: url("/Imagens_paginas/hero_cidade_retrato.webp"); }
+.voluntario__grafico-numero { position: relative; z-index: 1; color: white; font-size: 1.4rem; }
+.voluntario__grafico-texto { position: relative; z-index: 1; max-width: 480px; font-size: clamp(2.5rem,4vw,4.7rem); text-shadow: 0 2px 20px #0009; }
+.voluntario__grafico-sinal { display: none; }
+.voluntario__intro-conteudo { padding: clamp(42px,6vw,86px) 6%; }
+.voluntario__intro p { max-width: 490px; }
+.voluntario__atalho { border-width: 1px; border-radius: 1px; }
+.voluntario__atalho--secundario { border-color: #777781; color: #f4f2f7; }
+.voluntario__atalho--secundario:hover { color: #101015; }
+/* Catálogo de projetos: fotografia, faixa editorial e contraste controlado. */
+.catalogo__intro { min-height: 380px; }
+.catalogo__intro-texto { padding: 55px 6%; }
+.catalogo__sinal { --ua-hero-art: url("/Imagens_paginas/hero_acao_coletiva.webp"); }
+.catalogo__sinal strong { color: var(--ua-papel); font-size: clamp(2.7rem,4.4vw,5.2rem); text-shadow: 0 2px 20px #000a; }
+.catalogo__sinal > span:first-child { color: var(--ua-lima); position: relative; z-index: 1; }
+.catalogo__asterisco { display: none; }
+.catalogo__lista,.peticoes-lista { padding: clamp(36px,5vw,72px) 5% 90px; background: var(--ua-fundo); }
+.catalogo__cabecalho, .peticoes-lista__cabecalho { padding-bottom: 21px; border-bottom: 1px solid var(--ua-asfalto); }
+.catalogo__cabecalho h2,
+.peticoes-lista__cabecalho h2,
+.vitrine h2,
+.detalhe__sobre h2,
+.atividades__cabecalho h2 {
+  background: transparent; padding: 0; letter-spacing: .015em; line-height: .98;
+}
+.catalogo__busca input,.peticoes-lista__busca input {
+  border: 1px solid var(--ua-linha); background: #fff; border-radius: 0;
+}
+.catalogo__busca input:focus,.peticoes-lista__busca input:focus {
+  box-shadow: 0 3px 0 var(--ua-azul); border-color: var(--ua-azul);
+}
+/* Cartões editoriais: estilos compartilhados em cards.css. */
+/* Vitrines do voluntário */
+.vitrine { background: var(--ua-fundo); padding: clamp(38px,5vw,70px) 5% 78px; }
+.vitrine--peticoes { background: #e8e7e2; border-top: 1px solid var(--ua-linha); }
+.vitrine__cabecalho { border-bottom: 1px solid var(--ua-asfalto); padding-bottom: 20px; }
+.vitrine__ver-todos { border-color: var(--ua-asfalto); }
+.vitrine__ver-todos:hover { background: transparent; color: var(--ua-azul); }
+/* Petições: tom mais editorial, azul como apoio visual, não painel chapado. */
+.peticoes-hero__texto { padding: 55px 8%; }
+.peticoes-hero__arte { --ua-hero-art: url("/Imagens_paginas/hero_resistencia.webp"); }
+.peticoes-hero__arte strong, .peticoes-hero__arte small,.peticoes-hero__indice {
+  position: relative; z-index: 1;
+}
+.peticoes-lista h2 { background: transparent; }
+/* Projeto / petição: leitura primeiro, arte em segundo plano. */
+.detalhe__arte { --ua-hero-art: url("/Imagens_paginas/hero_acao_coletiva.webp"); }
+.detalhe__arte > img { z-index: 2; }
+.detalhe__arte-placeholder {
+  justify-content: flex-end; gap: 22px;
+  background: linear-gradient(180deg,transparent 36%,#08080cc7);
+}
+.detalhe__arte-placeholder > span { font-size: 1.2rem; letter-spacing: .15em; }
+.detalhe__arte-placeholder strong { font-size: clamp(2.7rem,4.5vw,5.1rem); }
+.detalhe__arte-placeholder::after { display: none; }
+.detalhe__conteudo, .peticao-conteudo { gap: clamp(35px,5vw,90px); }
+.detalhe__lateral {
+  background: #e2e4e4; border: 0; box-shadow: none;
+  border-left: 5px solid var(--ua-spray);
+  padding: clamp(22px,3vw,45px);
+}
+.detalhe__lateral strong { font-size: clamp(2.6rem,4.5vw,5rem); }
+.detalhe__lateral-asterisco { display: none; }
+.atividades { background: #eceae5; }
+.atividade-card button, .peticao-assinaturas__botao {
+  border: 1px solid var(--ua-asfalto); border-radius: 0;
+  background: var(--ua-lima); color: var(--ua-asfalto);
+}
+.atividade-card button:hover:not(:disabled),
+.peticao-assinaturas__botao:hover:not(:disabled) { background: var(--ua-lima-hover); }
+.peticao-topo__grafico { --ua-hero-art: url("/Imagens_paginas/hero_resistencia.webp"); }
+.peticao-topo__grafico > * { position: relative; z-index: 1; }
+.peticao-topo__grafico > span:first-child span { color: var(--ua-spray); }
+.peticao-assinaturas {
+  box-shadow: none; border: 1px solid var(--ua-asfalto);
+  background: var(--ua-branco);
+  position: sticky; top: 105px;
+}
+.peticao-assinaturas__barra { background: #dad8d6; border: none; }
+.peticao-assinaturas__barra div { background: var(--ua-azul); }
+@media (max-width: 900px) {
+  .catalogo__intro, .peticoes-hero, .voluntario__intro { grid-template-columns: 1fr; }
+  .catalogo__sinal, .voluntario__intro-grafico { display: flex; min-height: 230px; }
+  .catalogo__sinal { padding: 28px 6%; }
+  .catalogo__sinal strong { font-size: 3.2rem; }
+  .peticao-assinaturas { position: static; }
+}
+@media (max-width: 650px) {
+  .catalogo__sinal, .voluntario__intro-grafico { min-height: 215px; }
+  .voluntario__grafico-texto { font-size: 3rem; }
+  .peticoes-hero__arte { min-height: 230px; }
+  .catalogo__lista, .peticoes-lista,.atividades { padding-left: 5%; padding-right: 5%; }
+  .detalhe__arte { min-height: 280px; }
+  .peticao-conteudo, .detalhe__conteudo { padding: 40px 6% 65px; }
+  .projeto-card,.destaque-card,.peticao-card { min-height: auto; }
+}
+
+/* As artes já têm retícula, grafite e tipografia própria; não sobrepor slogans. */
+.voluntario__intro-grafico > *, .catalogo__sinal > *, .peticoes-hero__arte > *, .peticao-topo__grafico > * { display: none; }
+.detalhe__arte-placeholder { background: transparent; }
+.detalhe__arte-placeholder > * { display: none; }
+
+
+/* Mais espaço para a colagem horizontal (especialmente a arte com lettering).
+   O texto continua em uma coluna própria, sem sobrepor a imagem. */
+.voluntario__intro, .catalogo__intro, .detalhe__topo {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: center;
+}
+.peticoes-hero, .peticao-topo {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  align-items: center;
+}
+.voluntario__intro-conteudo, .catalogo__intro-texto, .detalhe__topo-conteudo,
+.peticoes-hero__texto, .peticao-topo__conteudo {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(30px, 4vw, 65px) clamp(20px, 3.5vw, 58px);
+}
+.voluntario__intro h2, .catalogo__intro h2, .detalhe__topo h2,
+.peticoes-hero h2, .peticao-topo h2 {
+  font-size: clamp(3rem, 4.5vw, 5.5rem);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .voluntario__intro, .catalogo__intro, .detalhe__topo, .peticoes-hero, .peticao-topo {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .voluntario__intro-conteudo, .catalogo__intro-texto, .detalhe__topo-conteudo,
+  .peticoes-hero__texto, .peticao-topo__conteudo { padding: 32px 6% 20px; }
+  .voluntario__intro h2, .catalogo__intro h2, .detalhe__topo h2,
+  .peticoes-hero h2, .peticao-topo h2 { font-size: clamp(2.7rem, 8vw, 4.5rem); }
+  .voluntario__intro-grafico, .catalogo__sinal { display: block; }
+}
