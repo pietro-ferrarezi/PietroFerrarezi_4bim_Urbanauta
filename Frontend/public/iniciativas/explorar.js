@@ -1,6 +1,6 @@
 (() => {
-const {$,el,centro,cor,ponto,data,api,mapa,marcador,linkIniciativa}=window.Atlas;
-const m=mapa("atlas-mapa");let itens=[],pins=[],usuario=null,selecionado=null;
+const {$,el,centro,cor,ponto,data,api,mapa,marcador,linkIniciativa,localizar}=window.Atlas;
+const m=mapa("atlas-mapa");let itens=[],pins=[],usuario=null,areaPrecisao=null,selecionado=null;
 const lista=$("#atlas-lista");
 function exibir(ajustar=true){
   const q=$("#atlas-busca").value.trim().toLocaleLowerCase("pt-BR"),cat=$("#atlas-categoria").value,dias=Number($("#atlas-data").value),vagas=$("#atlas-vagas").checked;
@@ -30,14 +30,25 @@ function exibir(ajustar=true){
   if(m&&ajustar){if(pontos.length)m.fitBounds(pontos,{padding:[35,35],maxZoom:15});else m.setView(centro,13);}
 }
 for(const id of ["atlas-busca","atlas-categoria","atlas-data","atlas-vagas"])$("#"+id).addEventListener(id==="atlas-busca"?"input":"change",()=>exibir());
-$("#atlas-localizar").addEventListener("click",()=>{
-  const aviso=$("#atlas-mapa-aviso");
-  if(!m||!navigator.geolocation){aviso.textContent="Localização indisponível neste navegador.";return;}
-  aviso.textContent="Buscando sua localização...";
-  navigator.geolocation.getCurrentPosition(p=>{
-    usuario?.remove();usuario=L.circleMarker([p.coords.latitude,p.coords.longitude],{radius:8,color:"#fff",weight:3,fillColor:"#304bff",fillOpacity:1}).addTo(m);
-    usuario.bindPopup("Você está aqui").openPopup();m.setView(usuario.getLatLng(),15);aviso.textContent="Sua localização é exibida apenas neste navegador.";
-  },()=>{aviso.textContent="Não foi possível acessar sua localização. Autorize a permissão e use HTTPS ou localhost.";},{timeout:10000,maximumAge:60000});
+$("#atlas-localizar").addEventListener("click",async()=>{
+  const aviso=$("#atlas-mapa-aviso"),botao=$("#atlas-localizar");
+  if(!m){aviso.textContent="Mapa indisponível. Verifique a conexão.";return;}
+  botao.disabled=true;botao.textContent="◎ Localizando...";
+  aviso.textContent="Buscando sua localização pelo navegador...";
+  try{
+    const {ponto:p,precisao}=await localizar();
+    usuario?.remove();areaPrecisao?.remove();
+    if(precisao!==null&&precisao>0){
+      areaPrecisao=L.circle(p,{radius:precisao,color:"#304bff",weight:1,fillColor:"#304bff",fillOpacity:.12,interactive:false}).addTo(m);
+    }
+    usuario=L.circleMarker(p,{radius:8,color:"#fff",weight:3,fillColor:"#304bff",fillOpacity:1}).addTo(m);
+    usuario.bindPopup("Sua localização estimada").openPopup();
+    if(areaPrecisao&&precisao>100)m.fitBounds(areaPrecisao.getBounds(),{padding:[25,25],maxZoom:16});
+    else m.setView(p,16);
+    const margem=precisao===null?"":precisao>=1000?" · margem aproximada de "+(precisao/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" km":" · margem aproximada de "+Math.round(precisao)+" m";
+    aviso.textContent="Localização exibida apenas neste navegador"+margem+".";
+  }catch(e){aviso.textContent=e.message;}
+  finally{botao.disabled=false;botao.textContent="◎ Minha localização";}
 });
 (async()=>{try{const r=await api("/iniciativas/mapa");itens=r.iniciativas;const categorias=new Map(itens.map(i=>[i.id_categoria,i.categoria]));for(const [id,nome] of [...categorias].sort((a,b)=>a[1].localeCompare(b[1],"pt-BR"))){const o=el("option","",nome);o.value=id;$("#atlas-categoria").append(o);}exibir();}catch(e){$("#atlas-contador").textContent=e.message;}})();
 })();

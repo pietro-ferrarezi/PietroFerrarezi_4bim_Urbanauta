@@ -1,5 +1,5 @@
 (() => {
-const {$,ponto,data,api,mapa,marcador,cor,rota}=window.Atlas;const id=location.pathname.split("/").filter(Boolean).at(-1);let i,m,map=null,origem=null,camada=null,pinOrigem=null,escolhendo=false,sequencia=0;
+const {$,ponto,data,api,mapa,marcador,cor,rota,localizar}=window.Atlas;const id=location.pathname.split("/").filter(Boolean).at(-1);let i,m,map=null,origem=null,camada=null,pinOrigem=null,escolhendo=false,sequencia=0,buscaOrigem=0;
 function exibir(d){
   i=d.iniciativa;m=d.manifestacao;
   $("#in-titulo").textContent=i.titulo;document.title=i.titulo+" | Urbanauta";
@@ -21,12 +21,23 @@ function exibir(d){
     $("#in-rota-interna").hidden=false;
     map.attributionControl.addAttribution('<a href="https://www.geoapify.com/">Geoapify</a>');
     map.on("click",e=>{if(escolhendo){escolhendo=false;void calcular([e.latlng.lat,e.latlng.lng]);}});
-    $("#in-escolher-origem").addEventListener("click",()=>{escolhendo=true;$("#in-rota-resumo").textContent="Clique no mapa para marcar a origem."});
-    $("#in-origem").addEventListener("click",()=>{
+    $("#in-escolher-origem").addEventListener("click",()=>{buscaOrigem++;escolhendo=true;$("#in-rota-resumo").textContent="Clique no mapa para marcar a origem."});
+    $("#in-origem").addEventListener("click",async()=>{
       escolhendo=false;
-      if(!navigator.geolocation){$("#in-rota-resumo").textContent="Localização indisponível. Escolha a partida no mapa.";return;}
-      $("#in-rota-resumo").textContent="Buscando sua localização...";
-      navigator.geolocation.getCurrentPosition(p=>void calcular([p.coords.latitude,p.coords.longitude]),()=>{$("#in-rota-resumo").textContent="Não foi possível acessar sua localização. Escolha a partida no mapa ou use HTTPS/localhost.";},{timeout:10000});
+      const botao=$("#in-origem"),resumo=$("#in-rota-resumo"),vez=++buscaOrigem;
+      botao.disabled=true;resumo.textContent="Buscando sua localização pelo navegador...";
+      try{
+        const {ponto:p,precisao}=await localizar();
+        if(vez!==buscaOrigem)return;
+        // Uma localização muito imprecisa não é uma boa origem para navegação.
+        if(precisao!==null&&precisao>1000){
+          map.setView(p,13);escolhendo=true;
+          resumo.textContent="A localização estimada tem margem superior a 1 km. Clique no mapa para confirmar sua partida.";
+          return;
+        }
+        await calcular(p);
+      }catch(e){if(vez===buscaOrigem)resumo.textContent=e.message+" Você também pode escolher a partida no mapa.";}
+      finally{botao.disabled=false;}
     });
   }
   $("#in-modo").addEventListener("change",()=>{atualizar();if(origem&&!$("#in-rota-interna").hidden)void calcular(origem);});

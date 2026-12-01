@@ -33,5 +33,32 @@
   }
   function linkIniciativa(i){const a=el("a","atlas-btn","Ver iniciativa ↗");a.href="/voluntario/iniciativas/"+encodeURIComponent(i.id_iniciativa);return a;}
   function rota(i,modo="walking"){const p=ponto(i),u=new URL("https://www.google.com/maps/dir/");u.searchParams.set("api","1");u.searchParams.set("destination",p?p.join(","):i.localizacao);u.searchParams.set("travelmode",modo);return u.href;}
-  window.Atlas={$,el,centro,cor,coords,ponto,data,api,mapa,marcador,linkIniciativa,rota};
+  // A permissão do navegador não garante que o provedor consiga obter uma posição.
+  function mensagemLocalizacao(erro){
+    if(erro.code==="inseguro")return "A localização automática exige HTTPS ou localhost. Em HTTP pelo IP da rede, escolha o ponto no mapa.";
+    if(erro.code==="sem_api")return "Este navegador não disponibiliza a localização automática.";
+    if(erro.code===1)return "Permissão de localização negada. Confira as permissões deste site no navegador.";
+    if(erro.code===2)return "O navegador não conseguiu determinar sua posição (erro 2). Confira a conexão e os serviços de localização ou tente outro navegador.";
+    if(erro.code===3)return "O navegador não encontrou sua posição a tempo (erro 3). Tente novamente ou escolha um ponto manualmente.";
+    return "Não foi possível determinar sua localização. Tente novamente.";
+  }
+  function localizar(){
+    return new Promise((resolve,reject)=>{
+      const falha=erro=>{
+        // Não registrar coordenadas nem enviar a posição ao servidor.
+        console.warn("[Urbanauta] Geolocalização:",{code:erro.code,message:erro.message,secureContext:window.isSecureContext,origin:location.origin});
+        reject(Object.assign(new Error(mensagemLocalizacao(erro)),{code:erro.code}));
+      };
+      if(!window.isSecureContext){falha({code:"inseguro",message:"Contexto não seguro"});return;}
+      if(!navigator.geolocation){falha({code:"sem_api",message:"API indisponível"});return;}
+      try{
+        navigator.geolocation.getCurrentPosition(pos=>{
+          const {latitude,longitude,accuracy}=pos.coords;
+          if(!coords(latitude,longitude)){falha({code:2,message:"Coordenadas inválidas"});return;}
+          resolve({ponto:[latitude,longitude],precisao:Number.isFinite(accuracy)?accuracy:null});
+        },falha,{enableHighAccuracy:false,timeout:30000,maximumAge:60000});
+      }catch(erro){falha(erro);}
+    });
+  }
+  window.Atlas={$,el,centro,cor,coords,ponto,data,api,mapa,marcador,linkIniciativa,rota,localizar};
 })();
