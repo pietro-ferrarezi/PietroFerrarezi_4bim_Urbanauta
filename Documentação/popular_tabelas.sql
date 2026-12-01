@@ -1,147 +1,212 @@
+-- Urbanauta: população de teste compatível com o CREATE atualizado.
+-- ATENÇÃO: execute somente em banco de desenvolvimento/teste.
+-- TRUNCATE ... CASCADE apaga dados das tabelas e das dependências.
 BEGIN;
 
-TRUNCATE TABLE public.Usuario,
-public.Voluntario,
-public.Colaborador,
-public.Administrador,
-public.Categoria,
-public.Estado_Atividade,
-public.Estado_Manifestacao,
-public.Estado_Participacao,
-public.Projeto,
-public.Iniciativa,
-public.Responsavel_Iniciativa,
-public.Manifestacao_Interesse,
-public.Participacao,
-public.Peticao,
-public.Assinatura RESTART IDENTITY CASCADE;
+TRUNCATE TABLE
+    public.Verificacao_Email,
+    public.Participacao,
+    public.Manifestacao_Interesse,
+    public.Assinatura,
+    public.Peticao,
+    public.Responsavel_Iniciativa,
+    public.Iniciativa,
+    public.Projeto,
+    public.Categoria,
+    public.Estado_Atividade,
+    public.Estado_Manifestacao,
+    public.Estado_Participacao,
+    public.Administrador,
+    public.Colaborador,
+    public.Voluntario,
+    public.Usuario
+RESTART IDENTITY CASCADE;
 
 -- 1. USUÁRIOS (20)
--- Usuários de teste:
--- Voluntário comum: 11 (Lucas Ribeiro)
--- Colaborador: 3 (Luiza Ferreira)
--- Administrador: 5 (Camila Rocha)
--- Com manifestação pendente: 11 (Lucas Ribeiro)
--- Com manifestação aceita: 12 (Yasmin Pereira)
--- Com manifestação negada: 18 (Letícia Gomes)
--- Com manifestação cancelada: 19 (Diego Carvalho)
--- Com participação concluída: 1 (Marina Costa)
--- Com participação ativa: 9 (Felipe Andrade)
--- Com participação desistente: 4 (Rafael Nascimento)
--- Com mais de uma manifestação: 1 (Marina Costa)
--- Sem manifestação: 3 (Luiza Ferreira)
--- Com assinatura em petição: 20 (Sofia Rodrigues)
-
--- SENHA PADRÃO: Urbanauta@Teste2026
-INSERT INTO
-    public.Usuario (nome, email, senha)
-VALUES (
+-- Senha de teste original: Urbanauta@Teste2026
+-- Todos ativos e previamente verificados para permitir o login.
+-- Datas fictícias fixas anteriores aos registros históricos do seed.
+-- Exemplos: voluntário comum 11; colaboradora 3; administradora 5.
+INSERT INTO public.Usuario (
+    nome,
+    email,
+    senha,
+    ativo,
+    criado_em,
+    email_verificado_em
+)
+VALUES
+    (
         'Marina Costa',
         'marina.costa@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'João Pedro Almeida',
         'joao.almeida@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Luiza Ferreira',
         'luiza.ferreira@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Rafael Nascimento',
         'rafael.nascimento@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Camila Rocha',
         'camila.rocha@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Bruno Lima',
         'bruno.lima@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Aline Martins',
         'aline.martins@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Beatriz Oliveira',
         'beatriz.oliveira@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Felipe Andrade',
         'felipe.andrade@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Gabriela Souza',
         'gabriela.souza@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Lucas Ribeiro',
         'lucas.ribeiro@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Yasmin Pereira',
         'yasmin.pereira@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Thiago Santos',
         'thiago.santos@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Isabela Moreira',
         'isabela.moreira@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Pedro Henrique Silva',
         'pedro.silva@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Ana Clara Mendes',
         'ana.mendes@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Matheus Barbosa',
         'matheus.barbosa@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Letícia Gomes',
         'leticia.gomes@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Diego Carvalho',
         'diego.carvalho@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     ),
     (
         'Sofia Rodrigues',
         'sofia.rodrigues@example.com',
-        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W'
+        '$2b$12$g3DXKr/JV/sFe6zi9ighdu3WVocB6nSigRfYYvAD5dvvVKgl/aZ9W',
+        TRUE,
+        '2026-07-01 09:00:00-03',
+        '2026-07-01 09:05:00-03'
     );
 
--- 2. TODOS SÃO VOLUNTÁRIOS (20)
--- ID_VOLUNTARIO = ID_USUARIO neste banco recém-populado.
+-- 2. VERIFICACAO_EMAIL
+-- Nenhum INSERT: contas de teste já verificadas.
+-- Os códigos devem ser gerados pelo fluxo de verificação do backend.
 
-INSERT INTO
-    public.Voluntario (ID_USUARIO)
-VALUES (1),
+-- 3. VOLUNTÁRIOS (20)
+INSERT INTO public.Voluntario (
+    ID_USUARIO
+)
+VALUES
+    (1),
     (2),
     (3),
     (4),
@@ -162,66 +227,82 @@ VALUES (1),
     (19),
     (20);
 
--- 3. COLABORADORES (7)
--- IDs do Colaborador: 1=Marina, 2=João, 3=Luiza, 4=Rafael,
--- 5=Bruno, 6=Aline, 7=Beatriz.
-
-INSERT INTO public.Colaborador (ID_VOLUNTARIO)
+-- 4. COLABORADORES (10, incluindo 3 administradores)
+-- ID_COLABORADOR: 1=Marina, 2=João, 3=Luiza, 4=Rafael, 5=Bruno,
+-- 6=Aline, 7=Beatriz, 8=Camila, 9=Felipe, 10=Gabriela.
+INSERT INTO public.Colaborador (
+    ID_VOLUNTARIO
+)
 VALUES
-    (1), (2), (3), (4),
-    (6), (7), (8),
-    (5), (9), (10);
-
--- 4. ADMINISTRADORES (3): Camila, Felipe e Gabriela
-
-INSERT INTO
-    public.Administrador (ID_VOLUNTARIO)
-VALUES (5),
+    (1),
+    (2),
+    (3),
+    (4),
+    (6),
+    (7),
+    (8),
+    (5),
     (9),
     (10);
 
--- 5. CATEGORIAS E ESTADOS
+-- 5. ADMINISTRADORES (3)
+-- ID_VOLUNTARIO referencia Colaborador(ID_VOLUNTARIO), não ID_COLABORADOR.
+INSERT INTO public.Administrador (
+    ID_VOLUNTARIO
+)
+VALUES
+    (5),
+    (9),
+    (10);
 
-INSERT INTO
-    public.Categoria (nome)
-VALUES ('Meio ambiente'),
+-- 6. CATEGORIAS E ESTADOS
+INSERT INTO public.Categoria (
+    nome
+)
+VALUES
+    ('Meio ambiente'),
     ('Espaços públicos'),
     ('Mobilidade urbana'),
     ('Resíduos e reciclagem'),
     ('Agricultura urbana');
 
-INSERT INTO
-    public.Estado_Atividade (nome)
-VALUES ('Planejada'),
+INSERT INTO public.Estado_Atividade (
+    nome
+)
+VALUES
+    ('Planejada'),
     ('Em andamento'),
     ('Concluída');
 
-INSERT INTO
-    public.Estado_Manifestacao (nome)
-VALUES ('Pendente'),
+INSERT INTO public.Estado_Manifestacao (
+    nome
+)
+VALUES
+    ('Pendente'),
     ('Aceita'),
     ('Negada'),
     ('Cancelada');
 
-INSERT INTO
-    public.Estado_Participacao (nome)
-VALUES ('Ativa'),
+INSERT INTO public.Estado_Participacao (
+    nome
+)
+VALUES
+    ('Ativa'),
     ('Concluída'),
     ('Desistiu');
 
--- 6. PROJETOS (10): criados por todos os 7 colaboradores.
--- Projetos 8, 9 e 10 continuam SEM iniciativas, para testes de LEFT JOIN.
-
-INSERT INTO
-    public.Projeto (
-        titulo,
-        lead,
-        descricao,
-        ID_CATEGORIA,
-        ID_ESTADO,
-        ID_COLABORADOR_CRIADOR
-    )
-VALUES (
+-- 7. PROJETOS (16)
+-- Projetos 8, 9 e 10 permanecem sem iniciativas.
+INSERT INTO public.Projeto (
+    titulo,
+    lead,
+    descricao,
+    ID_CATEGORIA,
+    ID_ESTADO,
+    ID_COLABORADOR_CRIADOR
+)
+VALUES
+    (
         'Corredores Verdes de Campo Mourão',
         'Mais verde, mais sombra e uma cidade melhor para caminhar.',
         'Quem anda por Campo Mourão sabe como faz falta uma sombra boa no caminho, principalmente nos dias mais quentes. Queremos aproximar as áreas verdes da cidade e trazer mais árvores para os trajetos do dia a dia. Se você curte colocar a mão na terra e ver uma mudança acontecendo de verdade, tem espaço para ajudar.',
@@ -350,23 +431,26 @@ VALUES (
         5
     );
 
--- 7. INICIATIVAS (8): textos e datas mantidos do script original.
--- Observação: alguns estados originais ainda não correspondem às datas de hoje;
--- mantidos para preservar os seus dados de teste.
--- Iniciativa 6 continua sem manifestações de interesse.
-
-INSERT INTO
-    public.Iniciativa (
-        titulo,
-        descricao,
-        localizacao,
-        data_inicio,
-        data_fim,
-        vagas,
-        ID_PROJETO,
-        ID_ESTADO
-    )
-VALUES (
+-- 8. INICIATIVAS (20)
+-- Datas e estados originais preservados, inclusive cenários de teste históricos.
+-- Coordenadas NULL: ponto de encontro exato ainda não definido.
+-- codigo_checkin omitido: DEFAULT gen_random_uuid() gera UUID único.
+-- checkin_aberto FALSE: o responsável abre o check-in posteriormente.
+INSERT INTO public.Iniciativa (
+    titulo,
+    descricao,
+    localizacao,
+    data_inicio,
+    data_fim,
+    vagas,
+    ID_PROJETO,
+    ID_ESTADO,
+    latitude,
+    longitude,
+    checkin_aberto
+)
+VALUES
+    (
         'Plantio de mudas no Parque do Lago',
         'Vamos nos encontrar no Parque do Lago para plantar mudas nativas e conversar sobre os cuidados que elas vão precisar depois. É uma daquelas ações em que dá para participar, aprender e enxergar o resultado no próprio espaço. Se você nunca plantou uma árvore, tudo bem: a proposta é fazer junto.',
         'Parque do Lago, Campo Mourão - PR',
@@ -374,7 +458,10 @@ VALUES (
         '2026-09-19 12:00:00',
         20,
         1,
-        3
+        3,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Arborização do Jardim Tropical',
@@ -384,7 +471,10 @@ VALUES (
         '2026-12-12 11:30:00',
         15,
         1,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Pintura de bancos da Praça Central',
@@ -394,7 +484,10 @@ VALUES (
         '2026-10-05 15:00:00',
         12,
         2,
-        3
+        3,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Mapeamento de rotas cicláveis',
@@ -404,7 +497,10 @@ VALUES (
         '2026-11-14 11:00:00',
         18,
         3,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Coleta seletiva no Jardim Alvorada',
@@ -414,7 +510,10 @@ VALUES (
         '2026-10-23 12:00:00',
         20,
         4,
-        3
+        3,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Implantação de horta comunitária',
@@ -424,7 +523,10 @@ VALUES (
         '2026-11-20 12:00:00',
         15,
         5,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Oficina de captação de água da chuva',
@@ -434,7 +536,10 @@ VALUES (
         '2026-11-09 17:00:00',
         10,
         6,
-        2
+        2,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Caminhada de diagnóstico de acessibilidade',
@@ -444,7 +549,10 @@ VALUES (
         '2026-12-05 11:30:00',
         12,
         7,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Caminhada de observação do Rio Km 119',
@@ -454,7 +562,10 @@ VALUES (
         '2026-12-06 10:30:00',
         15,
         11,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Mapa coletivo dos rios mourãoenses',
@@ -464,7 +575,10 @@ VALUES (
         '2026-12-19 11:30:00',
         12,
         11,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Escuta nos pontos de ônibus da Vila Teixeira',
@@ -474,7 +588,10 @@ VALUES (
         '2026-12-03 18:00:00',
         8,
         12,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Levantamento de abrigos no Lar Paraná',
@@ -484,7 +601,10 @@ VALUES (
         '2026-12-13 11:00:00',
         12,
         12,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Oficina de pequenos consertos',
@@ -494,7 +614,10 @@ VALUES (
         '2026-12-12 17:00:00',
         16,
         13,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Troca de livros e objetos usados',
@@ -504,7 +627,10 @@ VALUES (
         '2027-01-16 12:00:00',
         25,
         13,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Passeio fotográfico pelo centro',
@@ -514,7 +640,10 @@ VALUES (
         '2026-12-05 11:00:00',
         18,
         14,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Roda de memórias do Lar Paraná',
@@ -524,7 +653,10 @@ VALUES (
         '2026-12-20 17:00:00',
         20,
         14,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Mapeamento de pontos de alagamento',
@@ -534,7 +666,10 @@ VALUES (
         '2026-12-06 11:00:00',
         10,
         15,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Mutirão de registro da drenagem urbana',
@@ -544,7 +679,10 @@ VALUES (
         '2026-11-29 17:00:00',
         12,
         15,
-        2
+        2,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Observação de aves no Parque do Lago',
@@ -554,7 +692,10 @@ VALUES (
         '2027-01-10 10:00:00',
         15,
         16,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     ),
     (
         'Tarde de brincadeiras na Praça Japão',
@@ -564,14 +705,20 @@ VALUES (
         '2026-12-13 18:00:00',
         24,
         2,
-        1
+        1,
+        NULL,
+        NULL,
+        FALSE
     );
 
--- 8. RESPONSÁVEIS (18): 7 colaboradores distribuídos entre 8 iniciativas.
-
-INSERT INTO
-    public.Responsavel_Iniciativa (ID_INICIATIVA, ID_COLABORADOR)
-VALUES (1, 1),
+-- 9. RESPONSÁVEIS (18)
+-- Vínculos originais mantidos; iniciativas 9 a 20 ainda sem responsáveis.
+INSERT INTO public.Responsavel_Iniciativa (
+    ID_INICIATIVA,
+    ID_COLABORADOR
+)
+VALUES
+    (1, 1),
     (1, 5),
     (2, 1),
     (2, 4),
@@ -590,190 +737,51 @@ VALUES (1, 1),
     (8, 3),
     (8, 4);
 
--- 9. MANIFESTAÇÕES (27): todos os 20 voluntários aparecem ao menos uma vez.
--- Ordem preservada nos primeiros 12 registros, com 15 novos casos.
--- Estados: 1=Pendente, 2=Aceita, 3=Negada, 4=Cancelada.
+-- 10. MANIFESTAÇÕES (27)
+-- Voluntária 3 (Luiza) sem manifestação; iniciativa 6 sem manifestações.
+INSERT INTO public.Manifestacao_Interesse (
+    data,
+    ID_VOLUNTARIO,
+    ID_INICIATIVA,
+    ID_ESTADO
+)
+VALUES
+    ('2026-09-10 10:00:00', 1, 1, 2),
+    ('2026-09-11 09:30:00', 2, 1, 2),
+    ('2026-10-29 14:00:00', 6, 2, 1),
+    ('2026-10-01 11:00:00', 4, 3, 2),
+    ('2026-11-01 15:00:00', 5, 4, 2),
+    ('2026-10-10 08:45:00', 1, 5, 2),
+    ('2026-10-31 13:20:00', 2, 2, 1),
+    ('2026-10-27 16:00:00', 8, 7, 2),
+    ('2026-11-02 10:00:00', 4, 8, 2),
+    ('2026-10-25 09:15:00', 5, 2, 3),
+    ('2026-10-30 17:00:00', 1, 4, 3),
+    ('2026-11-01 18:30:00', 2, 8, 4),
+    ('2026-09-12 10:20:00', 6, 1, 2),
+    ('2026-10-02 16:10:00', 7, 3, 2),
+    ('2026-10-15 12:40:00', 8, 5, 2),
+    ('2026-11-03 13:00:00', 9, 4, 2),
+    ('2026-11-15 09:00:00', 10, 8, 1),
+    ('2026-11-05 10:15:00', 11, 2, 1),
+    ('2026-11-06 11:20:00', 12, 2, 2),
+    ('2026-11-16 15:40:00', 13, 8, 1),
+    ('2026-09-14 08:35:00', 14, 1, 2),
+    ('2026-10-16 12:10:00', 15, 5, 2),
+    ('2026-10-29 14:30:00', 16, 7, 2),
+    ('2026-11-04 16:00:00', 17, 4, 2),
+    ('2026-11-08 10:00:00', 18, 8, 3),
+    ('2026-11-12 11:30:00', 19, 2, 4),
+    ('2026-10-03 09:00:00', 20, 3, 2);
 
-INSERT INTO
-    public.Manifestacao_Interesse (
-        data,
-        ID_VOLUNTARIO,
-        ID_INICIATIVA,
-        ID_ESTADO
-    )
-VALUES (
-        '2026-09-10 10:00:00',
-        1,
-        1,
-        2
-    ),
-    (
-        '2026-09-11 09:30:00',
-        2,
-        1,
-        2
-    ),
-    (
-        '2026-10-29 14:00:00',
-        6,
-        2,
-        1
-    ),
-    (
-        '2026-10-01 11:00:00',
-        4,
-        3,
-        2
-    ),
-    (
-        '2026-11-01 15:00:00',
-        5,
-        4,
-        2
-    ),
-    (
-        '2026-10-10 08:45:00',
-        1,
-        5,
-        2
-    ),
-    (
-        '2026-10-31 13:20:00',
-        2,
-        2,
-        1
-    ),
-    (
-        '2026-10-27 16:00:00',
-        8,
-        7,
-        2
-    ),
-    (
-        '2026-11-02 10:00:00',
-        4,
-        8,
-        2
-    ),
-    (
-        '2026-10-25 09:15:00',
-        5,
-        2,
-        3
-    ),
-    (
-        '2026-10-30 17:00:00',
-        1,
-        4,
-        3
-    ),
-    (
-        '2026-11-01 18:30:00',
-        2,
-        8,
-        4
-    ),
-    (
-        '2026-09-12 10:20:00',
-        6,
-        1,
-        2
-    ),
-    (
-        '2026-10-02 16:10:00',
-        7,
-        3,
-        2
-    ),
-    (
-        '2026-10-15 12:40:00',
-        8,
-        5,
-        2
-    ),
-    (
-        '2026-11-03 13:00:00',
-        9,
-        4,
-        2
-    ),
-    (
-        '2026-11-15 09:00:00',
-        10,
-        8,
-        1
-    ),
-    (
-        '2026-11-05 10:15:00',
-        11,
-        2,
-        1
-    ),
-    (
-        '2026-11-06 11:20:00',
-        12,
-        2,
-        2
-    ),
-    (
-        '2026-11-16 15:40:00',
-        13,
-        8,
-        1
-    ),
-    (
-        '2026-09-14 08:35:00',
-        14,
-        1,
-        2
-    ),
-    (
-        '2026-10-16 12:10:00',
-        15,
-        5,
-        2
-    ),
-    (
-        '2026-10-29 14:30:00',
-        16,
-        7,
-        2
-    ),
-    (
-        '2026-11-04 16:00:00',
-        17,
-        4,
-        2
-    ),
-    (
-        '2026-11-08 10:00:00',
-        18,
-        8,
-        3
-    ),
-    (
-        '2026-11-12 11:30:00',
-        19,
-        2,
-        4
-    ),
-    (
-        '2026-10-03 09:00:00',
-        20,
-        3,
-        2
-    );
-
--- 10. PARTICIPAÇÕES (17): SOMENTE manifestações aceitas.
--- Estados: 1=Ativa, 2=Concluída, 3=Desistiu.
-
-INSERT INTO
-    public.Participacao (
-        data_confirmacao,
-        ID_MANIFESTACAO,
-        ID_ESTADO
-    )
-VALUES ('2026-09-11 12:00:00', 1, 2),
+-- 11. PARTICIPAÇÕES (17): somente manifestações aceitas.
+INSERT INTO public.Participacao (
+    data_confirmacao,
+    ID_MANIFESTACAO,
+    ID_ESTADO
+)
+VALUES
+    ('2026-09-11 12:00:00', 1, 2),
     ('2026-09-12 09:00:00', 2, 2),
     ('2026-10-02 08:00:00', 4, 2),
     ('2026-11-02 09:00:00', 5, 1),
@@ -791,24 +799,25 @@ VALUES ('2026-09-11 12:00:00', 1, 2),
     ('2026-11-05 10:00:00', 24, 1),
     ('2026-10-04 10:00:00', 27, 2);
 
--- 11. PETIÇÕES (4): agora criadas por 4 colaboradores diferentes.
-
-INSERT INTO
-    public.Peticao (
-        titulo,
-        lead,
-        descricao,
-        meta_assinatura,
-        data_criacao,
-        ID_COLABORADOR_CRIADOR
-    )
-VALUES (
+-- 12. PETIÇÕES (10): todas ativas inicialmente.
+INSERT INTO public.Peticao (
+    titulo,
+    lead,
+    descricao,
+    meta_assinatura,
+    data_criacao,
+    ID_COLABORADOR_CRIADOR,
+    ativo
+)
+VALUES
+    (
         'Mais árvores nas ruas',
         'Sua assinatura pode ajudar a trazer mais sombra para as ruas de Campo Mourão.',
         'Quem anda a pé por Campo Mourão sente a diferença que uma rua arborizada faz. Queremos reunir assinaturas para pedir mais atenção ao plantio e ao cuidado com as árvores nos caminhos que usamos todos os dias. Se você também acha que a cidade merece mais sombra e conforto, fortaleça esse pedido com sua assinatura.',
         4,
         '2026-08-01 10:00:00',
-        1
+        1,
+        TRUE
     ),
     (
         'Ciclovias conectando bairros',
@@ -816,7 +825,8 @@ VALUES (
         'Muita gente usa a bicicleta para estudar, trabalhar ou simplesmente circular pela cidade. Nosso pedido é por conexões cicláveis mais seguras entre os bairros de Campo Mourão, para que pedalar seja uma opção melhor para mais pessoas. Assine se você acredita que a mobilidade da cidade precisa considerar quem está sobre duas rodas.',
         20,
         '2026-09-05 14:00:00',
-        3
+        3,
+        TRUE
     ),
     (
         'Lixeiras seletivas nas praças',
@@ -824,7 +834,8 @@ VALUES (
         'Separar o lixo é mais fácil quando a cidade oferece condições para isso. Queremos pedir lixeiras identificadas para diferentes resíduos nas praças de Campo Mourão, acompanhadas de informação clara para quem usa esses espaços. Se você também quer ver as praças mais bem cuidadas, ajude a mostrar que essa mudança importa.',
         10,
         '2026-09-20 09:00:00',
-        4
+        4,
+        TRUE
     ),
     (
         'Calçadas acessíveis no centro',
@@ -832,7 +843,8 @@ VALUES (
         'Circular pelo centro deveria ser tranquilo para todo mundo, inclusive pessoas com deficiência, idosos e quem empurra carrinho de bebê. Esta petição pede atenção às rampas, desníveis e obstáculos das calçadas de Campo Mourão. Sua assinatura ajuda a dar visibilidade a um problema que merece ser levado a sério.',
         12,
         '2026-10-28 16:00:00',
-        7
+        7,
+        TRUE
     ),
     (
         'Pontos de ônibus com cobertura',
@@ -840,7 +852,8 @@ VALUES (
         'Queremos pedir a instalação e a melhoria de abrigos nos pontos de ônibus de Campo Mourão, incluindo os da Vila Teixeira. Bancos, cobertura e acessibilidade fazem diferença para estudantes, trabalhadores e idosos que dependem do transporte coletivo todos os dias.',
         20,
         '2026-11-02 10:00:00',
-        3
+        3,
+        TRUE
     ),
     (
         'Menos alagamentos no Jardim Veneza',
@@ -848,7 +861,8 @@ VALUES (
         'Moradores já levaram ao poder público pedidos de melhorias na drenagem do Jardim Veneza. Queremos reforçar a necessidade de manutenção dos bueiros e avaliação dos pontos de alagamento, para que as famílias possam enfrentar os dias de chuva com mais tranquilidade.',
         15,
         '2026-11-04 14:30:00',
-        6
+        6,
+        TRUE
     ),
     (
         'Descarte correto mais perto de casa',
@@ -856,7 +870,8 @@ VALUES (
         'Campo Mourão já possui um ponto de entrega voluntária, mas nem todo mundo tem facilidade para transportar objetos grandes. Pedimos mais divulgação dos locais de descarte e a avaliação de alternativas de coleta nos bairros, para evitar que móveis e entulhos terminem nos canteiros e terrenos.',
         18,
         '2026-11-06 09:00:00',
-        4
+        4,
+        TRUE
     ),
     (
         'Mais lazer nas praças dos bairros',
@@ -864,7 +879,8 @@ VALUES (
         'Queremos incentivar a instalação e manutenção de equipamentos de lazer nas praças dos bairros, como mesas para jogos, bancos e espaços para brincar. A ideia é que lugares como a Praça Alvorada e a Praça Japão sejam cada vez mais acolhedores para pessoas de todas as idades.',
         12,
         '2026-11-10 16:00:00',
-        2
+        2,
+        TRUE
     ),
     (
         'Mais opções de ônibus aos fins de semana',
@@ -872,7 +888,8 @@ VALUES (
         'Quem depende do transporte coletivo precisa se deslocar também aos sábados, domingos e feriados. Queremos pedir uma avaliação dos horários e das necessidades dos passageiros nesses dias, considerando o acesso ao trabalho, ao lazer e aos serviços da cidade.',
         20,
         '2026-11-15 11:00:00',
-        7
+        7,
+        TRUE
     ),
     (
         'Proteção das margens dos rios',
@@ -880,19 +897,19 @@ VALUES (
         'Queremos pedir atenção à conservação da vegetação nas margens do Rio do Campo e do Rio Mourão, com ações de monitoramento, recuperação onde necessário e prevenção do descarte de resíduos. Os rios fazem parte da cidade e merecem ser tratados como espaços vivos.',
         16,
         '2026-11-19 09:30:00',
-        5
+        5,
+        TRUE
     );
 
--- 12. ASSINATURAS (26): todos os 20 voluntários assinam ao menos uma.
--- Petição 1 supera a meta; petição 2 não atinge; petição 4 tem zero assinaturas.
-
-INSERT INTO
-    public.Assinatura (
-        ID_VOLUNTARIO,
-        ID_PETICAO,
-        data
-    )
-VALUES (1, 1, '2026-08-02 10:00:00'),
+-- 13. ASSINATURAS (26)
+-- Petição 1 supera a meta; 2 abaixo da meta; 4 a 10 sem assinaturas.
+INSERT INTO public.Assinatura (
+    ID_VOLUNTARIO,
+    ID_PETICAO,
+    data
+)
+VALUES
+    (1, 1, '2026-08-02 10:00:00'),
     (2, 1, '2026-08-03 11:00:00'),
     (3, 1, '2026-08-05 14:00:00'),
     (4, 1, '2026-08-07 16:00:00'),
@@ -918,11 +935,5 @@ VALUES (1, 1, '2026-08-02 10:00:00'),
     (16, 3, '2026-09-28 11:45:00'),
     (18, 3, '2026-09-29 18:00:00'),
     (20, 3, '2026-10-01 14:50:00');
-
--- SOMENTE banco de desenvolvimento com os usuários fictícios do seed.
--- Não execute em produção. Não prova posse de um e-mail real.
-UPDATE public.Usuario
-SET email_verificado_em = CURRENT_TIMESTAMP
-WHERE email LIKE '%@example.com' AND email_verificado_em IS NULL;
 
 COMMIT;
