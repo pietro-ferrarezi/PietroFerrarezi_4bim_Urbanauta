@@ -5,13 +5,7 @@
   background: var(--ua-asfalto);
   padding: clamp(30px,5vw,75px) 8%;
 }
-.auth-brand::after {
-  content: ""; width: min(65%,490px); height: 55%;
-  right: -4%; bottom: -8%;
-  background: url("/Imagens_paginas/imagem_lateral.png") center/cover no-repeat;
-  transform: rotate(-7deg); opacity: .38; filter: grayscale(100%) contrast(1.25);
-  clip-path: polygon(10% 0,100% 5%,90% 100%,0 91%);
-}
+/* Recupera a marca tipográfica original definida em /auth/style.css. */
 .auth-brand__content { max-width: 480px; }
 .auth-brand h1 { text-wrap: balance; font-size: clamp(3.8rem,5.6vw,6rem); }
 .auth-decoration { width: 90px; height: 5px; background: var(--ua-spray); }
@@ -31,11 +25,11 @@
   border: 1px solid var(--ua-asfalto);
   border-radius: 0; box-shadow: none;
 }
-.auth-submit:hover { background: #e5ff91; box-shadow: none; transform: translateY(-1px); }
+.auth-submit:hover { background: var(--ua-lima-hover); box-shadow: none; transform: translateY(-1px); }
 .auth-switch a,.auth-forgot { color: var(--ua-azul); }
 @media (max-width:850px) {
   .auth-layout { grid-template-columns: 1fr; }
   .auth-brand { min-height: 110px; padding: 25px; }
-  .auth-brand::after { opacity: 0; }
+  .auth-brand::after { display: none; }
   .auth-panel { padding: 50px 6%; }
 }

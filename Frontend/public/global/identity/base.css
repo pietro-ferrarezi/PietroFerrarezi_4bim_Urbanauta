@@ -8,7 +8,8 @@
   --ua-concreto: #76757d;
   --ua-muted: #5b5962;
   --ua-linha: #c9c6cf;
-  --ua-lima: #c8ff00;
+  --ua-lima: var(--highlight1);
+  --ua-lima-hover: var(--highlight1-hover);
   --ua-azul: #304bff;
   --ua-spray: #ff5a24;
   --ua-fundo: #f5f3ee;
@@ -76,7 +77,7 @@ header .user__avatar:hover { border-color: var(--ua-lima); }
   box-shadow: none;
   transition: background .2s, transform .2s;
 }
-.primary-btt:hover { background: #e4ff8a; transform: translateY(-1px); }
+.primary-btt:hover { background: var(--ua-lima-hover); transform: translateY(-1px); }
 .ua-kicker {
   font: 800 .69rem/1.3 var(--ua-type-body);
   letter-spacing: .17em; text-transform: uppercase;
@@ -93,7 +94,7 @@ header .user__avatar:hover { border-color: var(--ua-lima); }
   gap: 12px; min-height: 43px; padding: 11px 17px; background: var(--ua-lima);
   color: var(--ua-asfalto); text-decoration: none; font-size: .78rem;
   font-weight: 800; border: 1px solid var(--ua-asfalto); }
-.ua-action:hover { background: #e6ff9b; }
+.ua-action:hover { background: var(--ua-lima-hover); }
 .ua-action--ghost { color: var(--ua-asfalto); background: transparent; }
 .ua-action--ghost:hover { color: white; background: var(--ua-asfalto); }
 /* Textura editorial limitada a áreas não interativas. */

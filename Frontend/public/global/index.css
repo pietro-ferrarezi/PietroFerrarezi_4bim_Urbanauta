@@ -5,7 +5,8 @@
     --base-black: #000;
     --second-black: #0A0A0C;
     --base-white: #f0edff;
-    --highlight1: #c8ff00;
+    --highlight1: #73f600;
+    --highlight1-hover: color-mix(in srgb, var(--highlight1) 72%, white);
     --highlight2: #304bff;
     --highlight3: #ff5a24;
 }

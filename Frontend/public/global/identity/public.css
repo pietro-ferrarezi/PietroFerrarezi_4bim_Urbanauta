@@ -22,12 +22,11 @@
 .peticao-topo h2 { text-wrap: balance; letter-spacing: .008em; }
 .voluntario__intro h2 span, .catalogo__intro h2 span,
 .peticoes-hero h2 span { color: var(--ua-lima); }
-/* Fotografia herdada da arte original da home, com recorte e tratamento.
-   Diferentes posições evitam a repetição de um 'card azul com símbolo'. */
+/* Colagens originais por contexto. A fotografia da home permanece exclusiva da home. */
 .voluntario__intro-grafico {
   border-left: 0; min-height: 420px;
-  background: linear-gradient(90deg,#0a0a0c00,#0a0a0c5e),
-              url("/Imagens_paginas/imagem_lateral.png") center 47%/cover no-repeat,
+  background: linear-gradient(90deg,#0a0a0c00,#0a0a0c16),
+              url("/Imagens_paginas/hero_cidade_retrato.webp") center/cover no-repeat,
               var(--ua-asfalto);
 }
 .voluntario__intro-grafico::before {
@@ -49,8 +48,8 @@
 .catalogo__sinal {
   border-left: 0; justify-content: flex-end;
   padding: clamp(25px,4vw,60px);
-  background: linear-gradient(180deg,#0a0a0c30,#0a0a0cbd),
-              url("/Imagens_paginas/imagem_lateral.png") 70% 42%/cover no-repeat;
+  background: linear-gradient(180deg,#0a0a0c05,#0a0a0c28),
+              url("/Imagens_paginas/hero_acao_coletiva.webp") 52% center/cover no-repeat, var(--ua-asfalto);
 }
 .catalogo__sinal::before {
   content:""; position:absolute; right:0; top:0;
@@ -127,8 +126,8 @@
 .peticoes-hero__texto { padding: 55px 8%; }
 .peticoes-hero__arte {
   position: relative; min-height: 340px; border-left: 0;
-  background: linear-gradient(125deg,#0a0a0cdd,#304bff8a),
-              url("/Imagens_paginas/arte_voz.svg") center/cover no-repeat;
+  background: linear-gradient(180deg,#0a0a0c08,#0a0a0c25),
+              url("/Imagens_paginas/hero_resistencia.webp") center/cover no-repeat, var(--ua-asfalto);
 }
 .peticoes-hero__arte::after {
   content: ""; position: absolute; right: 0; top: 0;
@@ -143,8 +142,8 @@
 /* Projeto / petição: leitura primeiro, arte em segundo plano. */
 .detalhe__arte {
   border-left: 0; min-height: 410px;
-  background: linear-gradient(180deg,#1116,#0a0a0c9c),
-              url("/Imagens_paginas/imagem_lateral.png") 69% center/cover no-repeat,
+  background: linear-gradient(180deg,#0a0a0c08,#0a0a0c32),
+              url("/Imagens_paginas/hero_acao_coletiva.webp") center/cover no-repeat,
               var(--ua-asfalto);
 }
 .detalhe__arte > img { z-index: 2; }
@@ -174,11 +173,11 @@
   background: var(--ua-lima); color: var(--ua-asfalto);
 }
 .atividade-card button:hover:not(:disabled),
-.peticao-assinaturas__botao:hover:not(:disabled) { background: #e4ff8a; }
+.peticao-assinaturas__botao:hover:not(:disabled) { background: var(--ua-lima-hover); }
 .peticao-topo__grafico {
   position:relative;
-  background: linear-gradient(120deg,#0a0a0cca,#0a0a0c72),
-              url("/Imagens_paginas/arte_voz.svg") center/cover no-repeat;
+  background: linear-gradient(180deg,#0a0a0c08,#0a0a0c30),
+              url("/Imagens_paginas/hero_resistencia.webp") center/cover no-repeat, var(--ua-asfalto);
 }
 .peticao-topo__grafico > * { position: relative; z-index: 1; }
 .peticao-topo__grafico > span:first-child span { color: var(--ua-spray); }
@@ -204,4 +203,13 @@
   .detalhe__arte { min-height: 280px; }
   .peticao-conteudo, .detalhe__conteudo { padding: 40px 6% 65px; }
   .projeto-card,.destaque-card,.peticao-card { min-height: auto; }
+}
+
+/* As artes já têm retícula, grafite e tipografia própria; não sobrepor slogans. */
+.voluntario__intro-grafico::before, .catalogo__sinal::before, .peticoes-hero__arte::after { display: none; }
+.voluntario__intro-grafico > *, .catalogo__sinal > *, .peticoes-hero__arte > *, .peticao-topo__grafico > * { display: none; }
+.detalhe__arte-placeholder { background: transparent; }
+.detalhe__arte-placeholder > * { display: none; }
+@media (max-width:900px) {
+  .voluntario__intro-grafico, .catalogo__sinal, .peticoes-hero__arte, .peticao-topo__grafico, .detalhe__arte { min-height: 0; aspect-ratio: 16/9; padding: 0; border: 0; }
 }
