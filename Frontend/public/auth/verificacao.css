@@ -1,0 +1,40 @@
+/* Confirmação de e-mail: reutiliza a identidade e os campos da autenticação. */
+.auth-feedback {
+  min-height: 1.5em;
+  color: var(--ua-muted, #5b5962);
+  font-size: .86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.auth-feedback:empty { display: none; }
+.verificacao-selo {
+  display: inline-block;
+  border: 2px solid var(--ua-asfalto);
+  padding: 9px 13px;
+  margin: 4px 0 20px;
+  background: var(--ua-lima);
+  color: var(--ua-asfalto);
+  font: 800 .68rem/1.35 var(--ua-type-body);
+  letter-spacing: .13em;
+  transform: rotate(-2deg);
+}
+#emailDestino { overflow-wrap: anywhere; }
+#codigo {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .25em;
+  text-align: center;
+}
+.verificacao-reenviar {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--ua-azul);
+  font-weight: 700;
+  font-size: .85rem;
+  padding: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-submit:disabled, .verificacao-reenviar:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }

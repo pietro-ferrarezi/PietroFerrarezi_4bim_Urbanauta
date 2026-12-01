@@ -919,4 +919,10 @@ VALUES (1, 1, '2026-08-02 10:00:00'),
     (18, 3, '2026-09-29 18:00:00'),
     (20, 3, '2026-10-01 14:50:00');
 
+-- SOMENTE banco de desenvolvimento com os usuários fictícios do seed.
+-- Não execute em produção. Não prova posse de um e-mail real.
+UPDATE public.Usuario
+SET email_verificado_em = CURRENT_TIMESTAMP
+WHERE email LIKE '%@example.com' AND email_verificado_em IS NULL;
+
 COMMIT;

@@ -1,50 +1,20 @@
-
 const form = document.querySelector("#loginForm");
-
+const mensagem = document.querySelector("#authMensagem");
 form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const email = document.querySelector("#email").value.trim();
-    const senha = document.querySelector("#senha").value;
-
-    if (!email || !senha) {
-        alert("Preencha seu e-mail e sua senha.");
-        return;
-    }
-
-    const botao = form.querySelector('button[type="submit"]');
-    botao.disabled = true;
-
-    try {
-        const sucesso = await login(email, senha);
-
-        if (!sucesso) {
-            alert("E-mail ou senha inválidos.");
-            return;
-        }
-
-        window.location.href = "/voluntario";
-
-    } catch (erro) {
-        console.error("Erro no login:", erro);
-        alert("Não foi possível conectar ao servidor.");
-    } finally {
-        botao.disabled = false;
-    }
-});
-
-async function login(email, senha) {
+  e.preventDefault();
+  const email = form.email.value.trim();
+  const pass = form.senha.value;
+  const botao = form.querySelector('button[type="submit"]');
+  botao.disabled = true;
+  mensagem.textContent = "Entrando...";
+  try {
     const resposta = await fetch("/usuarios/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        credentials: "same-origin",
-        body: JSON.stringify({
-            email: email,
-            pass: senha
-        })
+      method: "POST", headers: { "Content-Type": "application/json" },
+      credentials: "same-origin", body: JSON.stringify({ email, pass })
     });
-
-    return resposta.ok;
-}
+    const data = await resposta.json();
+    if (!resposta.ok) { mensagem.textContent = data.message || "Não foi possível entrar."; return; }
+    window.location.assign(data.verificarEmail ? "/verificar-email" : "/voluntario");
+  } catch { mensagem.textContent = "Não foi possível conectar ao servidor."; }
+  finally { botao.disabled = false; }
+});

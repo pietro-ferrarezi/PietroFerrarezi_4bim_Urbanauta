@@ -1,5 +1,6 @@
 -- Active: 1793153335742@@127.0.0.1@5432@sistema_urbanauta
-DROP TABLE IF EXISTS Participacao,
+DROP TABLE IF EXISTS Verificacao_Email,
+Participacao,
 Manifestacao_Interesse,
 Assinatura,
 Peticao,
@@ -31,6 +32,8 @@ CREATE TABLE public.Verificacao_Email (
     criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     expira_em TIMESTAMPTZ NOT NULL,
     tentativas INT NOT NULL DEFAULT 0 CHECK (tentativas >= 0),
+    janela_envio_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    envios_na_janela INT NOT NULL DEFAULT 1 CONSTRAINT verificacao_email_limite_envios CHECK (envios_na_janela BETWEEN 1 AND 5),
     utilizado_em TIMESTAMPTZ,
     CHECK (expira_em > criado_em),
     FOREIGN KEY (ID_USUARIO) REFERENCES public.Usuario (ID_USUARIO) ON DELETE CASCADE

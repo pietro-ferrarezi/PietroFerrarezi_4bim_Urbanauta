@@ -17,4 +17,12 @@ router.get("/cadastrar", (req, res) => {
     return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas" ,"Auth", "cadastro.html"))
 })
 
+router.get("/verificar-email", (req, res) => {
+    if (!req.session?.verificacao?.id || req.session.verificacao.expiraEm <= Date.now()) {
+        return res.redirect("/login")
+    }
+    res.set("Cache-Control", "no-store")
+    return res.sendFile(path.join(__dirname, "..", "..", "Frontend", "paginas", "Auth", "verificar_email.html"))
+})
+
 export default router
