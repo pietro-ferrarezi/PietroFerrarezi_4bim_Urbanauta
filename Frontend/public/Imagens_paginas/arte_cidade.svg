@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" role="img" aria-label="Colagem editorial de edifícios, vegetação e rua">
+<defs>
+<pattern id="news" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="#0a0a0c" opacity=".44"/></pattern>
+<pattern id="window" width="64" height="70" patternUnits="userSpaceOnUse"><rect x="14" y="17" width="24" height="34" fill="#23242b"/><path d="M26 17v34" stroke="#a5a5ab" stroke-width="2"/></pattern>
+</defs>
+<rect width="920" height="680" fill="#0a0a0c"/>
+<path d="M-65 150L530-8l88 710L-52 752Z" fill="#e6e4df"/>
+<path d="M-65 150L530-8l88 710L-52 752Z" fill="url(#news)" opacity=".4"/>
+<path d="M85 140l250-83 29 498-260 38Z" fill="#666873" stroke="#0a0a0c" stroke-width="8"/>
+<path d="M85 140l250-83 29 498-260 38Z" fill="url(#window)" opacity=".9"/>
+<path d="M368 93L628 32l36 567-260-20Z" fill="#c8c8cc" stroke="#0a0a0c" stroke-width="8"/>
+<path d="M368 93L628 32l36 567-260-20Z" fill="url(#window)" opacity=".8"/>
+<path d="M552 230L890 72l102 595-398-20Z" fill="#304bff" stroke="#0a0a0c" stroke-width="10"/>
+<path d="M552 230L890 72l102 595-398-20Z" fill="url(#window)" opacity=".6"/>
+<path d="M-45 560l975-105 76 254H-80Z" fill="#111115"/>
+<path d="M-40 602L960 515" stroke="#f0edff" stroke-width="7" stroke-dasharray="75 44" opacity=".6"/>
+<g transform="translate(265 210) rotate(7)">
+<path d="M-25 370Q80 217 153 141Q212 112 272 155L340 290q-66-5-96 73Z" fill="#0a0a0c"/>
+<path d="M90 378c-25-135 20-243 123-257 108 13 138 129 130 249" fill="#0a0a0c"/>
+<circle cx="222" cy="89" r="77" fill="#0a0a0c"/>
+<path d="M162 142c-66-69-31-150 65-154 66 0 111 37 110 95" fill="none" stroke="#0a0a0c" stroke-width="29"/>
+<path d="M120 358l-17-113 32-32m187 144l29-130-42-29" fill="none" stroke="#f0edff" stroke-width="11" opacity=".85"/>
+</g>
+<g fill="none" stroke="#c8ff00" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-50 478q114-102 220-36t176-15q93-74 174-23" stroke-width="20"/>
+<path d="M14 460q63-24 102-93m-21 85q69-77 81-154m-66 162q104-5 154-87" stroke-width="15"/>
+</g>
+<path d="M720 136l115-42m-76 100l97-72m-17 117l74-70" stroke="#ff5a24" stroke-width="12" stroke-linecap="round"/>
+<path d="M610 0l310 0 0 190-200 70Z" fill="url(#news)" opacity=".4"/>
+</svg>
