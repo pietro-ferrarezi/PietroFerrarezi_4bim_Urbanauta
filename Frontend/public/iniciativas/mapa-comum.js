@@ -1,0 +1,32 @@
+(() => {
+  const $=s=>document.querySelector(s);
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=String(txt);return n;};
+  const centro=[-24.0439,-52.3783];
+  const cores=["#304bff","#237b31","#d54d16","#8a36a5","#087e8b","#9b6210"];
+  const cor=i=>cores[Math.abs(Number(i)||0)%cores.length];
+  const coords=(lat,lon)=>lat!==null&&lon!==null&&lat!==undefined&&lon!==undefined&&String(lat).trim()!==""&&String(lon).trim()!==""&&Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lon))<=180;
+  const ponto=i=>coords(i.latitude,i.longitude)?[Number(i.latitude),Number(i.longitude)]:null;
+  const data=v=>{if(!v)return "Não definido";const d=new Date(v+"-03:00");return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(d);};
+  async function api(url,opts={}){
+    const r=await fetch(url,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json",...(opts.body?{"Content-Type":"application/json"}:{})},...opts});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===401){location.assign("/login");throw Error("Sessão encerrada.");}
+    if(!r.ok)throw Error(d.message||"Não foi possível concluir a operação.");
+    return d;
+  }
+  function mapa(id,zoom=13){
+    const area=document.getElementById(id);
+    if(!window.L){area.textContent="Mapa indisponível. Verifique a conexão com a internet.";return null;}
+    const m=L.map(area,{scrollWheelZoom:false}).setView(centro,zoom);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+    return m;
+  }
+  function marcador(m,p,c="#304bff",arrastar=false){
+    // Marcador com HTML estático; a cor vem da paleta local, não do banco.
+    const icon=L.divIcon({className:"atlas-pin",html:'<span style="background:'+c+'"></span>',iconSize:[28,36],iconAnchor:[14,34],popupAnchor:[0,-30]});
+    return L.marker(p,{icon,draggable:arrastar}).addTo(m);
+  }
+  function linkIniciativa(i){const a=el("a","atlas-btn","Ver iniciativa ↗");a.href="/voluntario/iniciativas/"+encodeURIComponent(i.id_iniciativa);return a;}
+  function rota(i,modo="walking"){const p=ponto(i),u=new URL("https://www.google.com/maps/dir/");u.searchParams.set("api","1");u.searchParams.set("destination",p?p.join(","):i.localizacao);u.searchParams.set("travelmode",modo);return u.href;}
+  window.Atlas={$,el,centro,cor,coords,ponto,data,api,mapa,marcador,linkIniciativa,rota};
+})();
