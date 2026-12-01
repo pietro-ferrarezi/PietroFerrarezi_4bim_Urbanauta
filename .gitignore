@@ -1,3 +1,7 @@
 /Documentação (dev)/
 /node_modules/
 **/.env
+# Imagens enviadas por usuários: dados locais, não código.
+/Frontend/public/uploads/perfis/*.webp
+/Frontend/public/uploads/projetos/*.webp
+/Frontend/public/uploads/**/.*.tmp

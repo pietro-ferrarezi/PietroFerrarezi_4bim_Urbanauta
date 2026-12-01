@@ -1,4 +1,5 @@
 import bcrypt from "bcrypt";
+import { urlImagem } from "../services/imagens.js";
 import { pool } from "../database.js";
 import { emitirCodigo, confirmarCodigo } from "../services/verificacao_email.js";
 
@@ -73,7 +74,7 @@ const me = async (req, res) => {
         WHERE u.id_usuario=$1 AND u.ativo AND u.email_verificado_em IS NOT NULL`,
       [req.session.userId]);
     if (!usuario) return res.status(401).json({ message: "Usuário não encontrado" });
-    return res.json(usuario);
+    return res.json({ ...usuario, avatar_url: await urlImagem('perfis', usuario.id) });
   } catch (err) { return erroInterno(res, err); }
 };
 
