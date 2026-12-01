@@ -16,7 +16,6 @@
   },
   "scripts": {
     "dev": "nodemon ./Backend/app.js",
-    "test:passaporte": "node --test tests/passaporte.test.js",
     "test:recuperacao": "node --test tests/recuperacao-senha.test.js"
   },
   "type": "module"

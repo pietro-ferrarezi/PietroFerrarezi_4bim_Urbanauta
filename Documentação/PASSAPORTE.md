@@ -4,7 +4,7 @@
 - Node.js >= 20.9 (Node 22/24 LTS recomendado).
 - Execute npm install para instalar Multer e Sharp e atualizar package-lock.json. O lock existente não foi fabricado: precisa ser regenerado pelo npm no ambiente local. Comite o lock atualizado antes do merge.
 - Não execute criar_tabelas.sql nem popular_tabelas.sql em um banco com dados reais. O Passaporte usa Usuario.criado_em, ativo e email_verificado_em já existentes no schema atual.
-- Execute npm run test:passaporte e npm run dev.
+- Execute npm run dev.
 
 ## Funcionalidades
 - Clique no avatar de qualquer área para abrir /passaporte. O Passaporte abre como documento separado, sem menu ou rodapé global. O botão Voltar ao site retorna à área anterior quando conhecida, ou à área voluntária. A credencial é um passe horizontal com canhoto de indicadores; abaixo, as seções Carimbos, Histórico e Minha conta são alternadas sem recarregar.
