@@ -137,6 +137,17 @@
     }
   }
 
+  let alterando=false;
+  function confirmarCargo(texto,remover) {
+    const dialog=$("#equipe-confirmacao");
+    $("#equipe-confirmacao-texto").textContent=texto;
+    $("#equipe-confirmacao-acao").textContent=remover?"CONFIRMAR REMOÇÃO":"CONFIRMAR PROMOÇÃO";
+    dialog.returnValue="cancelar";
+    return new Promise(resolve=>{
+      dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirmar"),{once:true});
+      dialog.showModal();
+    });
+  }
   async function alterar(usuario, acao, botao) {
     const configuracoes = {
       "promover-colaborador": { metodo: "POST", sufixo: "", pergunta: `Promover ${usuario.nome} (${usuario.email}) a colaborador?` },
@@ -145,7 +156,9 @@
       "remover-admin": { metodo: "DELETE", sufixo: "/administrador", pergunta: `Rebaixar ${usuario.nome} (${usuario.email}) a colaborador?` }
     };
     const config = configuracoes[acao];
-    if (!config || !confirm(config.pergunta)) return;
+    if (!config || alterando) return;
+    alterando = true;
+    if (!(await confirmarCargo(config.pergunta, acao.startsWith("remover")))) { alterando=false; return; }
     botao.disabled = true;
     mensagem.hidden = true;
     try {
@@ -155,7 +168,7 @@
       if (ultimoTermo && inputBusca.value.trim() === ultimoTermo) await buscarVoluntarios(ultimoTermo);
       else resultados.replaceChildren();
     } catch (e) { avisar(e.message, true); }
-    finally { botao.disabled = false; }
+    finally { botao.disabled = false; alterando=false; }
   }
 
   formBusca.addEventListener("submit", e => {

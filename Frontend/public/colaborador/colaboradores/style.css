@@ -313,3 +313,11 @@
     width: 100%;
   }
 }
+
+/* Confirmação de mudanças de permissão, sem diálogos do navegador. */
+.equipe-confirmacao { box-sizing:border-box; position:fixed; inset:0; margin:auto; width:min(480px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:26px; background:var(--ua-fundo,#f0edff); color:var(--ua-asfalto,#0a0a0c); border:1px solid var(--ua-asfalto,#0a0a0c); box-shadow:7px 7px 0 var(--ua-lima,#73f600); }
+.equipe-confirmacao::backdrop { background:#0a0a0cb8; }
+.equipe-confirmacao h3 { font:400 2.4rem/1.1 "Bebas Neue",sans-serif; margin:10px 0; }
+.equipe-confirmacao #equipe-confirmacao-texto { font-size:.9rem; line-height:1.55; overflow-wrap:anywhere; }
+.equipe-confirmacao__acoes { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:24px; }
+.equipe-confirmacao button:focus-visible { outline:2px solid var(--ua-azul,#304bff); outline-offset:3px; }

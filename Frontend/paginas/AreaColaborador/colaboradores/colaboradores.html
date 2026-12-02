@@ -69,6 +69,17 @@
       <nav class="paginacao" id="paginacao-colaboradores" aria-label="Páginas da equipe"></nav>
     </section>
   </main>
+  <dialog id="equipe-confirmacao" class="equipe-confirmacao" aria-labelledby="equipe-confirmacao-titulo" aria-describedby="equipe-confirmacao-texto">
+    <form method="dialog">
+      <p class="equipe__kicker">URBANAUTA / PERMISSÕES</p>
+      <h3 id="equipe-confirmacao-titulo">ALTERAR ACESSO?</h3>
+      <p id="equipe-confirmacao-texto"></p>
+      <div class="equipe-confirmacao__acoes">
+        <button class="equipe__botao equipe__botao--remover" value="cancelar" autofocus>CANCELAR</button>
+        <button class="equipe__botao" id="equipe-confirmacao-acao" value="confirmar">CONFIRMAR</button>
+      </div>
+    </form>
+  </dialog>
   <footer class="footer">
     <div class="footer__main">
       <div class="footer__identity"><a href="/" class="footer__logo"><span>Urban</span>auta.</a><h2>A cidade não muda sozinha.</h2><p>Conectando pessoas, ideias e iniciativas para transformar os espaços que compartilhamos.</p></div>
