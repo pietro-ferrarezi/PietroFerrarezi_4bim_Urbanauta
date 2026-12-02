@@ -19,7 +19,14 @@
   <nav class="menu" aria-label="Navegação de gerenciamento"></nav><div class="user"></div>
 </header>
 <main class="gp-wrap gi-wrap">
-  <section class="gi-hero"><div><span>URBANAUTA / GERENCIAMENTO / INICIATIVAS</span><h2>TRANSFORME PLANOS<br><em>EM AÇÕES.</em></h2><p>Abra a central de cada iniciativa para editar os dados, marcar o local, gerir inscrições e confirmar presenças.</p></div><strong aria-hidden="true">✳</strong></section>
+  <section class="gp-hero">
+    <div>
+      <a href="/gerenciamento" class="gp-voltar">← VOLTAR AO PAINEL</a>
+      <span class="gp-rotulo">URBANAUTA / GERENCIAMENTO / INICIATIVAS</span>
+      <h2>TRANSFORME PLANOS <span>EM AÇÕES.</span></h2>
+      <p>Abra a central de cada iniciativa para editar os dados, marcar o local, gerir inscrições e confirmar presenças.</p>
+    </div>
+  </section>
   <div class="gi-conteudo">
     <section class="gp-secao" id="secao-lista">
       <div class="gi-topo"><div><span class="gi-sobre">01 / SUAS ATIVIDADES</span><h2>INICIATIVAS EM GESTÃO</h2><p id="contador-iniciativas">Carregando...</p></div><a href="/gerenciamento/iniciativas/nova" class="primary-btt gi-botao">+ NOVA INICIATIVA</a></div>
@@ -28,6 +35,17 @@
     </section>
   </div>
 </main>
-<dialog id="confirmar-exclusao" class="gi-dialog"><h2>EXCLUIR INICIATIVA?</h2><p id="exclusao-texto"></p><p id="feedback-exclusao" class="gi-erro" hidden></p><div class="gi-acoes"><button id="confirmar-excluir" type="button" class="gi-botao gi-perigo">EXCLUIR</button><button id="cancelar-excluir" type="button" class="gi-botao">CANCELAR</button></div></dialog>
+<dialog id="confirmar-exclusao" class="gp-dialog" aria-labelledby="exclusao-titulo" aria-describedby="exclusao-texto">
+  <div class="gp-dialog-conteudo">
+    <span class="gp-indice">ATENÇÃO / EXCLUSÃO</span>
+    <h2 id="exclusao-titulo">EXCLUIR INICIATIVA?</h2>
+    <p id="exclusao-texto"></p>
+    <p id="feedback-exclusao" class="gp-feedback" role="status" hidden></p>
+    <div class="gp-acoes">
+      <button id="confirmar-excluir" type="button" class="gp-botao gp-botao--perigo">SIM, EXCLUIR</button>
+      <button id="cancelar-excluir" type="button" class="gp-botao gp-botao--simples" autofocus>CANCELAR</button>
+    </div>
+  </div>
+</dialog>
 <footer class="footer"><div class="footer__main"><div class="footer__identity"><a href="/" class="footer__logo"><span>Urban</span>auta.</a><h2>A cidade não muda sozinha.</h2><p>Conectando pessoas, ideias e iniciativas para transformar os espaços que compartilhamos.</p></div><nav class="footer__nav" aria-label="Navegação do rodapé"><h3>EXPLORE</h3><a href="/">Início</a><a href="/voluntario/projetos">Projetos</a><a href="/voluntario/peticoes">Petições</a></nav></div><div class="footer__bottom"><span>© 2026 URBANAUTA</span><span>CAMPO MOURÃO · PR</span></div></footer>
 </body></html>

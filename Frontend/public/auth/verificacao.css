@@ -38,3 +38,15 @@
   text-underline-offset: 3px;
 }
 .auth-submit:disabled, .verificacao-reenviar:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Feedback sem interrupções e controle de visibilidade da senha. */
+.auth-feedback[data-tipo="erro"] { color:#a51c30; font-weight:600; }
+.auth-feedback[data-tipo="sucesso"] { color:#176435; font-weight:600; }
+.auth-field input[aria-invalid="true"] { border-color:#c52940; background:#fff6f6; }
+.auth-field input[aria-invalid="true"]:focus { box-shadow:0 3px 0 #c52940; }
+.auth-password { position:relative; width:100%; }
+.auth-password input { padding-right:52px; }
+.auth-password__toggle { position:absolute; right:5px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:40px; height:40px; padding:0; color:var(--ua-asfalto,#0a0a0c); background:transparent; border:0; cursor:pointer; }
+.auth-password__toggle svg { width:22px; height:22px; }
+.auth-password__toggle:hover { color:var(--ua-azul,#304bff); background:#304bff0a; }
+.auth-password__toggle:focus-visible { outline:2px solid var(--ua-azul,#304bff); outline-offset:-2px; }
