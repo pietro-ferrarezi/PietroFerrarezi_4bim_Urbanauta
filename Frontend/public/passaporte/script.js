@@ -107,7 +107,7 @@
     if (!img.src.endsWith("/default.jpg")) retrato(null);
   });
   const simbolos = {
-    "primeiro-passo": "M31 28l13 16-12 24m27-26 12 16-12 23M27 25l6-4m23 17 6-4",
+    "primeiro-passo": "M36 37C29 37 26 44 28 52L31 60Q37 57 43 60L46 49C48 42 43 37 36 37Z M32 66Q37 64 42 66L41 72Q37 77 33 72Z M61 25C54 25 51 32 53 40L56 48Q62 45 68 48L71 37C73 30 68 25 61 25Z M57 54Q62 52 67 54L66 60Q62 65 58 60Z",
     "voz-ativa": "M24 44h17l32-16v45L41 57H24z M34 58l6 17h10l-5-17",
     "raizes-urbanas": "M50 78V39 M50 56Q15 58 24 27Q50 25 50 50 M50 49Q51 17 78 24Q84 48 50 57",
     "explorador": "M50 23l8 19 19 8-19 8-8 19-8-19-19-8 19-8z M50 42l8 8-8 8-8-8z",
