@@ -1,0 +1,16 @@
+body{background:#0a0a0c!important;color:#f0edff;font-family:var(--ua-type-body)}
+.ck{max-width:620px;margin:auto;padding:35px 22px 60px}
+.ck-marca{font:400 2.2rem/1 var(--ua-type-display);color:#f0edff;text-decoration:none}
+.ck-marca span,.ck h1 em{color:#73f600;font-style:normal}
+.ck-kicker{font-size:.72rem;font-weight:800;letter-spacing:.12em;margin:30px 0 10px;color:#73f600}
+.ck h1{font:400 clamp(3rem,10vw,5rem)/.93 var(--ua-type-display);margin:10px 0 26px}
+.ck-ticket{color:#141416;background:#f0edff;border:1px solid #f0edff;position:relative}
+.ck-ticket-topo{display:flex;justify-content:space-between;align-items:center;background:#73f600;padding:15px 22px;font-weight:800;font-size:.77rem}
+.ck-corpo{padding:23px;overflow-wrap:anywhere}
+.ck-corpo .ck-kicker{color:#3040a5;margin:0 0 10px}
+.ck h2{font:400 clamp(2rem,7vw,3.4rem)/1 var(--ua-type-display);margin:8px 0 15px}
+.ck-corpo p:not(.ck-kicker){font-size:.95rem;line-height:1.6;margin:8px 0;color:#41404b}
+.ck-btn{display:flex;box-sizing:border-box;width:100%;align-items:center;justify-content:center;min-height:48px;margin-top:13px;padding:12px;border:1px solid #141416;background:#73f600;color:#141416;font-weight:800;font-size:.84rem;text-decoration:none;text-align:center}
+.ck-btn--sec{background:transparent}.ck-btn:disabled{opacity:.55}
+.ck-ticket-base{border-top:2px dashed #85828d;padding:16px 23px;font-size:.72rem;font-weight:800}
+.ck-nota{color:#aaa7b3;font-size:.82rem;line-height:1.6;margin-top:20px}

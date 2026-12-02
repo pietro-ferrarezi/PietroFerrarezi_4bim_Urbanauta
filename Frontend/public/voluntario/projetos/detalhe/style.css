@@ -320,3 +320,5 @@
     padding: 35px 6%;
   }
 }
+
+.atividade-card__detalhes { display:block; margin-top:12px; color:var(--ua-azul,#304bff); font-size:.76rem; font-weight:800; text-decoration:underline; text-underline-offset:3px; }

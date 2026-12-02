@@ -1,14 +1,13 @@
-import { Router } from "express";
-const router = Router();
-
+import {Router} from "express";
 import iniciativasController from "../controllers/iniciativas_controller.js";
-import { authAPI } from "../Middleware/auth.js";
-
-router.get("/:id", async (req, res) => {
-  await iniciativasController.buscarIniciativa(req, res)
-})
-router.post("/:id/participar", authAPI, async (req, res) => {
-  await iniciativasController.participar(req, res);
-});
-
+import checkin from "../controllers/checkin_controller.js";
+import {authAPI} from "../Middleware/auth.js";
+import {limitarRequisicoes} from "../Middleware/limite.js";
+const router=Router();
+router.get("/mapa",authAPI,iniciativasController.mapa);
+router.get("/checkin/:codigo",authAPI,limitarRequisicoes(60,60000),checkin.consultar);
+router.post("/checkin/:codigo",authAPI,limitarRequisicoes(30,60000),checkin.confirmar);
+router.get("/:id",authAPI,iniciativasController.buscarIniciativa);
+router.post("/:id/participar",authAPI,iniciativasController.participar);
+router.post("/:id/rota",authAPI,limitarRequisicoes(20,60_000),iniciativasController.calcularRota);
 export default router;

@@ -18,6 +18,7 @@
         ],
         voluntario: [
             { nome: "Projetos", rota: "/voluntario/projetos" },
+            { nome: "Mapa Vivo", rota: "/voluntario/mapa" },
             { nome: "Petições", rota: "/voluntario/peticoes" },
             { nome: "Gerenciamento", rota: ROTAS.gerenciamento, permissao: "gestor" }
         ],

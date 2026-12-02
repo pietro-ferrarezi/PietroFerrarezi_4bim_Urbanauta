@@ -149,13 +149,14 @@
         headers: { Accept: "application/json" },
       });
 
-      console.log(resposta.status)
       if (resposta.status === 401) {
         location.href = "/login";
         return;
       }
       if (resposta.status === 409) {
-        botao.textContent = "SOLICITAÇÃO JÁ REGISTRADA";
+        const erro = await resposta.json().catch(()=>({}));
+        botao.textContent = "PARTICIPAÇÃO INDISPONÍVEL";
+        avisoEl.textContent = erro.message || "Confira os detalhes e o estado da iniciativa.";
         return;
       }
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
@@ -235,6 +236,9 @@
     }
     
     corpo.append(botao);
+    const detalhes = texto("a", "atividade-card__detalhes", "VER INICIATIVA E MAPA ↗");
+    detalhes.href = "/voluntario/iniciativas/" + encodeURIComponent(id);
+    corpo.append(detalhes);
     artigo.append(corpo);
     return artigo;
   }
