@@ -24,10 +24,10 @@
     }
   }
   function validar(form) {
-    const invalidos=[...form.querySelectorAll("input")].filter(c=>!c.validity.valid || (c.required&&!c.value.trim()&&c.type!=="password"));
+    const invalidos=[...form.querySelectorAll("input")].filter(c=>!c.validity.valid || (c.required&&!c.value.trim()&&!c.autocomplete.includes("password")));
     if(!invalidos.length)return true;
     const c=invalidos[0];
-    const texto=c.validity.valueMissing||!c.value.trim()?"Preencha os campos obrigatórios.":c.validity.typeMismatch?"Informe um e-mail válido.":c.validity.tooShort?"Confira o tamanho mínimo do campo.":"Confira os campos destacados.";
+    const texto=c.validity.valueMissing||!c.value.trim()?"Preencha os campos obrigatórios.":c.validity.typeMismatch?"Informe um e-mail válido.":c.validity.tooShort?"Confira o tamanho mínimo do campo.":c.validity.patternMismatch&&c.id==="codigo"?"Informe o código de seis dígitos.":"Confira os campos destacados.";
     informar(texto,"erro",invalidos);c.focus();return false;
   }
   for(const campo of campos) {

@@ -7,7 +7,8 @@
   const trocar = $("#trocar-email");
   let email = "", etapa = "email", ocupado = false, esperaAte = 0;
 
-  function mensagem(texto) { aviso.textContent = texto; }
+  const { informar: mensagem, validar } = window.UrbanautaAuth;
+  emailForm.noValidate=true; senhaForm.noValidate=true;
 
   function atualizarBotoes() {
     const restante = Math.max(0, Math.ceil((esperaAte - Date.now()) / 1000));
@@ -51,7 +52,7 @@
       const { r, data } = await api("/usuarios/recuperar-senha", { email: novoEmail });
       if (!r.ok) {
         if (r.status === 429) esperar(r.headers.get("Retry-After") || 60);
-        mensagem(data.message || "Não foi possível solicitar o código. Tente novamente.");
+        mensagem(data.message || "Não foi possível solicitar o código. Tente novamente.", "erro");
         return;
       }
       email = novoEmail;
@@ -60,13 +61,13 @@
       if (inicial) mostrar("senha");
       esperar(data.retryAfter || 60);
       mensagem(data.message || "Se houver uma conta ativa e confirmada, enviaremos o código.");
-    } catch { mensagem("Não foi possível conectar ao servidor. Tente novamente."); }
+    } catch { mensagem("Não foi possível conectar ao servidor. Tente novamente.", "erro"); }
     finally { ocupado = false; atualizarBotoes(); }
   }
 
   emailForm.addEventListener("submit", e => {
     e.preventDefault();
-    if (ocupado) return;
+    if (ocupado || !validar(emailForm)) return;
     void solicitar($("#email").value.trim(), true);
   });
 
@@ -82,23 +83,23 @@
 
   senhaForm.addEventListener("submit", async e => {
     e.preventDefault();
-    if (ocupado) return;
+    if (ocupado || !validar(senhaForm)) return;
     const senha = $("#nova-senha").value;
     const codigo = $("#codigo").value;
     if (senha !== $("#confirmar-senha").value) {
-      mensagem("As senhas não coincidem."); $("#confirmar-senha").focus(); return;
+      mensagem("As senhas não coincidem.", "erro", [$("#nova-senha"),$("#confirmar-senha")]); $("#confirmar-senha").focus(); return;
     }
     if (senha.length < 8 || new TextEncoder().encode(senha).length > 72) {
-      mensagem("A senha deve ter pelo menos 8 caracteres e no máximo 72 bytes."); return;
+      mensagem("A senha deve ter pelo menos 8 caracteres e no máximo 72 bytes.", "erro", [$("#nova-senha")]); return;
     }
-    if (!/^\d{6}$/.test(codigo)) { mensagem("Informe o código de seis dígitos."); return; }
+    if (!/^\d{6}$/.test(codigo)) { mensagem("Informe o código de seis dígitos.", "erro", [$("#codigo")]); return; }
     ocupado = true; atualizarBotoes(); mensagem("Redefinindo sua senha...");
     try {
       const { r, data } = await api("/usuarios/redefinir-senha", { email, codigo, senha });
-      if (!r.ok) { mensagem(data.message || "Não foi possível redefinir a senha."); return; }
+      if (!r.ok) { mensagem(data.message || "Não foi possível redefinir a senha.", "erro"); return; }
       senhaForm.reset(); emailForm.reset(); email = ""; $("#email-destino").textContent = "";
       mensagem(""); mostrar("sucesso");
-    } catch { mensagem("Não foi possível conectar ao servidor. Tente novamente."); }
+    } catch { mensagem("Não foi possível conectar ao servidor. Tente novamente.", "erro"); }
     finally { ocupado = false; atualizarBotoes(); }
   });
   setInterval(atualizarBotoes, 1000);

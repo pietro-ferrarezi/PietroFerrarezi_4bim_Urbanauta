@@ -142,7 +142,7 @@ function exibirInscricoes(){
   }
   if(!items.length)lista.append(el("p","atlas-vazio","Nenhuma inscrição corresponde aos filtros."));
 }
-let consultandoInscricoes=false,acaoInscricao=false,assinaturaLista="",carregamentoInscricoes=null;
+let consultandoInscricoes=false,acaoInscricao=false,assinaturaLista="",carregamentoInscricoes=null,aceitarPendentesDisponivel=false;
 async function carregarInscricoes(silencioso=false){
   if(!iniciativa)return;
   if(consultandoInscricoes)return carregamentoInscricoes;
@@ -152,7 +152,8 @@ async function carregarInscricoes(silencioso=false){
     const d=await api(base+"/"+id+"/manifestacoes");const assinatura=JSON.stringify(d);manifestacoes=d.manifestacoes;
     const pendentes=manifestacoes.filter(m=>m.id_estado===1).length,presencas=manifestacoes.filter(m=>m.estado_participacao===2).length;
     $("#g-resumo").textContent=d.aceitas+"/"+d.vagas+" vagas ocupadas · "+pendentes+" pendentes · "+presencas+" presenças confirmadas";
-    $("#g-aceitar-todos").disabled=!pendentes||d.aceitas>=d.vagas||acaoInscricao;
+    aceitarPendentesDisponivel=pendentes>0&&d.aceitas<d.vagas;
+    $("#g-aceitar-todos").disabled=!aceitarPendentesDisponivel||acaoInscricao;
     if(assinatura!==assinaturaLista||!silencioso){assinaturaLista=assinatura;exibirInscricoes();}
   }catch(e){if(!silencioso)feedbackInscricao(e.message,"erro");}
   finally{consultandoInscricoes=false;atualizar.disabled=false;}})();
@@ -168,7 +169,6 @@ async function executar(b,url,opcoes){
   if(acaoInscricao)return;
   acaoInscricao=true;
   const lista=$("#g-lista"),lote=$("#g-aceitar-todos");
-  const loteDesabilitado=lote.disabled;
   lista.setAttribute("aria-busy","true");
   for(const botao of lista.querySelectorAll("button"))botao.disabled=true;
   lote.disabled=true;
@@ -179,13 +179,13 @@ async function executar(b,url,opcoes){
     feedbackInscricao(d.message||"Inscrição atualizada.","sucesso");
   }catch(e){feedbackInscricao(e.message,"erro");}
   finally{
-    acaoInscricao=false;
-    // Atualiza a lista e os totais sem exigir que o usuário feche uma janela.
+    // Mantém a lista bloqueada durante a atualização, inclusive em filtros.
     await carregarInscricoes();
+    acaoInscricao=false;
     lista.setAttribute("aria-busy","false");
     // Se a consulta falhar, não deixe a lista travada.
     for(const botao of lista.querySelectorAll("button"))botao.disabled=false;
-    if(lote.disabled && assinaturaLista==="")lote.disabled=loteDesabilitado;
+    lote.disabled=!aceitarPendentesDisponivel;
   }
 }
 function decidir(b,m,acao){return executar(b,base+"/"+id+"/manifestacoes/"+m.id_manifestacao,json("PATCH",{acao}));}
