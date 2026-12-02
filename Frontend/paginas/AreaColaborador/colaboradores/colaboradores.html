@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Colaboradores | Urbanauta</title>
   <link rel="stylesheet" href="/global/index.css">
+  <link rel="stylesheet" href="/colaborador/projetos/style.css">
   <link rel="stylesheet" href="/colaborador/colaboradores/style.css">
   <script defer src="/global/index.js"></script>
   <script defer src="/global/paginacao.js"></script>
@@ -69,14 +70,14 @@
       <nav class="paginacao" id="paginacao-colaboradores" aria-label="Páginas da equipe"></nav>
     </section>
   </main>
-  <dialog id="equipe-confirmacao" class="equipe-confirmacao" aria-labelledby="equipe-confirmacao-titulo" aria-describedby="equipe-confirmacao-texto">
-    <form method="dialog">
-      <p class="equipe__kicker">URBANAUTA / PERMISSÕES</p>
-      <h3 id="equipe-confirmacao-titulo">ALTERAR ACESSO?</h3>
+  <dialog id="equipe-confirmacao" class="gp-dialog" aria-labelledby="equipe-confirmacao-titulo" aria-describedby="equipe-confirmacao-texto">
+    <form method="dialog" class="gp-dialog-conteudo">
+      <span class="gp-indice">ATENÇÃO / PERMISSÕES</span>
+      <h2 id="equipe-confirmacao-titulo">ALTERAR ACESSO?</h2>
       <p id="equipe-confirmacao-texto"></p>
-      <div class="equipe-confirmacao__acoes">
-        <button class="equipe__botao equipe__botao--remover" value="cancelar" autofocus>CANCELAR</button>
-        <button class="equipe__botao" id="equipe-confirmacao-acao" value="confirmar">CONFIRMAR</button>
+      <div class="gp-acoes">
+        <button type="submit" class="gp-botao gp-botao--perigo" id="equipe-confirmacao-acao" value="confirmar">CONFIRMAR</button>
+        <button type="submit" class="gp-botao gp-botao--simples" value="cancelar" autofocus>CANCELAR</button>
       </div>
     </form>
   </dialog>

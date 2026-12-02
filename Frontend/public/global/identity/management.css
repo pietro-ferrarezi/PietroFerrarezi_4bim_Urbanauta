@@ -117,10 +117,6 @@
   font: 400 clamp(4rem,9vw,9rem)/.85 var(--ua-type-display);
   color: #f0edff14;
 }
-.gi-hero::after {
-  content:"CM / AÇÕES"; position:absolute; right:5%; bottom: 8%;
-  font: 400 1.7rem var(--ua-type-display); letter-spacing: .12em; color: #f0edff77;
-}
 .gi-linha h3 { font: 400 1.72rem/1.1 var(--ua-type-display); letter-spacing: .02em; }
 .gi-linha .gi-linha-acoes { gap: 7px; }
 .gi-solicitacoes { border-top-color: var(--ua-azul); }
@@ -149,7 +145,6 @@
   .painel__hero { grid-template-columns: 1fr; }
   .painel__hero-arte { display: none; }
   .gp-hero > strong,.gi-hero strong,.equipe__selo { display: none; }
-  .gi-hero::after { display: none; }
   .gp-linha,.gi-linha,.equipe__linha { padding-block: 17px; }
 }
 
